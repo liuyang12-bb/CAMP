@@ -190,7 +190,7 @@ class CampCluster(Cluster):
             quota = result.quotas[name, node]
             proportional = self.camp_nodes[node].proportional(len(locations))
             if profile.supports(self.camp_nodes[node], len(locations)):
-                job._camp_resource_rate = (key.batch_size, profile.ratio(quota, proportional))
+                job._camp_resource_rate = (key.batch_size, profile.execution_ratio(quota, proportional))
         AllocationAuditor().audit(state, sia, result, loaded, strict=self.camp_mode in {"C", "D"},
                                   effective_batches=effective)
 
@@ -217,6 +217,7 @@ def round_log(raw, result):
         "pairs": [asdict(p) for p in result.pairing.pairs],
         "pairing": {"candidate_checks": diagnostics.candidate_checks,
                     "node_checks": diagnostics.node_checks,
+                    "jobs_with_partner": diagnostics.jobs_with_partner,
                     "eligible_jobs": diagnostics.eligible_jobs,
                     "success_rate": diagnostics.success_rate,
                     "elapsed_ms": diagnostics.elapsed_ms,

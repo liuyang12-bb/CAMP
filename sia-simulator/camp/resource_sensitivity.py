@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 from .model import EPS, Resources
+from .resource_profile import SIMULATION_KINDS
 
 
 class Sensitivity(str, Enum):
@@ -23,17 +24,17 @@ class ResourceSensitivity:
     reason: str
 
 
-def classify_resource_sensitivity(profile, config, previous=None):
+def classify_resource_sensitivity(profile, config, previous=None, *, baseline=None):
     zero = Resources(0, 0)
     if profile is None:
         return ResourceSensitivity(Sensitivity.UNKNOWN, zero, zero, zero, "missing exact configuration")
-    simulation = profile.profile_kind in {"official_template", "synthetic_debug"}
+    simulation = profile.profile_kind in SIMULATION_KINDS
     if simulation and not config.allow_simulation_profiles:
         return ResourceSensitivity(Sensitivity.UNKNOWN, zero, zero, zero, "simulation profile disabled")
     if not simulation and profile.profile_confidence < config.min_confidence:
         reason = "insufficient confidence"
         return ResourceSensitivity(Sensitivity.UNKNOWN, zero, zero, zero, reason)
-    base, optimum = profile.baseline, profile.optimal
+    base, optimum = baseline or profile.baseline, profile.optimal
     delta = optimum - base
     demand = Resources(delta.cpu / max(base.cpu, EPS), delta.ram / max(base.ram, EPS))
 

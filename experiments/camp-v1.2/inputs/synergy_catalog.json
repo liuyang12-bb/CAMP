@@ -1,0 +1,2810 @@
+{
+  "source": "https://github.com/msr-fiddle/synergy",
+  "revision": "1bb2bed6edc9c5f953d0b7f0a40e4fdad053489c",
+  "source_gpu_family": "V100",
+  "scope": "per GPU",
+  "ram_unit": "synergy_nominal",
+  "reference_point": [
+    3,
+    62.5
+  ],
+  "method": "Synergy optimistic profiling; CPU sweep at full cache and modeled RAM response",
+  "measurement_status": "published tables do not identify the measured/modeled status of each cell",
+  "source_hashes": {
+    "simulator/jobs/job.py": "a0235893b9a6fb92cce759f23f002e594340b0d9396fca33b686be831f705617",
+    "simulator/jobs/model.py": "997401d98a2abadd021c82c8a84814209b228a40a6f2ed0349d413ef5ed30db5",
+    "simulator/opt_algo/synergy_opt.py": "85fd0bd1337085041905a7e3a380e1ddc8e8ddbf15ce364d85a78083ce5db2f4",
+    "simulator/configs/default_cluster.ini": "498a7f92efd4f08a3f7c1289b771ad3b0d13339c4e92a5956b66dea7af425529",
+    "simulator/configs/cluster_6.ini": "a8d3bb30728e85aa05a76dc86946c2d39e4ad912a0a3eccee488122511fc459b",
+    "src/profiler/offline_profiler.py": "ccc510b616c478ee6317d2615102424a809eb5c53ceba77e1f6d520896c38946",
+    "simulator/models/alexnet_1.py": "c4771e77a16b2f78dfa6573206f08598a5439f38ec3e1218732030cf8ab6cbf0",
+    "simulator/models/alexnet_2.py": "18d759ac099d693e3d387ef61fc530af9c748a6216f436ac7ffe074e7bce52fa",
+    "simulator/models/alexnet_4.py": "157f174763bccce1ce3609822f7c3dca76577d6fe64a93cf5ad21767197d7bcd",
+    "simulator/models/bert_1.py": "49c6ce68e9e0da7eb982415182cc769f47d6a48c6ff084e9d2dd1f24b4663b35",
+    "simulator/models/deepspeech_1.py": "12ad13c0ab47c9c7c3b509216896bb92b43ce6890e13932e4bf6cea20f0d37ad",
+    "simulator/models/deepspeech_2.py": "745addb6cbc64e56b8d0a1d4b706dfdc715d6857b38feb2a8710a9d3b6c531a9",
+    "simulator/models/deepspeech_4.py": "6ec15dac4d9c86500c91fcefc06c69ad0afbb018a28bd8ea2356532de4b3228a",
+    "simulator/models/gnmt_1.py": "2be9c9105a4ab0a5da952692a7ed7f543aebe78755b3e269795a34466093c034",
+    "simulator/models/gnmt_2.py": "f5b03e8da4b2a74651f6510313b4807b4909c9b512fea6fd12e64cbce3ee1a50",
+    "simulator/models/gnmt_4.py": "1e781c4f438c2d6eb17fe840d165375ca2cb4e7e5db0137a6f57c9599f4fea60",
+    "simulator/models/lstm_1.py": "cd57ad73bfe15fe3e9608c1e4edc612be8f055422f93f60ea186da1f30dbe248",
+    "simulator/models/lstm_2.py": "7afd89734ec541e8163b89eb9a319ad02c2194d18710f55218d97349a11e2a0a",
+    "simulator/models/lstm_4.py": "820c6a07fc476cf8325cf37ad335c5428aae5b6fd7134b8d43cc8aed0dee7e54",
+    "simulator/models/m5_1.py": "9065b66ee51776afd159e0d6651c239736e09ead925c7bfd751ab88a36ad4289",
+    "simulator/models/m5_2.py": "a3136ee85fc034c06bce93cd57d211445e6ac6f496bc972a351aa45e04753f2b",
+    "simulator/models/m5_4.py": "bf30fdedef0ce9566e92d2c41661e6ed709f3695cbee62f1c17cc262f9e98020",
+    "simulator/models/mobilenet_1.py": "cc391202abf16eea04312679db49c82fb90633dc87d1b22cb745733d41ab7caf",
+    "simulator/models/mobilenet_2.py": "d9d46576232b6093e8d79367f96f9c920f546fd7f042e808e2cf4cca1fcb2c18",
+    "simulator/models/mobilenet_4.py": "813190c1490daea721b9cd35c43aeea018cf5d897f9bc38a3f3b37f88dcf62ca",
+    "simulator/models/res18_1.py": "4fcffdb1df86aab60091c16703be616c0241ba11f81522988504921d96225d16",
+    "simulator/models/res18_2.py": "accea8edf477e81b2a265a820a7bd183891f2e707ab5169048d0f626d2bf976d",
+    "simulator/models/res18_4.py": "fef3d90e7cfa79bf65d6a384873204a005d2e546b5dc2765f900ed41b26f9cbb",
+    "simulator/models/res50_1.py": "bf289655f3c9696a1375f99ea1bd81a14c450d5e2405833215f49af707d216d5",
+    "simulator/models/res50_2.py": "508dcc6f1430ce2b136cc0e22c8007334bbfaa55b71a74cb956e5b1975ebb5da",
+    "simulator/models/res50_4.py": "52f1513e3f61972f16c1587a821829d8ca5a88f1c15e23687aec440ff59ca752",
+    "simulator/models/shufflenet_1.py": "943edd590e082536a08e715a1e193355227cc6ecc57831d444a627c9239d40ef",
+    "simulator/models/shufflenet_12.py": "103e1f36b64148852f26a83a5b450cf5689c6b8d84b963350bbf795c74f9cfe6",
+    "simulator/models/shufflenet_2.py": "c16ff833f39b916e518661ede7f92c02cc0b6b983fca7866e600966c82fbddca",
+    "simulator/models/shufflenet_4.py": "343eaeb22bfa67e35948fadf22c9d7d53d7476152853b8aea7ed90018104ed66",
+    "simulator/models/transformer_1.py": "b94400efd9f69ece0bf8ead28646556e903f384a68ee8c80e1ccb9aa213194f5",
+    "simulator/models/transformer_2.py": "a225f5b34c8ab6a750b48f652e2404268a3020bc809f4c10c0556232c61772b8",
+    "simulator/models/transformer_4.py": "0dd3de827501550d4ee80f0b4c71661b512704600044de1dc33734ebfa823849",
+    "simulator/models/vae_1.py": "44116e4e7b7e025b2c7a31dfd8aed9dc147b39c35e66b5e68284ae7ec4ad42d5"
+  },
+  "templates": {
+    "alexnet_1": {
+      "model": "alexnet",
+      "source_gpu_count": 1,
+      "path": "simulator/models/alexnet_1.py",
+      "sha256": "c4771e77a16b2f78dfa6573206f08598a5439f38ec3e1218732030cf8ab6cbf0",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          0.1,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.1,
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1.25,
+          1.25,
+          1.25,
+          1.25
+        ],
+        [
+          0.1,
+          1.53,
+          1.53,
+          1.53,
+          1.53
+        ],
+        [
+          0.1,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          0.1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          0.1,
+          2,
+          2.94,
+          2.94,
+          2.94
+        ],
+        [
+          0.1,
+          2,
+          2.94,
+          2.94,
+          2.94
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    },
+    "alexnet_2": {
+      "model": "alexnet",
+      "source_gpu_count": 2,
+      "path": "simulator/models/alexnet_2.py",
+      "sha256": "18d759ac099d693e3d387ef61fc530af9c748a6216f436ac7ffe074e7bce52fa",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1.25,
+          1.25,
+          1.25,
+          1.25
+        ],
+        [
+          1.53,
+          1.53,
+          1.53,
+          1.53
+        ],
+        [
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          2.33,
+          2.33,
+          2.33,
+          2.33
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "alexnet_4": {
+      "model": "alexnet",
+      "source_gpu_count": 4,
+      "path": "simulator/models/alexnet_4.py",
+      "sha256": "157f174763bccce1ce3609822f7c3dca76577d6fe64a93cf5ad21767197d7bcd",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1.25,
+          1.25,
+          1.25,
+          1.25
+        ],
+        [
+          1.53,
+          1.53,
+          1.53,
+          1.53
+        ],
+        [
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "bert_1": {
+      "model": "bert",
+      "source_gpu_count": 1,
+      "path": "simulator/models/bert_1.py",
+      "sha256": "49c6ce68e9e0da7eb982415182cc769f47d6a48c6ff084e9d2dd1f24b4663b35",
+      "source_batch": 20,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    },
+    "deepspeech_1": {
+      "model": "deepspeech",
+      "source_gpu_count": 1,
+      "path": "simulator/models/deepspeech_1.py",
+      "sha256": "12ad13c0ab47c9c7c3b509216896bb92b43ce6890e13932e4bf6cea20f0d37ad",
+      "source_batch": 20,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          0.1,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.1,
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    },
+    "deepspeech_2": {
+      "model": "deepspeech",
+      "source_gpu_count": 2,
+      "path": "simulator/models/deepspeech_2.py",
+      "sha256": "745addb6cbc64e56b8d0a1d4b706dfdc715d6857b38feb2a8710a9d3b6c531a9",
+      "source_batch": 20,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "deepspeech_4": {
+      "model": "deepspeech",
+      "source_gpu_count": 4,
+      "path": "simulator/models/deepspeech_4.py",
+      "sha256": "6ec15dac4d9c86500c91fcefc06c69ad0afbb018a28bd8ea2356532de4b3228a",
+      "source_batch": 20,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "gnmt_1": {
+      "model": "gnmt",
+      "source_gpu_count": 1,
+      "path": "simulator/models/gnmt_1.py",
+      "sha256": "2be9c9105a4ab0a5da952692a7ed7f543aebe78755b3e269795a34466093c034",
+      "source_batch": 128,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    },
+    "gnmt_2": {
+      "model": "gnmt",
+      "source_gpu_count": 2,
+      "path": "simulator/models/gnmt_2.py",
+      "sha256": "f5b03e8da4b2a74651f6510313b4807b4909c9b512fea6fd12e64cbce3ee1a50",
+      "source_batch": 128,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "gnmt_4": {
+      "model": "gnmt",
+      "source_gpu_count": 4,
+      "path": "simulator/models/gnmt_4.py",
+      "sha256": "1e781c4f438c2d6eb17fe840d165375ca2cb4e7e5db0137a6f57c9599f4fea60",
+      "source_batch": 128,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "lstm_1": {
+      "model": "lstm",
+      "source_gpu_count": 1,
+      "path": "simulator/models/lstm_1.py",
+      "sha256": "cd57ad73bfe15fe3e9608c1e4edc612be8f055422f93f60ea186da1f30dbe248",
+      "source_batch": 20,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    },
+    "lstm_2": {
+      "model": "lstm",
+      "source_gpu_count": 2,
+      "path": "simulator/models/lstm_2.py",
+      "sha256": "7afd89734ec541e8163b89eb9a319ad02c2194d18710f55218d97349a11e2a0a",
+      "source_batch": 20,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "lstm_4": {
+      "model": "lstm",
+      "source_gpu_count": 4,
+      "path": "simulator/models/lstm_4.py",
+      "sha256": "820c6a07fc476cf8325cf37ad335c5428aae5b6fd7134b8d43cc8aed0dee7e54",
+      "source_batch": 20,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "m5_1": {
+      "model": "m5",
+      "source_gpu_count": 1,
+      "path": "simulator/models/m5_1.py",
+      "sha256": "9065b66ee51776afd159e0d6651c239736e09ead925c7bfd751ab88a36ad4289",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          0.1,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.1,
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1.2,
+          1.2,
+          1.2,
+          1.2
+        ],
+        [
+          0.1,
+          1.4,
+          1.4,
+          1.4,
+          1.4
+        ],
+        [
+          0.1,
+          1.5,
+          2,
+          2.5,
+          2.5
+        ],
+        [
+          0.1,
+          1.5,
+          2,
+          2.5,
+          2.5
+        ],
+        [
+          0.1,
+          1.5,
+          2,
+          2.5,
+          2.5
+        ],
+        [
+          0.1,
+          1.5,
+          2,
+          2.5,
+          2.5
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    },
+    "m5_2": {
+      "model": "m5",
+      "source_gpu_count": 2,
+      "path": "simulator/models/m5_2.py",
+      "sha256": "a3136ee85fc034c06bce93cd57d211445e6ac6f496bc972a351aa45e04753f2b",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1.2,
+          1.2,
+          1.2,
+          1.2
+        ],
+        [
+          1.4,
+          1.4,
+          1.4,
+          1.4
+        ],
+        [
+          1.5,
+          2,
+          2.5,
+          2.5
+        ],
+        [
+          1.5,
+          2,
+          2.5,
+          2.5
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "m5_4": {
+      "model": "m5",
+      "source_gpu_count": 4,
+      "path": "simulator/models/m5_4.py",
+      "sha256": "bf30fdedef0ce9566e92d2c41661e6ed709f3695cbee62f1c17cc262f9e98020",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1.2,
+          1.2,
+          1.2,
+          1.2
+        ],
+        [
+          1.4,
+          1.4,
+          1.4,
+          1.4
+        ],
+        [
+          1.5,
+          2,
+          2.5,
+          2.5
+        ],
+        [
+          1.5,
+          2,
+          2.5,
+          2.5
+        ],
+        [
+          1.5,
+          2,
+          2.5,
+          2.5
+        ],
+        [
+          1.5,
+          2,
+          2.5,
+          2.5
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "mobilenet_1": {
+      "model": "mobilenet",
+      "source_gpu_count": 1,
+      "path": "simulator/models/mobilenet_1.py",
+      "sha256": "cc391202abf16eea04312679db49c82fb90633dc87d1b22cb745733d41ab7caf",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          0.1,
+          0.37,
+          0.37,
+          0.37,
+          0.37
+        ],
+        [
+          0.1,
+          0.72,
+          0.72,
+          0.72,
+          0.72
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1.3,
+          1.3,
+          1.3,
+          1.3
+        ],
+        [
+          0.1,
+          1.49,
+          1.49,
+          1.49,
+          1.49
+        ],
+        [
+          0.1,
+          1.55,
+          1.55,
+          1.55,
+          1.55
+        ],
+        [
+          0.1,
+          1.55,
+          1.55,
+          1.55,
+          1.55
+        ],
+        [
+          0.1,
+          1.55,
+          1.55,
+          1.55,
+          1.55
+        ],
+        [
+          0.1,
+          1.55,
+          1.55,
+          1.55,
+          1.55
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    },
+    "mobilenet_2": {
+      "model": "mobilenet",
+      "source_gpu_count": 2,
+      "path": "simulator/models/mobilenet_2.py",
+      "sha256": "d9d46576232b6093e8d79367f96f9c920f546fd7f042e808e2cf4cca1fcb2c18",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.37,
+          0.37,
+          0.37,
+          0.37
+        ],
+        [
+          0.72,
+          0.72,
+          0.72,
+          0.72
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1.3,
+          1.3,
+          1.3,
+          1.3
+        ],
+        [
+          1.49,
+          1.49,
+          1.49,
+          1.49
+        ],
+        [
+          1.55,
+          1.55,
+          1.55,
+          1.55
+        ],
+        [
+          1.55,
+          1.55,
+          1.55,
+          1.55
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "mobilenet_4": {
+      "model": "mobilenet",
+      "source_gpu_count": 4,
+      "path": "simulator/models/mobilenet_4.py",
+      "sha256": "813190c1490daea721b9cd35c43aeea018cf5d897f9bc38a3f3b37f88dcf62ca",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.37,
+          0.37,
+          0.37,
+          0.37
+        ],
+        [
+          0.72,
+          0.72,
+          0.72,
+          0.72
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1.3,
+          1.3,
+          1.3,
+          1.3
+        ],
+        [
+          1.49,
+          1.49,
+          1.49,
+          1.49
+        ],
+        [
+          1.55,
+          1.55,
+          1.55,
+          1.55
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "res18_1": {
+      "model": "res18",
+      "source_gpu_count": 1,
+      "path": "simulator/models/res18_1.py",
+      "sha256": "4fcffdb1df86aab60091c16703be616c0241ba11f81522988504921d96225d16",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          0.1,
+          0.37,
+          0.37,
+          0.37,
+          0.37
+        ],
+        [
+          0.1,
+          0.72,
+          0.72,
+          0.72,
+          0.72
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1.3,
+          1.3,
+          1.3,
+          1.3
+        ],
+        [
+          0.1,
+          1.53,
+          1.53,
+          1.53,
+          1.53
+        ],
+        [
+          0.1,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          0.1,
+          2.4,
+          2.4,
+          2.4,
+          2.4
+        ],
+        [
+          0.1,
+          2.4,
+          2.4,
+          2.4,
+          2.4
+        ],
+        [
+          0.1,
+          2.4,
+          2.4,
+          2.4,
+          2.4
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    },
+    "res18_2": {
+      "model": "res18",
+      "source_gpu_count": 2,
+      "path": "simulator/models/res18_2.py",
+      "sha256": "accea8edf477e81b2a265a820a7bd183891f2e707ab5169048d0f626d2bf976d",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.37,
+          0.37,
+          0.37,
+          0.37
+        ],
+        [
+          0.72,
+          0.72,
+          0.72,
+          0.72
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1.3,
+          1.3,
+          1.3,
+          1.3
+        ],
+        [
+          1.53,
+          1.53,
+          1.53,
+          1.53
+        ],
+        [
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          2.4,
+          2.4,
+          2.4,
+          2.4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "res18_4": {
+      "model": "res18",
+      "source_gpu_count": 4,
+      "path": "simulator/models/res18_4.py",
+      "sha256": "fef3d90e7cfa79bf65d6a384873204a005d2e546b5dc2765f900ed41b26f9cbb",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.37,
+          0.37,
+          0.37,
+          0.37
+        ],
+        [
+          0.72,
+          0.72,
+          0.72,
+          0.72
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1.3,
+          1.3,
+          1.3,
+          1.3
+        ],
+        [
+          1.53,
+          1.53,
+          1.53,
+          1.53
+        ],
+        [
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "res50_1": {
+      "model": "res50",
+      "source_gpu_count": 1,
+      "path": "simulator/models/res50_1.py",
+      "sha256": "bf289655f3c9696a1375f99ea1bd81a14c450d5e2405833215f49af707d216d5",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          0.1,
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ],
+        [
+          0.1,
+          0.74,
+          0.74,
+          0.74,
+          0.74
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1.15,
+          1.15,
+          1.15,
+          1.15
+        ],
+        [
+          0.1,
+          1.15,
+          1.15,
+          1.15,
+          1.15
+        ],
+        [
+          0.1,
+          1.15,
+          1.15,
+          1.15,
+          1.15
+        ],
+        [
+          0.1,
+          1.15,
+          1.15,
+          1.15,
+          1.15
+        ],
+        [
+          0.1,
+          1.15,
+          1.15,
+          1.15,
+          1.15
+        ],
+        [
+          0.1,
+          1.15,
+          1.15,
+          1.15,
+          1.15
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    },
+    "res50_2": {
+      "model": "res50",
+      "source_gpu_count": 2,
+      "path": "simulator/models/res50_2.py",
+      "sha256": "508dcc6f1430ce2b136cc0e22c8007334bbfaa55b71a74cb956e5b1975ebb5da",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ],
+        [
+          0.74,
+          0.74,
+          0.74,
+          0.74
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "res50_4": {
+      "model": "res50",
+      "source_gpu_count": 4,
+      "path": "simulator/models/res50_4.py",
+      "sha256": "52f1513e3f61972f16c1587a821829d8ca5a88f1c15e23687aec440ff59ca752",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ],
+        [
+          0.74,
+          0.74,
+          0.74,
+          0.74
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "shufflenet_1": {
+      "model": "shufflenet",
+      "source_gpu_count": 1,
+      "path": "simulator/models/shufflenet_1.py",
+      "sha256": "943edd590e082536a08e715a1e193355227cc6ecc57831d444a627c9239d40ef",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          0.1,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.1,
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          0.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.1,
+          1.25,
+          1.25,
+          1.25,
+          1.25
+        ],
+        [
+          0.1,
+          1.53,
+          1.53,
+          1.53,
+          1.53
+        ],
+        [
+          0.1,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          0.1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          0.1,
+          2,
+          2.89,
+          2.89,
+          2.89
+        ],
+        [
+          0.1,
+          2,
+          2.89,
+          2.89,
+          2.89
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    },
+    "shufflenet_12": {
+      "model": "shufflenet",
+      "source_gpu_count": 12,
+      "path": "simulator/models/shufflenet_12.py",
+      "sha256": "103e1f36b64148852f26a83a5b450cf5689c6b8d84b963350bbf795c74f9cfe6",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1.25,
+          1.25,
+          1.25,
+          1.25
+        ],
+        [
+          1.53,
+          1.53,
+          1.53,
+          1.53
+        ],
+        [
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "shufflenet_2": {
+      "model": "shufflenet",
+      "source_gpu_count": 2,
+      "path": "simulator/models/shufflenet_2.py",
+      "sha256": "c16ff833f39b916e518661ede7f92c02cc0b6b983fca7866e600966c82fbddca",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1.25,
+          1.25,
+          1.25,
+          1.25
+        ],
+        [
+          1.53,
+          1.53,
+          1.53,
+          1.53
+        ],
+        [
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          2.33,
+          2.33,
+          2.33,
+          2.33
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "shufflenet_4": {
+      "model": "shufflenet",
+      "source_gpu_count": 4,
+      "path": "simulator/models/shufflenet_4.py",
+      "sha256": "343eaeb22bfa67e35948fadf22c9d7d53d7476152853b8aea7ed90018104ed66",
+      "source_batch": 512,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1.25,
+          1.25,
+          1.25,
+          1.25
+        ],
+        [
+          1.53,
+          1.53,
+          1.53,
+          1.53
+        ],
+        [
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "transformer_1": {
+      "model": "transformer",
+      "source_gpu_count": 1,
+      "path": "simulator/models/transformer_1.py",
+      "sha256": "b94400efd9f69ece0bf8ead28646556e903f384a68ee8c80e1ccb9aa213194f5",
+      "source_batch": 128,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    },
+    "transformer_2": {
+      "model": "transformer",
+      "source_gpu_count": 2,
+      "path": "simulator/models/transformer_2.py",
+      "sha256": "a225f5b34c8ab6a750b48f652e2404268a3020bc809f4c10c0556232c61772b8",
+      "source_batch": 128,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "transformer_4": {
+      "model": "transformer",
+      "source_gpu_count": 4,
+      "path": "simulator/models/transformer_4.py",
+      "sha256": "0dd3de827501550d4ee80f0b4c71661b512704600044de1dc33734ebfa823849",
+      "source_batch": 128,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": null,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference_rate": null,
+      "usable_in_this_experiment": false,
+      "scope": "archived only: GPU count, axis alignment, or nonpositive cells"
+    },
+    "vae_1": {
+      "model": "vae",
+      "source_gpu_count": 1,
+      "path": "simulator/models/vae_1.py",
+      "sha256": "44116e4e7b7e025b2c7a31dfd8aed9dc147b39c35e66b5e68284ae7ec4ad42d5",
+      "source_batch": 20,
+      "cpu_axis_per_gpu": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        24
+      ],
+      "ram_axis_per_gpu": [
+        20.83,
+        62.5,
+        125,
+        187.5,
+        250
+      ],
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "reference_rate": 1,
+      "usable_in_this_experiment": true,
+      "scope": "positive, aligned single-GPU V100 template"
+    }
+  }
+}

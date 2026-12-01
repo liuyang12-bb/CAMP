@@ -1,0 +1,66 @@
+[
+  {
+    "workload": "W1",
+    "pressure": "P1",
+    "multi_node_jobs": 17,
+    "candidate_jobs": 60,
+    "nodes_passing_pair_audit": 44,
+    "max_observed_camp_ms": 299.21029999968596
+  },
+  {
+    "workload": "W1",
+    "pressure": "P2",
+    "multi_node_jobs": 20,
+    "candidate_jobs": 60,
+    "nodes_passing_pair_audit": 24,
+    "max_observed_camp_ms": 249.02759999895352
+  },
+  {
+    "workload": "W1",
+    "pressure": "P3",
+    "multi_node_jobs": 17,
+    "candidate_jobs": 56,
+    "nodes_passing_pair_audit": 27,
+    "max_observed_camp_ms": 205.78720000048634
+  },
+  {
+    "workload": "W1",
+    "pressure": "P4",
+    "multi_node_jobs": 20,
+    "candidate_jobs": 60,
+    "nodes_passing_pair_audit": 55,
+    "max_observed_camp_ms": 259.87850000092294
+  },
+  {
+    "workload": "W2",
+    "pressure": "P1",
+    "multi_node_jobs": 20,
+    "candidate_jobs": 80,
+    "nodes_passing_pair_audit": 49,
+    "max_observed_camp_ms": 135.4393000001437
+  },
+  {
+    "workload": "W2",
+    "pressure": "P2",
+    "multi_node_jobs": 20,
+    "candidate_jobs": 80,
+    "nodes_passing_pair_audit": 34,
+    "max_observed_camp_ms": 201.9003999994311
+  },
+  {
+    "workload": "W2",
+    "pressure": "P3",
+    "multi_node_jobs": 20,
+    "candidate_jobs": 72,
+    "nodes_passing_pair_audit": 59,
+    "max_observed_camp_ms": 129.83840000015334
+  },
+  {
+    "workload": "W2",
+    "pressure": "P4",
+    "multi_node_jobs": 20,
+    "candidate_jobs": 73,
+    "nodes_passing_pair_audit": 35,
+    "max_observed_camp_ms": 189.70259999696282
+  }
+]

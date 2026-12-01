@@ -8,6 +8,8 @@ from pathlib import Path
 
 from .model import EPS, GPUConfig, RAM_GIB, RAM_SYNERGY, Resources, frozen, resources_for_gpus
 
+SIMULATION_KINDS = {"official_template", "synthetic_debug", "shared_normalized_template"}
+
 
 def valid_resources(resources):
     return all(math.isfinite(x) and x >= 0 for x in (resources.cpu, resources.ram))
@@ -42,7 +44,7 @@ class ResourceProfile:
             raise ValueError("invalid quota in profile")
         if not self.minimum.fits(self.optimal):
             raise ValueError("profile minimum exceeds optimal quota")
-        simulation = self.profile_kind in {"official_template", "synthetic_debug"}
+        simulation = self.profile_kind in SIMULATION_KINDS
         confidence = self.profile_confidence
         if (not self.profile_source or not self.profile_version
                 or confidence is None and not simulation
@@ -75,12 +77,24 @@ class ResourceProfile:
     def ratio(self, quota, baseline=None):
         return self.rate(quota) / self.rate(baseline or self.baseline)
 
+    def execution_ratio(self, quota, proportional):
+        # Shared tables have a single source reference, even after a move to a
+        # node with a different proportional CPU/RAM quota.
+        reference = self.baseline if self.uses_node_reference else proportional
+        return self.ratio(quota, reference)
+
+    @property
+    def uses_node_reference(self):
+        return self.profile_kind == "shared_normalized_template"
+
     def supports(self, node, gpus):
         """A whole-job curve can be applied only on a node holding all its GPUs."""
         if (self.config.gpu_count != gpus or self.config.gpu_type != node.id[0]
                 or self.ram_unit != node.ram_unit):
             return False
         proportional = node.proportional(gpus)
+        if self.uses_node_reference:
+            return self.minimum.fits(proportional)
         return proportional.fits(self.baseline) and self.baseline.fits(proportional)
 
     @property

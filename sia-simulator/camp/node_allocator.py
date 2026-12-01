@@ -21,7 +21,7 @@ class LocalJob:
     def goodput(self, quota):
         if self.profile is None:
             return self.base_goodput
-        return self.base_goodput * self.profile.ratio(quota, self.proportional)
+        return self.base_goodput * self.profile.execution_ratio(quota, self.proportional)
 
 
 def local_job(state, sia, profiles, sensitivities, job, node, gpus):

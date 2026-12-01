@@ -36,7 +36,10 @@ def camp_schedule(cluster_state, sia_decision, profiles=None, config=None, *, mo
         supported = (len(set(placement)) == 1 and decision.scale_unit == 1 and
                      (profile is None or profile.supports(node, len(placement))))
         previous = cluster_state.prior_sensitivity.get((job, config_key))
-        sensitivity = classify_resource_sensitivity(profile if supported else None, config, previous)
+        reference = (node.proportional(len(placement))
+                     if supported and profile is not None and profile.uses_node_reference else None)
+        sensitivity = classify_resource_sensitivity(profile if supported else None, config,
+                                                    previous, baseline=reference)
         classified[job] = sensitivity
         profile_log[job] = {
             "status": "eligible" if sensitivity.category != Sensitivity.UNKNOWN else (
@@ -48,6 +51,8 @@ def camp_schedule(cluster_state, sia_decision, profiles=None, config=None, *, mo
             "kind": profile.profile_kind if profile else None,
             "input_scope": profile.input_scope if profile else None,
             "ram_unit": node.ram_unit,
+            "proportional_on_initial_node": (None if reference is None else
+                                             {"cpu": reference.cpu, "ram": reference.ram}),
         }
         if sensitivity.category != Sensitivity.UNKNOWN:
             loaded[job] = profile

@@ -31,6 +31,7 @@ class PairingDiagnostics:
     candidate_generation_ms: float = 0.0
     node_checks_ms: float = 0.0
     node_trials: tuple[dict, ...] = ()
+    jobs_with_partner: int = 0
 
 
 @dataclass(frozen=True)
@@ -71,9 +72,9 @@ class ResourceComplementaryMatcher:
 
     def _score(self, left, right):
         a, b = (self.profiles[job] for job in (left, right))
-        first, second = a.optimal - a.baseline, b.optimal - b.baseline
-        combined = (a.optimal + b.optimal) - (a.baseline + b.baseline)
-        base = a.baseline + b.baseline
+        first, second = (self.sensitivities[job].delta for job in (left, right))
+        combined = first + second
+        base = a.optimal + b.optimal - combined
         return sum(
             (abs(x) + abs(y) - abs(z)) / max(reference, EPS)
             for x, y, z, reference in (
@@ -131,7 +132,8 @@ class ResourceComplementaryMatcher:
         a, b = self._entry(left, node), self._entry(right, node)
         audit = {
             "job_a": left, "job_b": right, "candidate_node": node,
-            "complementarity_score": score, "pair_goodput_before": a.base_goodput + b.base_goodput,
+            "complementarity_score": score,
+            "pair_goodput_before": a.goodput(a.proportional) + b.goodput(b.proportional),
             "pair_goodput_after": None, "pair_gain": None, "pair_relative_gain": None,
             "node_goodput_before": None, "node_goodput_after": None,
             "other_jobs_goodput_change": {}, "other_jobs_quota_change": {},
@@ -172,6 +174,8 @@ class ResourceComplementaryMatcher:
         changes = {}
         quota_changes = {}
         below_protected = []
+        old_pair_rates, new_pair_rates = {}, {}
+        shared_response = any(self.profiles[j].uses_node_reference for j in moved)
         for node in sorted(affected):
             before_jobs = self.placer.residents[node]
             after_jobs = (before_jobs - moved) | (moved if node == destination else set())
@@ -179,11 +183,14 @@ class ResourceComplementaryMatcher:
             after_pairs = (*committed, offer) if node == destination else committed
             old_rates, old_quotas = self._node_snapshot(node, before_jobs, committed)
             new_rates, new_quotas = self._node_snapshot(node, after_jobs, after_pairs)
+            old_pair_rates.update({j: old_rates[j] for j in before_jobs & moved})
+            new_pair_rates.update({j: new_rates[j] for j in after_jobs & moved})
             for job in sorted((before_jobs & after_jobs) - moved):
                 entry = self._entry(job, node)
                 # A checkpoint may already be running below its prospective
                 # proportional quota. The pairing must preserve its committed rate.
-                floor = old_rates[job] if entry.locked else entry.goodput(entry.proportional)
+                floor = (old_rates[job] if entry.locked or shared_response
+                         else entry.goodput(entry.proportional))
                 if new_rates[job] + EPS < floor:
                     below_protected.append(job)
                 changes[job] = new_rates[job] - old_rates[job]
@@ -196,10 +203,14 @@ class ResourceComplementaryMatcher:
                 audit.update(node_goodput_before=before, node_goodput_after=after)
         audit["other_jobs_goodput_change"] = changes
         audit["other_jobs_quota_change"] = quota_changes
+        audit["pair_penalty_from_current_placement"] = {
+            j: new_pair_rates[j] - old_pair_rates[j] for j in offer.jobs}
         audit["affected_goodput_before"] = sum(n["before"] for n in audit["affected_nodes"])
         audit["affected_goodput_after"] = sum(n["after"] for n in audit["affected_nodes"])
         if below_protected:
             raise AllocationError(f"residents would fall below protected Goodput: {below_protected}")
+        if shared_response and any(new_pair_rates[j] + EPS < old_pair_rates[j] for j in offer.jobs):
+            raise AllocationError("pair member would fall below its current optimized Goodput")
         if (audit["node_goodput_after"] + EPS < audit["node_goodput_before"]
                 or audit["affected_goodput_after"] + EPS < audit["affected_goodput_before"]):
             raise AllocationError("node or affected-node Aggregate Goodput would decrease")
@@ -232,6 +243,7 @@ class ResourceComplementaryMatcher:
                 buckets[item.config.gpu_type][demand][job] = None
         pairs, matched = [], set()
         checks = 0
+        jobs_with_partner = set()
         order = sorted(group, key=lambda j: (j not in self.placer.pinned, j))
         generation_ms = (perf_counter() - generation_start) * 1000
         for left in order:
@@ -247,6 +259,9 @@ class ResourceComplementaryMatcher:
             )
             candidates = list(islice(chain.from_iterable(by_demand[k] for n, k in compatible if n),
                                      self.config.candidate_limit))
+            if candidates:
+                jobs_with_partner.add(left)
+                jobs_with_partner.update(candidates)
             generation_ms += (perf_counter() - generation_start) * 1000
             valid = []
             failures = set()
@@ -280,5 +295,5 @@ class ResourceComplementaryMatcher:
         diagnostics = PairingDiagnostics(checks, len(group), len(matched) / max(1, len(group)),
                                          (perf_counter() - start) * 1000, frozen(reasons),
                                          self.node_checks, generation_ms, self.node_checks_ms,
-                                         tuple(self.node_trials))
+                                         tuple(self.node_trials), len(jobs_with_partner))
         return PairingResult(tuple(pairs), diagnostics)

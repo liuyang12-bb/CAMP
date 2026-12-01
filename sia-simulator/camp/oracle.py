@@ -1,13 +1,14 @@
 """Exact small-node oracle on the supplied discrete quota points."""
 
-from .model import Resources
+from .model import EPS, Resources
 
 
-def discrete_oracle(jobs, capacity):
+def discrete_oracle(jobs, capacity, *, preserve_proportional=False):
     """Return maximum total Goodput over a fixed physical placement.
 
     Dynamic programming merges partial assignments with the same CPU/RAM sum.
     Each job chooses one measured grid point, its proportional point, or its floor.
+    Optionally require each job to reach its proportional Goodput.
     """
     states = {Resources(0, 0): 0.0}
     for job in jobs:
@@ -19,6 +20,9 @@ def discrete_oracle(jobs, capacity):
             candidates = {job.proportional, job.floor, *job.profile.response_matrix}
         options = [(quota, job.goodput(quota)) for quota in candidates
                    if job.floor.fits(quota) and quota.fits(capacity)]
+        if preserve_proportional:
+            minimum_goodput = job.goodput(job.proportional)
+            options = [(q, rate) for q, rate in options if rate >= minimum_goodput - EPS]
         # Eliminate dominated allocations without changing the discrete optimum.
         options.sort(key=lambda item: (item[0].cpu, item[0].ram))
         frontier = []

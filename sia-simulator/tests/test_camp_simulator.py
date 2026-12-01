@@ -7,11 +7,11 @@ from unittest.mock import patch
 import pandas as pd
 
 import simulator_config
-from camp.model import AllocationError, Resources
+from camp.model import AllocationError, GPUConfig, Resources
 from camp.oracle import discrete_oracle
 from camp.node_allocator import LocalJob
 from camp.resource_sensitivity import Sensitivity
-from camp.resource_profile import ResourceProfiles
+from camp.resource_profile import ResourceProfiles, make_profile
 from camp.simulator import CampCluster, CampPolicy, effective_batch
 from cluster import Cluster
 from sia import SiaPolicy
@@ -121,3 +121,16 @@ class SimulatorTests(unittest.TestCase):
         self.assertEqual(discrete_oracle([job, job], Resources(4, 4)), 6)
         with self.assertRaises(ValueError):
             discrete_oracle([job, job], Resources(3, 4))
+
+    def test_proportional_oracle_cannot_trade_away_one_jobs_throughput(self):
+        base, floor = Resources(2, 2), Resources(1, 1)
+        config = GPUConfig("test", 1, 64, "dp")
+        first = {Resources(c, r): {1: .25, 2: 1, 3: 4}[min(c, r)]
+                 for c in range(1, 4) for r in range(1, 4)}
+        second = {q: min(1, min(q.cpu, q.ram) / 2) for q in first}
+        jobs = []
+        for name, matrix in [("sensitive", first), ("resident", second)]:
+            profile = make_profile(name, config, base, floor, matrix, "test", 1, "1")
+            jobs.append(LocalJob(name, base, floor, None, False, profile, 1, Sensitivity.DUAL))
+        self.assertEqual(discrete_oracle(jobs, Resources(4, 4)), 4.5)
+        self.assertEqual(discrete_oracle(jobs, Resources(4, 4), preserve_proportional=True), 2)

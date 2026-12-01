@@ -1,0 +1,3887 @@
+{
+  "synergy_commit": "1bb2bed6edc9c5f953d0b7f0a40e4fdad053489c",
+  "source_file_sha256": {
+    "simulator/jobs/job.py": "a0235893b9a6fb92cce759f23f002e594340b0d9396fca33b686be831f705617",
+    "simulator/models/alexnet_1.py": "c4771e77a16b2f78dfa6573206f08598a5439f38ec3e1218732030cf8ab6cbf0",
+    "simulator/models/deepspeech_1.py": "12ad13c0ab47c9c7c3b509216896bb92b43ce6890e13932e4bf6cea20f0d37ad",
+    "simulator/models/m5_1.py": "9065b66ee51776afd159e0d6651c239736e09ead925c7bfd751ab88a36ad4289",
+    "simulator/models/mobilenet_1.py": "cc391202abf16eea04312679db49c82fb90633dc87d1b22cb745733d41ab7caf",
+    "simulator/models/res18_1.py": "4fcffdb1df86aab60091c16703be616c0241ba11f81522988504921d96225d16",
+    "simulator/models/shufflenet_1.py": "943edd590e082536a08e715a1e193355227cc6ecc57831d444a627c9239d40ef",
+    "simulator/models/transformer_1.py": "b94400efd9f69ece0bf8ead28646556e903f384a68ee8c80e1ccb9aa213194f5",
+    "simulator/configs/default_cluster.ini": "498a7f92efd4f08a3f7c1289b771ad3b0d13339c4e92a5956b66dea7af425529",
+    "simulator/configs/cluster_6.ini": "a8d3bb30728e85aa05a76dc86946c2d39e4ad912a0a3eccee488122511fc459b"
+  },
+  "simulation": {
+    "gpu_family": "V100",
+    "same_family_partitions": {
+      "v100-a": 2,
+      "v100-b": 2
+    },
+    "gpus_per_node": 4,
+    "normalized_work_per_job": 3600,
+    "source_dram_units": "Synergy simulator's nominal memory quota units",
+    "workload_models": [
+      "res18",
+      "mobilenet",
+      "m5",
+      "transformer",
+      "res18",
+      "alexnet",
+      "m5",
+      "deepspeech",
+      "mobilenet",
+      "shufflenet",
+      "transformer",
+      "deepspeech"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "scenarios": {
+    "default": {
+      "proportional_per_gpu": {
+        "cpu": 3.0,
+        "ram": 62.5
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "models": {
+            "job-00": "mobilenet",
+            "job-01": "shufflenet",
+            "job-02": "mobilenet",
+            "job-03": "alexnet",
+            "job-04": "transformer",
+            "job-05": "m5",
+            "job-06": "transformer",
+            "job-07": "deepspeech",
+            "job-08": "res18",
+            "job-09": "res18",
+            "job-10": "deepspeech",
+            "job-11": "m5"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.43,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.6,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 3.83,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.2222942320155541,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4,
+                "insensitive": 4
+              },
+              "schedule_ms": 0.9749999990162905,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 14.05,
+              "mean_simulated_jct_s": 3243.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.43,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.6,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 3.83,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.08943616331821125,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4,
+                "insensitive": 4
+              },
+              "schedule_ms": 3.3879000002343673,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.55,
+                "job-03": 2.0,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 2322.5806451612902,
+                "job-03": 1800.0,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.43,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.6,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 3.83,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.2222942320155541,
+              "pairs": 1,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4,
+                "insensitive": 4
+              },
+              "schedule_ms": 7.421099999191938,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 14.05,
+              "mean_simulated_jct_s": 3243.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.43,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.6,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 3.83,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.08943616331821125,
+              "pairs": 1,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4,
+                "insensitive": 4
+              },
+              "schedule_ms": 6.838199999037897,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.55,
+                "job-03": 2.0,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 2322.5806451612902,
+                "job-03": 1800.0,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 17.08333333333334,
+            "node_optimization_D_vs_C_tput_pct": 17.08333333333334,
+            "full_D_vs_B_tput_pct": 0.0,
+            "full_D_vs_A_jct_reduction_pct": 9.901433691756278,
+            "full_D_vs_B_jct_reduction_pct": 0.0,
+            "placement_oracle_C_vs_A_tput_pct": 0.0
+          }
+        },
+        {
+          "seed": 1,
+          "models": {
+            "job-00": "deepspeech",
+            "job-01": "deepspeech",
+            "job-02": "res18",
+            "job-03": "mobilenet",
+            "job-04": "alexnet",
+            "job-05": "m5",
+            "job-06": "transformer",
+            "job-07": "transformer",
+            "job-08": "res18",
+            "job-09": "mobilenet",
+            "job-10": "shufflenet",
+            "job-11": "m5"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 14.399999999999999,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 3.85,
+                "('v100-a', 1)": 2.55
+              },
+              "oracle_gap_fraction": 0.16666666666666663,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 0.809300003311364,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 13.05,
+              "mean_simulated_jct_s": 3393.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 14.399999999999999,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 3.85,
+                "('v100-a', 1)": 2.55
+              },
+              "oracle_gap_fraction": 0.09374999999999989,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 4.349999999249121,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.55,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 2322.5806451612902,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 14.399999999999999,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 3.85,
+                "('v100-a', 1)": 2.55
+              },
+              "oracle_gap_fraction": 0.16666666666666663,
+              "pairs": 2,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 1.7655999981798232,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 13.05,
+              "mean_simulated_jct_s": 3393.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 14.399999999999999,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 3.85,
+                "('v100-a', 1)": 2.55
+              },
+              "oracle_gap_fraction": 0.09374999999999989,
+              "pairs": 2,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 4.504100001213374,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.55,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 2322.5806451612902,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 8.750000000000014,
+            "node_optimization_D_vs_C_tput_pct": 8.750000000000014,
+            "full_D_vs_B_tput_pct": 0.0,
+            "full_D_vs_A_jct_reduction_pct": 5.734767025089605,
+            "full_D_vs_B_jct_reduction_pct": 0.0,
+            "placement_oracle_C_vs_A_tput_pct": 0.0
+          }
+        },
+        {
+          "seed": 2,
+          "models": {
+            "job-00": "shufflenet",
+            "job-01": "deepspeech",
+            "job-02": "transformer",
+            "job-03": "res18",
+            "job-04": "deepspeech",
+            "job-05": "m5",
+            "job-06": "mobilenet",
+            "job-07": "m5",
+            "job-08": "alexnet",
+            "job-09": "transformer",
+            "job-10": "mobilenet",
+            "job-11": "res18"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.19,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 4.24,
+                "('v100-a', 1)": 3.4
+              },
+              "oracle_gap_fraction": 0.25880172946263136,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "dual-sensitive": 4,
+                "insensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 1.2368999996397179,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 14.450000000000001,
+              "mean_simulated_jct_s": 3218.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.19,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 4.24,
+                "('v100-a', 1)": 3.4
+              },
+              "oracle_gap_fraction": 0.10747374922791852,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "dual-sensitive": 4,
+                "insensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 3.177399998094188,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 2.4,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.55,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 1500.0,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 2322.5806451612902,
+                "job-11": 3600.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.19,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 4.24,
+                "('v100-a', 1)": 3.4
+              },
+              "oracle_gap_fraction": 0.25880172946263136,
+              "pairs": 1,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "dual-sensitive": 4,
+                "insensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 6.781800002499949,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 14.450000000000001,
+              "mean_simulated_jct_s": 3218.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.19,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 4.24,
+                "('v100-a', 1)": 3.4
+              },
+              "oracle_gap_fraction": 0.10747374922791852,
+              "pairs": 1,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "dual-sensitive": 4,
+                "insensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 6.90980000217678,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 2.4,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.55,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 1500.0,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 2322.5806451612902,
+                "job-11": 3600.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 20.416666666666682,
+            "node_optimization_D_vs_C_tput_pct": 20.416666666666682,
+            "full_D_vs_B_tput_pct": 0.0,
+            "full_D_vs_A_jct_reduction_pct": 10.59587813620072,
+            "full_D_vs_B_jct_reduction_pct": 0.0,
+            "placement_oracle_C_vs_A_tput_pct": 0.0
+          }
+        },
+        {
+          "seed": 3,
+          "models": {
+            "job-00": "mobilenet",
+            "job-01": "deepspeech",
+            "job-02": "transformer",
+            "job-03": "res18",
+            "job-04": "m5",
+            "job-05": "deepspeech",
+            "job-06": "res18",
+            "job-07": "alexnet",
+            "job-08": "m5",
+            "job-09": "mobilenet",
+            "job-10": "shufflenet",
+            "job-11": "transformer"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.38,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.6,
+                "('v100-a', 0)": 3.75,
+                "('v100-b', 1)": 4.53,
+                "('v100-a', 1)": 3.5
+              },
+              "oracle_gap_fraction": 0.26739926739926734,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "cpu-sensitive": 4,
+                "insensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 0.7593000009364914,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 13.9,
+              "mean_simulated_jct_s": 3325.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.38,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.6,
+                "('v100-a', 0)": 3.75,
+                "('v100-b', 1)": 4.53,
+                "('v100-a', 1)": 3.5
+              },
+              "oracle_gap_fraction": 0.1514041514041513,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "cpu-sensitive": 4,
+                "insensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 2.2735000020475127,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 2.4,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.5,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 1500.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 2400.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.38,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.6,
+                "('v100-a', 0)": 3.75,
+                "('v100-b', 1)": 4.53,
+                "('v100-a', 1)": 3.5
+              },
+              "oracle_gap_fraction": 0.26739926739926734,
+              "pairs": 1,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "cpu-sensitive": 4,
+                "insensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 5.4935000007390045,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 13.9,
+              "mean_simulated_jct_s": 3325.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.38,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.6,
+                "('v100-a', 0)": 3.75,
+                "('v100-b', 1)": 4.53,
+                "('v100-a', 1)": 3.5
+              },
+              "oracle_gap_fraction": 0.1514041514041513,
+              "pairs": 1,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "cpu-sensitive": 4,
+                "insensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 6.813699998019729,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 2.4,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.5,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 1500.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 2400.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 15.833333333333343,
+            "node_optimization_D_vs_C_tput_pct": 15.833333333333343,
+            "full_D_vs_B_tput_pct": 0.0,
+            "full_D_vs_A_jct_reduction_pct": 7.638888888888884,
+            "full_D_vs_B_jct_reduction_pct": 0.0,
+            "placement_oracle_C_vs_A_tput_pct": 0.0
+          }
+        },
+        {
+          "seed": 4,
+          "models": {
+            "job-00": "deepspeech",
+            "job-01": "m5",
+            "job-02": "mobilenet",
+            "job-03": "transformer",
+            "job-04": "alexnet",
+            "job-05": "res18",
+            "job-06": "shufflenet",
+            "job-07": "deepspeech",
+            "job-08": "m5",
+            "job-09": "mobilenet",
+            "job-10": "res18",
+            "job-11": "transformer"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.55,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 4.0,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.22829581993569137,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "dual-sensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 0.7913999979791697,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 14.05,
+              "mean_simulated_jct_s": 3243.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.55,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 4.0,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.09646302250803862,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "dual-sensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 2.5425999992876314,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.5,
+                "job-02": 1.55,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 2.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 2400.0,
+                "job-02": 2322.5806451612902,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 1800.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.55,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 4.0,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.22829581993569137,
+              "pairs": 1,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "dual-sensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 5.576799998380011,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 14.05,
+              "mean_simulated_jct_s": 3243.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.55,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 4.0,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.09646302250803862,
+              "pairs": 1,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "dual-sensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 6.074699998862343,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.5,
+                "job-02": 1.55,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 2.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 2400.0,
+                "job-02": 2322.5806451612902,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 1800.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 17.08333333333334,
+            "node_optimization_D_vs_C_tput_pct": 17.08333333333334,
+            "full_D_vs_B_tput_pct": 0.0,
+            "full_D_vs_A_jct_reduction_pct": 9.901433691756278,
+            "full_D_vs_B_jct_reduction_pct": 0.0,
+            "placement_oracle_C_vs_A_tput_pct": 0.0
+          }
+        },
+        {
+          "seed": 5,
+          "models": {
+            "job-00": "transformer",
+            "job-01": "m5",
+            "job-02": "deepspeech",
+            "job-03": "deepspeech",
+            "job-04": "mobilenet",
+            "job-05": "transformer",
+            "job-06": "m5",
+            "job-07": "res18",
+            "job-08": "mobilenet",
+            "job-09": "alexnet",
+            "job-10": "res18",
+            "job-11": "shufflenet"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.41,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.53,
+                "('v100-b', 1)": 3.83,
+                "('v100-a', 1)": 3.5
+              },
+              "oracle_gap_fraction": 0.2687385740402194,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "dual-sensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 0.7813000011083204,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 14.55,
+              "mean_simulated_jct_s": 3213.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.41,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.53,
+                "('v100-b', 1)": 3.83,
+                "('v100-a', 1)": 3.5
+              },
+              "oracle_gap_fraction": 0.11334552102376594,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "dual-sensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 2.3925000023155008,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.5,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 2.5,
+                "job-07": 1.0,
+                "job-08": 1.55,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 2400.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 1440.0,
+                "job-07": 3600.0,
+                "job-08": 2322.5806451612902,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.41,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.53,
+                "('v100-b', 1)": 3.83,
+                "('v100-a', 1)": 3.5
+              },
+              "oracle_gap_fraction": 0.2687385740402194,
+              "pairs": 1,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "dual-sensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 3.5476999983075075,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 14.55,
+              "mean_simulated_jct_s": 3213.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 16.41,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.55,
+                "('v100-a', 0)": 4.53,
+                "('v100-b', 1)": 3.83,
+                "('v100-a', 1)": 3.5
+              },
+              "oracle_gap_fraction": 0.11334552102376594,
+              "pairs": 1,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "dual-sensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 4.9202999980479944,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.5,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 2.5,
+                "job-07": 1.0,
+                "job-08": 1.55,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 2400.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 1440.0,
+                "job-07": 3600.0,
+                "job-08": 2322.5806451612902,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 21.250000000000014,
+            "node_optimization_D_vs_C_tput_pct": 21.250000000000014,
+            "full_D_vs_B_tput_pct": 0.0,
+            "full_D_vs_A_jct_reduction_pct": 10.734767025089608,
+            "full_D_vs_B_jct_reduction_pct": 0.0,
+            "placement_oracle_C_vs_A_tput_pct": 0.0
+          }
+        },
+        {
+          "seed": 6,
+          "models": {
+            "job-00": "m5",
+            "job-01": "alexnet",
+            "job-02": "m5",
+            "job-03": "transformer",
+            "job-04": "mobilenet",
+            "job-05": "transformer",
+            "job-06": "deepspeech",
+            "job-07": "res18",
+            "job-08": "res18",
+            "job-09": "deepspeech",
+            "job-10": "mobilenet",
+            "job-11": "shufflenet"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 14.280000000000001,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 4.28,
+                "('v100-b', 1)": 4.0,
+                "('v100-a', 1)": 2.0
+              },
+              "oracle_gap_fraction": 0.1596638655462186,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "dual-sensitive": 4,
+                "insensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 0.7593000009364914,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 12.5,
+              "mean_simulated_jct_s": 3500.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 14.280000000000001,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 4.28,
+                "('v100-b', 1)": 4.0,
+                "('v100-a', 1)": 2.0
+              },
+              "oracle_gap_fraction": 0.1246498599439777,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "dual-sensitive": 4,
+                "insensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 2.4033000008785166,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.5,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 2400.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 14.280000000000001,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 4.28,
+                "('v100-b', 1)": 4.0,
+                "('v100-a', 1)": 2.0
+              },
+              "oracle_gap_fraction": 0.1596638655462186,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "dual-sensitive": 4,
+                "insensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 2.6791000018420164,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 12.5,
+              "mean_simulated_jct_s": 3500.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 14.280000000000001,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 4.28,
+                "('v100-b', 1)": 4.0,
+                "('v100-a', 1)": 2.0
+              },
+              "oracle_gap_fraction": 0.1246498599439777,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "dual-sensitive": 4,
+                "insensitive": 4,
+                "cpu-sensitive": 4
+              },
+              "schedule_ms": 5.101800001284573,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.5,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 2400.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 4.166666666666674,
+            "node_optimization_D_vs_C_tput_pct": 4.166666666666674,
+            "full_D_vs_B_tput_pct": 0.0,
+            "full_D_vs_A_jct_reduction_pct": 2.777777777777779,
+            "full_D_vs_B_jct_reduction_pct": 0.0,
+            "placement_oracle_C_vs_A_tput_pct": 0.0
+          }
+        },
+        {
+          "seed": 7,
+          "models": {
+            "job-00": "deepspeech",
+            "job-01": "deepspeech",
+            "job-02": "transformer",
+            "job-03": "transformer",
+            "job-04": "mobilenet",
+            "job-05": "res18",
+            "job-06": "shufflenet",
+            "job-07": "mobilenet",
+            "job-08": "res18",
+            "job-09": "m5",
+            "job-10": "m5",
+            "job-11": "alexnet"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.36,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 3.83,
+                "('v100-b', 1)": 4.53,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.21875,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 0.8401999984926078,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 14.05,
+              "mean_simulated_jct_s": 3243.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.36,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 3.83,
+                "('v100-b', 1)": 4.53,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.08528645833333326,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 4.318800001783529,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 2.0,
+                "job-07": 1.55,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.5,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 1800.0,
+                "job-07": 2322.5806451612902,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 2400.0,
+                "job-11": 3600.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 12.0,
+              "mean_simulated_jct_s": 3600.0,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.36,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 3.83,
+                "('v100-b', 1)": 4.53,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.21875,
+              "pairs": 2,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 4.384399999253219,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 3600.0,
+                "job-11": 3600.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 14.05,
+              "mean_simulated_jct_s": 3243.548387096774,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 15.36,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 4.0,
+                "('v100-a', 0)": 3.83,
+                "('v100-b', 1)": 4.53,
+                "('v100-a', 1)": 3.0
+              },
+              "oracle_gap_fraction": 0.08528645833333326,
+              "pairs": 2,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 4,
+                "cpu-sensitive": 4,
+                "dual-sensitive": 4
+              },
+              "schedule_ms": 5.157200001121964,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.0,
+                "job-05": 1.0,
+                "job-06": 2.0,
+                "job-07": 1.55,
+                "job-08": 1.0,
+                "job-09": 1.0,
+                "job-10": 1.5,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 3600.0,
+                "job-05": 3600.0,
+                "job-06": 1800.0,
+                "job-07": 2322.5806451612902,
+                "job-08": 3600.0,
+                "job-09": 3600.0,
+                "job-10": 2400.0,
+                "job-11": 3600.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 17.08333333333334,
+            "node_optimization_D_vs_C_tput_pct": 17.08333333333334,
+            "full_D_vs_B_tput_pct": 0.0,
+            "full_D_vs_A_jct_reduction_pct": 9.901433691756278,
+            "full_D_vs_B_jct_reduction_pct": 0.0,
+            "placement_oracle_C_vs_A_tput_pct": 0.0
+          }
+        }
+      ],
+      "paired_comparisons": {
+        "node_optimization_B_vs_A_tput_pct": {
+          "mean": 15.208333333333343,
+          "min": 4.166666666666674,
+          "max": 21.250000000000014,
+          "positive": 8
+        },
+        "node_optimization_D_vs_C_tput_pct": {
+          "mean": 15.208333333333343,
+          "min": 4.166666666666674,
+          "max": 21.250000000000014,
+          "positive": 8
+        },
+        "full_D_vs_B_tput_pct": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "positive": 0
+        },
+        "full_D_vs_A_jct_reduction_pct": {
+          "mean": 8.398297491039429,
+          "min": 2.777777777777779,
+          "max": 10.734767025089608,
+          "positive": 8
+        },
+        "full_D_vs_B_jct_reduction_pct": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "positive": 0
+        },
+        "placement_oracle_C_vs_A_tput_pct": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "positive": 0
+        }
+      }
+    },
+    "six_cores": {
+      "proportional_per_gpu": {
+        "cpu": 6.0,
+        "ram": 62.5
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "models": {
+            "job-00": "mobilenet",
+            "job-01": "shufflenet",
+            "job-02": "mobilenet",
+            "job-03": "alexnet",
+            "job-04": "transformer",
+            "job-05": "m5",
+            "job-06": "transformer",
+            "job-07": "deepspeech",
+            "job-08": "res18",
+            "job-09": "res18",
+            "job-10": "deepspeech",
+            "job-11": "m5"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.73,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.449999999999999,
+                "('v100-a', 0)": 5.390000000000001,
+                "('v100-b', 1)": 4.95,
+                "('v100-a', 1)": 3.94
+              },
+              "oracle_gap_fraction": 0.175108538350217,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 0.7238000034703873,
+              "job_rates": {
+                "job-00": 1.55,
+                "job-01": 1.75,
+                "job-02": 1.55,
+                "job-03": 1.75,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.75,
+                "job-09": 1.75,
+                "job-10": 1.0,
+                "job-11": 1.5
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2322.5806451612902,
+                "job-01": 2057.1428571428573,
+                "job-02": 2322.5806451612902,
+                "job-03": 2057.1428571428573,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 2057.1428571428573,
+                "job-09": 2057.1428571428573,
+                "job-10": 3600.0,
+                "job-11": 2400.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 20.73,
+              "mean_simulated_jct_s": 2442.9438188937816,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.73,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.449999999999999,
+                "('v100-a', 0)": 5.390000000000001,
+                "('v100-b', 1)": 4.95,
+                "('v100-a', 1)": 3.94
+              },
+              "oracle_gap_fraction": 0.0,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 2.5071000018215273,
+              "job_rates": {
+                "job-00": 1.55,
+                "job-01": 2.89,
+                "job-02": 1.55,
+                "job-03": 2.94,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 2.4,
+                "job-09": 2.4,
+                "job-10": 1.0,
+                "job-11": 1.5
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2322.5806451612902,
+                "job-01": 1245.674740484429,
+                "job-02": 2322.5806451612902,
+                "job-03": 1224.4897959183675,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 1500.0,
+                "job-09": 1500.0,
+                "job-10": 3600.0,
+                "job-11": 2400.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.73,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.45,
+                "('v100-a', 0)": 5.390000000000001,
+                "('v100-b', 1)": 4.949999999999999,
+                "('v100-a', 1)": 3.94
+              },
+              "oracle_gap_fraction": 0.175108538350217,
+              "pairs": 4,
+              "changed_initial_nodes": 4,
+              "categories": {
+                "insensitive": 6,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 2.2688999997626524,
+              "job_rates": {
+                "job-00": 1.55,
+                "job-01": 1.75,
+                "job-02": 1.55,
+                "job-03": 1.75,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.75,
+                "job-09": 1.75,
+                "job-10": 1.0,
+                "job-11": 1.5
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2322.5806451612902,
+                "job-01": 2057.1428571428573,
+                "job-02": 2322.5806451612902,
+                "job-03": 2057.1428571428573,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 2057.1428571428573,
+                "job-09": 2057.1428571428573,
+                "job-10": 3600.0,
+                "job-11": 2400.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 20.34,
+              "mean_simulated_jct_s": 2439.137590520079,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.73,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.45,
+                "('v100-a', 0)": 5.390000000000001,
+                "('v100-b', 1)": 4.949999999999999,
+                "('v100-a', 1)": 3.94
+              },
+              "oracle_gap_fraction": 0.01881331403762665,
+              "pairs": 4,
+              "changed_initial_nodes": 4,
+              "categories": {
+                "insensitive": 6,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 3.7310999978217296,
+              "job_rates": {
+                "job-00": 1.55,
+                "job-01": 2.0,
+                "job-02": 1.55,
+                "job-03": 2.94,
+                "job-04": 1.0,
+                "job-05": 2.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 2.4,
+                "job-09": 2.4,
+                "job-10": 1.0,
+                "job-11": 1.5
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2322.5806451612902,
+                "job-01": 1800.0,
+                "job-02": 2322.5806451612902,
+                "job-03": 1224.4897959183675,
+                "job-04": 3600.0,
+                "job-05": 1800.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 1500.0,
+                "job-09": 1500.0,
+                "job-10": 3600.0,
+                "job-11": 2400.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 21.228070175438596,
+            "node_optimization_D_vs_C_tput_pct": 18.947368421052623,
+            "full_D_vs_B_tput_pct": -1.881331403762665,
+            "full_D_vs_A_jct_reduction_pct": 8.742610837438425,
+            "full_D_vs_B_jct_reduction_pct": 0.1558049900396874,
+            "placement_oracle_C_vs_A_tput_pct": 0.0
+          }
+        },
+        {
+          "seed": 1,
+          "models": {
+            "job-00": "deepspeech",
+            "job-01": "deepspeech",
+            "job-02": "res18",
+            "job-03": "mobilenet",
+            "job-04": "alexnet",
+            "job-05": "m5",
+            "job-06": "transformer",
+            "job-07": "transformer",
+            "job-08": "res18",
+            "job-09": "mobilenet",
+            "job-10": "shufflenet",
+            "job-11": "m5"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 19.150000000000002,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.05,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 6.55,
+                "('v100-a', 1)": 2.55
+              },
+              "oracle_gap_fraction": 0.10704960835509136,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 1.0734999996202532,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.75,
+                "job-03": 1.55,
+                "job-04": 1.75,
+                "job-05": 1.5,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.75,
+                "job-09": 1.55,
+                "job-10": 1.75,
+                "job-11": 1.5
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 2057.1428571428573,
+                "job-03": 2322.5806451612902,
+                "job-04": 2057.1428571428573,
+                "job-05": 2400.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 2057.1428571428573,
+                "job-09": 2322.5806451612902,
+                "job-10": 2057.1428571428573,
+                "job-11": 2400.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 19.15,
+              "mean_simulated_jct_s": 2508.52534562212,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 19.150000000000002,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.05,
+                "('v100-a', 0)": 4.0,
+                "('v100-b', 1)": 6.55,
+                "('v100-a', 1)": 2.55
+              },
+              "oracle_gap_fraction": 2.220446049250313e-16,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 2.5563999988662545,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 2.4,
+                "job-03": 1.55,
+                "job-04": 2.0,
+                "job-05": 2.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 2.4,
+                "job-09": 1.55,
+                "job-10": 1.75,
+                "job-11": 1.5
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 1500.0,
+                "job-03": 2322.5806451612902,
+                "job-04": 1800.0,
+                "job-05": 1800.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 1500.0,
+                "job-09": 2322.5806451612902,
+                "job-10": 2057.1428571428573,
+                "job-11": 2400.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 19.439999999999998,
+              "placement_oracle_by_node": {
+                "('v100-b', 1)": 6.9,
+                "('v100-a', 0)": 4.0,
+                "('v100-a', 1)": 2.55,
+                "('v100-b', 0)": 5.99
+              },
+              "oracle_gap_fraction": 0.12037037037037024,
+              "pairs": 2,
+              "changed_initial_nodes": 1,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 3.9018000024952926,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.75,
+                "job-03": 1.55,
+                "job-04": 1.75,
+                "job-05": 1.5,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.75,
+                "job-09": 1.55,
+                "job-10": 1.75,
+                "job-11": 1.5
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 2057.1428571428573,
+                "job-03": 2322.5806451612902,
+                "job-04": 2057.1428571428573,
+                "job-05": 2400.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 2057.1428571428573,
+                "job-09": 2322.5806451612902,
+                "job-10": 2057.1428571428573,
+                "job-11": 2400.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 19.44,
+              "mean_simulated_jct_s": 2506.994733377222,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 19.439999999999998,
+              "placement_oracle_by_node": {
+                "('v100-b', 1)": 6.9,
+                "('v100-a', 0)": 4.0,
+                "('v100-a', 1)": 2.55,
+                "('v100-b', 0)": 5.99
+              },
+              "oracle_gap_fraction": -2.220446049250313e-16,
+              "pairs": 2,
+              "changed_initial_nodes": 1,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 5.271899997751461,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 2.4,
+                "job-03": 1.55,
+                "job-04": 2.94,
+                "job-05": 2.0,
+                "job-06": 1.0,
+                "job-07": 1.0,
+                "job-08": 1.75,
+                "job-09": 1.55,
+                "job-10": 1.75,
+                "job-11": 1.5
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 1500.0,
+                "job-03": 2322.5806451612902,
+                "job-04": 1224.4897959183675,
+                "job-05": 1800.0,
+                "job-06": 3600.0,
+                "job-07": 3600.0,
+                "job-08": 2057.1428571428573,
+                "job-09": 2322.5806451612902,
+                "job-10": 2057.1428571428573,
+                "job-11": 2400.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 11.988304093567237,
+            "node_optimization_D_vs_C_tput_pct": 13.684210526315788,
+            "full_D_vs_B_tput_pct": 1.5143603133159322,
+            "full_D_vs_A_jct_reduction_pct": 6.203817733990135,
+            "full_D_vs_B_jct_reduction_pct": 0.061016415384007594,
+            "placement_oracle_C_vs_A_tput_pct": 1.51436031331591
+          }
+        },
+        {
+          "seed": 2,
+          "models": {
+            "job-00": "shufflenet",
+            "job-01": "deepspeech",
+            "job-02": "transformer",
+            "job-03": "res18",
+            "job-04": "deepspeech",
+            "job-05": "m5",
+            "job-06": "mobilenet",
+            "job-07": "m5",
+            "job-08": "alexnet",
+            "job-09": "transformer",
+            "job-10": "mobilenet",
+            "job-11": "res18"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.34,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.4,
+                "('v100-a', 0)": 4.5,
+                "('v100-b', 1)": 5.49,
+                "('v100-a', 1)": 3.95
+              },
+              "oracle_gap_fraction": 0.15929203539823,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "dual-sensitive": 2,
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 0.7836000004317611,
+              "job_rates": {
+                "job-00": 1.75,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.75,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.55,
+                "job-07": 1.5,
+                "job-08": 1.75,
+                "job-09": 1.0,
+                "job-10": 1.55,
+                "job-11": 1.75
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2057.1428571428573,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 2057.1428571428573,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 2322.5806451612902,
+                "job-07": 2400.0,
+                "job-08": 2057.1428571428573,
+                "job-09": 3600.0,
+                "job-10": 2322.5806451612902,
+                "job-11": 2057.1428571428573
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 20.34,
+              "mean_simulated_jct_s": 2439.137590520079,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.34,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.4,
+                "('v100-a', 0)": 4.5,
+                "('v100-b', 1)": 5.49,
+                "('v100-a', 1)": 3.95
+              },
+              "oracle_gap_fraction": 0.0,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "dual-sensitive": 2,
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 3.3660000008239876,
+              "job_rates": {
+                "job-00": 2.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 2.4,
+                "job-04": 1.0,
+                "job-05": 2.0,
+                "job-06": 1.55,
+                "job-07": 1.5,
+                "job-08": 2.94,
+                "job-09": 1.0,
+                "job-10": 1.55,
+                "job-11": 2.4
+              },
+              "job_simulated_jct_s": {
+                "job-00": 1800.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 1500.0,
+                "job-04": 3600.0,
+                "job-05": 1800.0,
+                "job-06": 2322.5806451612902,
+                "job-07": 2400.0,
+                "job-08": 1224.4897959183675,
+                "job-09": 3600.0,
+                "job-10": 2322.5806451612902,
+                "job-11": 1500.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 19.790000000000003,
+              "placement_oracle_by_node": {
+                "('v100-b', 1)": 5.44,
+                "('v100-a', 0)": 6.4,
+                "('v100-b', 0)": 6.4,
+                "('v100-a', 1)": 1.55
+              },
+              "oracle_gap_fraction": 0.13592723597776657,
+              "pairs": 4,
+              "changed_initial_nodes": 3,
+              "categories": {
+                "dual-sensitive": 2,
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 3.9294000016525388,
+              "job_rates": {
+                "job-00": 1.75,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.75,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.55,
+                "job-07": 1.5,
+                "job-08": 1.75,
+                "job-09": 1.0,
+                "job-10": 1.55,
+                "job-11": 1.75
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2057.1428571428573,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 2057.1428571428573,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 2322.5806451612902,
+                "job-07": 2400.0,
+                "job-08": 2057.1428571428573,
+                "job-09": 3600.0,
+                "job-10": 2322.5806451612902,
+                "job-11": 2057.1428571428573
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 18.9,
+              "mean_simulated_jct_s": 2537.0967741935483,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 19.790000000000003,
+              "placement_oracle_by_node": {
+                "('v100-b', 1)": 5.44,
+                "('v100-a', 0)": 6.4,
+                "('v100-b', 0)": 6.4,
+                "('v100-a', 1)": 1.55
+              },
+              "oracle_gap_fraction": 0.04497220818595271,
+              "pairs": 4,
+              "changed_initial_nodes": 3,
+              "categories": {
+                "dual-sensitive": 2,
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 6.815100001404062,
+              "job_rates": {
+                "job-00": 2.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 2.4,
+                "job-04": 1.0,
+                "job-05": 1.5,
+                "job-06": 1.55,
+                "job-07": 1.5,
+                "job-08": 2.0,
+                "job-09": 1.0,
+                "job-10": 1.55,
+                "job-11": 2.4
+              },
+              "job_simulated_jct_s": {
+                "job-00": 1800.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 1500.0,
+                "job-04": 3600.0,
+                "job-05": 2400.0,
+                "job-06": 2322.5806451612902,
+                "job-07": 2400.0,
+                "job-08": 1800.0,
+                "job-09": 3600.0,
+                "job-10": 2322.5806451612902,
+                "job-11": 1500.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 18.947368421052623,
+            "node_optimization_D_vs_C_tput_pct": 10.526315789473673,
+            "full_D_vs_B_tput_pct": -7.079646017699126,
+            "full_D_vs_A_jct_reduction_pct": 5.077586206896556,
+            "full_D_vs_B_jct_reduction_pct": -4.016140133061641,
+            "placement_oracle_C_vs_A_tput_pct": -2.7040314650933928
+          }
+        },
+        {
+          "seed": 3,
+          "models": {
+            "job-00": "mobilenet",
+            "job-01": "deepspeech",
+            "job-02": "transformer",
+            "job-03": "res18",
+            "job-04": "m5",
+            "job-05": "deepspeech",
+            "job-06": "res18",
+            "job-07": "alexnet",
+            "job-08": "m5",
+            "job-09": "mobilenet",
+            "job-10": "shufflenet",
+            "job-11": "transformer"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.73,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 5.6,
+                "('v100-a', 0)": 4.9399999999999995,
+                "('v100-b', 1)": 5.390000000000001,
+                "('v100-a', 1)": 4.8
+              },
+              "oracle_gap_fraction": 0.175108538350217,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "ram-sensitive": 2,
+                "dual-sensitive": 2
+              },
+              "schedule_ms": 0.8282000017061364,
+              "job_rates": {
+                "job-00": 1.55,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.75,
+                "job-04": 1.5,
+                "job-05": 1.0,
+                "job-06": 1.75,
+                "job-07": 1.75,
+                "job-08": 1.5,
+                "job-09": 1.55,
+                "job-10": 1.75,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2322.5806451612902,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 2057.1428571428573,
+                "job-04": 2400.0,
+                "job-05": 3600.0,
+                "job-06": 2057.1428571428573,
+                "job-07": 2057.1428571428573,
+                "job-08": 2400.0,
+                "job-09": 2322.5806451612902,
+                "job-10": 2057.1428571428573,
+                "job-11": 3600.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 20.34,
+              "mean_simulated_jct_s": 2439.137590520079,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.73,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 5.6,
+                "('v100-a', 0)": 4.9399999999999995,
+                "('v100-b', 1)": 5.390000000000001,
+                "('v100-a', 1)": 4.8
+              },
+              "oracle_gap_fraction": 0.01881331403762665,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "ram-sensitive": 2,
+                "dual-sensitive": 2
+              },
+              "schedule_ms": 2.3791999992681667,
+              "job_rates": {
+                "job-00": 1.55,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 2.4,
+                "job-04": 1.5,
+                "job-05": 1.0,
+                "job-06": 2.4,
+                "job-07": 2.94,
+                "job-08": 2.0,
+                "job-09": 1.55,
+                "job-10": 2.0,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2322.5806451612902,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 1500.0,
+                "job-04": 2400.0,
+                "job-05": 3600.0,
+                "job-06": 1500.0,
+                "job-07": 1224.4897959183675,
+                "job-08": 1800.0,
+                "job-09": 2322.5806451612902,
+                "job-10": 1800.0,
+                "job-11": 3600.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.73,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 5.6,
+                "('v100-a', 0)": 3.94,
+                "('v100-b', 1)": 5.390000000000001,
+                "('v100-a', 1)": 5.8
+              },
+              "oracle_gap_fraction": 0.175108538350217,
+              "pairs": 3,
+              "changed_initial_nodes": 1,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "ram-sensitive": 2,
+                "dual-sensitive": 2
+              },
+              "schedule_ms": 3.182700002071215,
+              "job_rates": {
+                "job-00": 1.55,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.75,
+                "job-04": 1.5,
+                "job-05": 1.0,
+                "job-06": 1.75,
+                "job-07": 1.75,
+                "job-08": 1.5,
+                "job-09": 1.55,
+                "job-10": 1.75,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2322.5806451612902,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 2057.1428571428573,
+                "job-04": 2400.0,
+                "job-05": 3600.0,
+                "job-06": 2057.1428571428573,
+                "job-07": 2057.1428571428573,
+                "job-08": 2400.0,
+                "job-09": 2322.5806451612902,
+                "job-10": 2057.1428571428573,
+                "job-11": 3600.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 20.73,
+              "mean_simulated_jct_s": 2442.9438188937816,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.73,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 5.6,
+                "('v100-a', 0)": 3.94,
+                "('v100-b', 1)": 5.390000000000001,
+                "('v100-a', 1)": 5.8
+              },
+              "oracle_gap_fraction": 0.0,
+              "pairs": 3,
+              "changed_initial_nodes": 1,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "ram-sensitive": 2,
+                "dual-sensitive": 2
+              },
+              "schedule_ms": 4.423499998665648,
+              "job_rates": {
+                "job-00": 1.55,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 2.4,
+                "job-04": 1.5,
+                "job-05": 1.0,
+                "job-06": 2.4,
+                "job-07": 2.94,
+                "job-08": 1.5,
+                "job-09": 1.55,
+                "job-10": 2.89,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2322.5806451612902,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 1500.0,
+                "job-04": 2400.0,
+                "job-05": 3600.0,
+                "job-06": 1500.0,
+                "job-07": 1224.4897959183675,
+                "job-08": 2400.0,
+                "job-09": 2322.5806451612902,
+                "job-10": 1245.674740484429,
+                "job-11": 3600.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 18.947368421052623,
+            "node_optimization_D_vs_C_tput_pct": 21.228070175438596,
+            "full_D_vs_B_tput_pct": 1.9174041297935096,
+            "full_D_vs_A_jct_reduction_pct": 8.600205396560245,
+            "full_D_vs_B_jct_reduction_pct": -0.1560481207987463,
+            "placement_oracle_C_vs_A_tput_pct": 0.0
+          }
+        },
+        {
+          "seed": 4,
+          "models": {
+            "job-00": "deepspeech",
+            "job-01": "m5",
+            "job-02": "mobilenet",
+            "job-03": "transformer",
+            "job-04": "alexnet",
+            "job-05": "res18",
+            "job-06": "shufflenet",
+            "job-07": "deepspeech",
+            "job-08": "m5",
+            "job-09": "mobilenet",
+            "job-10": "res18",
+            "job-11": "transformer"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.79,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 5.55,
+                "('v100-a', 0)": 5.4,
+                "('v100-b', 1)": 5.949999999999999,
+                "('v100-a', 1)": 3.89
+              },
+              "oracle_gap_fraction": 0.17748917748917736,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "ram-sensitive": 2,
+                "dual-sensitive": 2,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 0.71840000236989,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.5,
+                "job-02": 1.55,
+                "job-03": 1.0,
+                "job-04": 1.75,
+                "job-05": 1.75,
+                "job-06": 1.75,
+                "job-07": 1.0,
+                "job-08": 1.5,
+                "job-09": 1.55,
+                "job-10": 1.75,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 2400.0,
+                "job-02": 2322.5806451612902,
+                "job-03": 3600.0,
+                "job-04": 2057.1428571428573,
+                "job-05": 2057.1428571428573,
+                "job-06": 2057.1428571428573,
+                "job-07": 3600.0,
+                "job-08": 2400.0,
+                "job-09": 2322.5806451612902,
+                "job-10": 2057.1428571428573,
+                "job-11": 3600.0
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 20.79,
+              "mean_simulated_jct_s": 2390.903002567251,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.79,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 5.55,
+                "('v100-a', 0)": 5.4,
+                "('v100-b', 1)": 5.949999999999999,
+                "('v100-a', 1)": 3.89
+              },
+              "oracle_gap_fraction": 0.0,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "ram-sensitive": 2,
+                "dual-sensitive": 2,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 2.3741000004520174,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 2.0,
+                "job-02": 1.55,
+                "job-03": 1.0,
+                "job-04": 2.0,
+                "job-05": 2.4,
+                "job-06": 2.89,
+                "job-07": 1.0,
+                "job-08": 2.0,
+                "job-09": 1.55,
+                "job-10": 2.4,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 1800.0,
+                "job-02": 2322.5806451612902,
+                "job-03": 3600.0,
+                "job-04": 1800.0,
+                "job-05": 1500.0,
+                "job-06": 1245.674740484429,
+                "job-07": 3600.0,
+                "job-08": 1800.0,
+                "job-09": 2322.5806451612902,
+                "job-10": 1500.0,
+                "job-11": 3600.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 21.23,
+              "placement_oracle_by_node": {
+                "('v100-b', 1)": 6.449999999999999,
+                "('v100-a', 0)": 5.4,
+                "('v100-a', 1)": 3.89,
+                "('v100-b', 0)": 5.49
+              },
+              "oracle_gap_fraction": 0.1945360339142722,
+              "pairs": 4,
+              "changed_initial_nodes": 1,
+              "categories": {
+                "insensitive": 6,
+                "ram-sensitive": 2,
+                "dual-sensitive": 2,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 2.198900001531001,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.5,
+                "job-02": 1.55,
+                "job-03": 1.0,
+                "job-04": 1.75,
+                "job-05": 1.75,
+                "job-06": 1.75,
+                "job-07": 1.0,
+                "job-08": 1.5,
+                "job-09": 1.55,
+                "job-10": 1.75,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 2400.0,
+                "job-02": 2322.5806451612902,
+                "job-03": 3600.0,
+                "job-04": 2057.1428571428573,
+                "job-05": 2057.1428571428573,
+                "job-06": 2057.1428571428573,
+                "job-07": 3600.0,
+                "job-08": 2400.0,
+                "job-09": 2322.5806451612902,
+                "job-10": 2057.1428571428573,
+                "job-11": 3600.0
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 21.23,
+              "mean_simulated_jct_s": 2392.9438188937816,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 21.23,
+              "placement_oracle_by_node": {
+                "('v100-b', 1)": 6.449999999999999,
+                "('v100-a', 0)": 5.4,
+                "('v100-a', 1)": 3.89,
+                "('v100-b', 0)": 5.49
+              },
+              "oracle_gap_fraction": 0.0,
+              "pairs": 4,
+              "changed_initial_nodes": 1,
+              "categories": {
+                "insensitive": 6,
+                "ram-sensitive": 2,
+                "dual-sensitive": 2,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 3.7879999981669243,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 2.0,
+                "job-02": 1.55,
+                "job-03": 1.0,
+                "job-04": 2.94,
+                "job-05": 2.4,
+                "job-06": 2.89,
+                "job-07": 1.0,
+                "job-08": 1.5,
+                "job-09": 1.55,
+                "job-10": 2.4,
+                "job-11": 1.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 1800.0,
+                "job-02": 2322.5806451612902,
+                "job-03": 3600.0,
+                "job-04": 1224.4897959183675,
+                "job-05": 1500.0,
+                "job-06": 1245.674740484429,
+                "job-07": 3600.0,
+                "job-08": 2400.0,
+                "job-09": 2322.5806451612902,
+                "job-10": 1500.0,
+                "job-11": 3600.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 21.57894736842103,
+            "node_optimization_D_vs_C_tput_pct": 24.152046783625725,
+            "full_D_vs_B_tput_pct": 2.1164021164021163,
+            "full_D_vs_A_jct_reduction_pct": 10.470895051732654,
+            "full_D_vs_B_jct_reduction_pct": -0.08535755421024138,
+            "placement_oracle_C_vs_A_tput_pct": 2.1164021164021163
+          }
+        },
+        {
+          "seed": 5,
+          "models": {
+            "job-00": "transformer",
+            "job-01": "m5",
+            "job-02": "deepspeech",
+            "job-03": "deepspeech",
+            "job-04": "mobilenet",
+            "job-05": "transformer",
+            "job-06": "m5",
+            "job-07": "res18",
+            "job-08": "mobilenet",
+            "job-09": "alexnet",
+            "job-10": "res18",
+            "job-11": "shufflenet"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.15,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.3,
+                "('v100-a', 0)": 5.4,
+                "('v100-b', 1)": 4.949999999999999,
+                "('v100-a', 1)": 3.5
+              },
+              "oracle_gap_fraction": 0.15136476426798995,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "ram-sensitive": 2,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2
+              },
+              "schedule_ms": 0.7067999977152795,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.5,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 1.0,
+                "job-06": 1.5,
+                "job-07": 1.75,
+                "job-08": 1.55,
+                "job-09": 1.75,
+                "job-10": 1.75,
+                "job-11": 1.75
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 2400.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 3600.0,
+                "job-06": 2400.0,
+                "job-07": 2057.1428571428573,
+                "job-08": 2322.5806451612902,
+                "job-09": 2057.1428571428573,
+                "job-10": 2057.1428571428573,
+                "job-11": 2057.1428571428573
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 20.15,
+              "mean_simulated_jct_s": 2428.52534562212,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.15,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.3,
+                "('v100-a', 0)": 5.4,
+                "('v100-b', 1)": 4.949999999999999,
+                "('v100-a', 1)": 3.5
+              },
+              "oracle_gap_fraction": 0.0,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "ram-sensitive": 2,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2
+              },
+              "schedule_ms": 2.363600000535371,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 2.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 1.0,
+                "job-06": 2.5,
+                "job-07": 2.4,
+                "job-08": 1.55,
+                "job-09": 2.0,
+                "job-10": 2.4,
+                "job-11": 1.75
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 1800.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 3600.0,
+                "job-06": 1440.0,
+                "job-07": 1500.0,
+                "job-08": 2322.5806451612902,
+                "job-09": 1800.0,
+                "job-10": 1500.0,
+                "job-11": 2057.1428571428573
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.15,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.3,
+                "('v100-a', 0)": 3.5,
+                "('v100-b', 1)": 4.949999999999999,
+                "('v100-a', 1)": 5.4
+              },
+              "oracle_gap_fraction": 0.15136476426798995,
+              "pairs": 4,
+              "changed_initial_nodes": 1,
+              "categories": {
+                "insensitive": 6,
+                "ram-sensitive": 2,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2
+              },
+              "schedule_ms": 3.3287999976892024,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.5,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 1.0,
+                "job-06": 1.5,
+                "job-07": 1.75,
+                "job-08": 1.55,
+                "job-09": 1.75,
+                "job-10": 1.75,
+                "job-11": 1.75
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 2400.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 3600.0,
+                "job-06": 2400.0,
+                "job-07": 2057.1428571428573,
+                "job-08": 2322.5806451612902,
+                "job-09": 2057.1428571428573,
+                "job-10": 2057.1428571428573,
+                "job-11": 2057.1428571428573
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 19.650000000000002,
+              "mean_simulated_jct_s": 2458.52534562212,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.15,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.3,
+                "('v100-a', 0)": 3.5,
+                "('v100-b', 1)": 4.949999999999999,
+                "('v100-a', 1)": 5.4
+              },
+              "oracle_gap_fraction": 0.024813895781637507,
+              "pairs": 4,
+              "changed_initial_nodes": 1,
+              "categories": {
+                "insensitive": 6,
+                "ram-sensitive": 2,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2
+              },
+              "schedule_ms": 4.003599999123253,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 2.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 1.0,
+                "job-06": 2.0,
+                "job-07": 2.4,
+                "job-08": 1.55,
+                "job-09": 2.0,
+                "job-10": 2.4,
+                "job-11": 1.75
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 1800.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 3600.0,
+                "job-06": 1800.0,
+                "job-07": 1500.0,
+                "job-08": 2322.5806451612902,
+                "job-09": 1800.0,
+                "job-10": 1500.0,
+                "job-11": 2057.1428571428573
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 17.836257309941494,
+            "node_optimization_D_vs_C_tput_pct": 14.912280701754387,
+            "full_D_vs_B_tput_pct": -2.4813895781637507,
+            "full_D_vs_A_jct_reduction_pct": 8.017241379310347,
+            "full_D_vs_B_jct_reduction_pct": -1.2353175582079379,
+            "placement_oracle_C_vs_A_tput_pct": 0.0
+          }
+        },
+        {
+          "seed": 6,
+          "models": {
+            "job-00": "m5",
+            "job-01": "alexnet",
+            "job-02": "m5",
+            "job-03": "transformer",
+            "job-04": "mobilenet",
+            "job-05": "transformer",
+            "job-06": "deepspeech",
+            "job-07": "res18",
+            "job-08": "res18",
+            "job-09": "deepspeech",
+            "job-10": "mobilenet",
+            "job-11": "shufflenet"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.34,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.05,
+                "('v100-a', 0)": 6.34,
+                "('v100-b', 1)": 5.95,
+                "('v100-a', 1)": 2.0
+              },
+              "oracle_gap_fraction": 0.15929203539823,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "ram-sensitive": 2,
+                "dual-sensitive": 2,
+                "insensitive": 6,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 0.7431000012729783,
+              "job_rates": {
+                "job-00": 1.5,
+                "job-01": 1.75,
+                "job-02": 1.5,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.75,
+                "job-08": 1.75,
+                "job-09": 1.0,
+                "job-10": 1.55,
+                "job-11": 1.75
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2400.0,
+                "job-01": 2057.1428571428573,
+                "job-02": 2400.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 2057.1428571428573,
+                "job-08": 2057.1428571428573,
+                "job-09": 3600.0,
+                "job-10": 2322.5806451612902,
+                "job-11": 2057.1428571428573
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 20.34,
+              "mean_simulated_jct_s": 2439.137590520079,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.34,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.05,
+                "('v100-a', 0)": 6.34,
+                "('v100-b', 1)": 5.95,
+                "('v100-a', 1)": 2.0
+              },
+              "oracle_gap_fraction": 0.0,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "ram-sensitive": 2,
+                "dual-sensitive": 2,
+                "insensitive": 6,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 2.7296999978716485,
+              "job_rates": {
+                "job-00": 1.5,
+                "job-01": 2.94,
+                "job-02": 2.0,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 2.4,
+                "job-08": 2.4,
+                "job-09": 1.0,
+                "job-10": 1.55,
+                "job-11": 2.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2400.0,
+                "job-01": 1224.4897959183675,
+                "job-02": 1800.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 1500.0,
+                "job-08": 1500.0,
+                "job-09": 3600.0,
+                "job-10": 2322.5806451612902,
+                "job-11": 1800.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.729999999999997,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 5.9399999999999995,
+                "('v100-a', 0)": 3.94,
+                "('v100-b', 1)": 6.45,
+                "('v100-a', 1)": 4.4
+              },
+              "oracle_gap_fraction": 0.1751085383502169,
+              "pairs": 3,
+              "changed_initial_nodes": 2,
+              "categories": {
+                "ram-sensitive": 2,
+                "dual-sensitive": 2,
+                "insensitive": 6,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 3.0290000031527597,
+              "job_rates": {
+                "job-00": 1.5,
+                "job-01": 1.75,
+                "job-02": 1.5,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 1.75,
+                "job-08": 1.75,
+                "job-09": 1.0,
+                "job-10": 1.55,
+                "job-11": 1.75
+              },
+              "job_simulated_jct_s": {
+                "job-00": 2400.0,
+                "job-01": 2057.1428571428573,
+                "job-02": 2400.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 2057.1428571428573,
+                "job-08": 2057.1428571428573,
+                "job-09": 3600.0,
+                "job-10": 2322.5806451612902,
+                "job-11": 2057.1428571428573
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 20.34,
+              "mean_simulated_jct_s": 2439.137590520079,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.729999999999997,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 5.9399999999999995,
+                "('v100-a', 0)": 3.94,
+                "('v100-b', 1)": 6.45,
+                "('v100-a', 1)": 4.4
+              },
+              "oracle_gap_fraction": 0.01881331403762654,
+              "pairs": 3,
+              "changed_initial_nodes": 2,
+              "categories": {
+                "ram-sensitive": 2,
+                "dual-sensitive": 2,
+                "insensitive": 6,
+                "cpu-sensitive": 2
+              },
+              "schedule_ms": 5.06640000094194,
+              "job_rates": {
+                "job-00": 2.0,
+                "job-01": 2.94,
+                "job-02": 1.5,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 1.0,
+                "job-06": 1.0,
+                "job-07": 2.4,
+                "job-08": 2.4,
+                "job-09": 1.0,
+                "job-10": 1.55,
+                "job-11": 2.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 1800.0,
+                "job-01": 1224.4897959183675,
+                "job-02": 2400.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 3600.0,
+                "job-06": 3600.0,
+                "job-07": 1500.0,
+                "job-08": 1500.0,
+                "job-09": 3600.0,
+                "job-10": 2322.5806451612902,
+                "job-11": 1800.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 18.947368421052623,
+            "node_optimization_D_vs_C_tput_pct": 18.947368421052623,
+            "full_D_vs_B_tput_pct": 0.0,
+            "full_D_vs_A_jct_reduction_pct": 8.742610837438425,
+            "full_D_vs_B_jct_reduction_pct": 0.0,
+            "placement_oracle_C_vs_A_tput_pct": 1.9174041297934874
+          }
+        },
+        {
+          "seed": 7,
+          "models": {
+            "job-00": "deepspeech",
+            "job-01": "deepspeech",
+            "job-02": "transformer",
+            "job-03": "transformer",
+            "job-04": "mobilenet",
+            "job-05": "res18",
+            "job-06": "shufflenet",
+            "job-07": "mobilenet",
+            "job-08": "res18",
+            "job-09": "m5",
+            "job-10": "m5",
+            "job-11": "alexnet"
+          },
+          "allocation_sha256": "0d36ae2f4256de48f5dbc0ac629d8c274022049622111f2c0dc17bcd0c2cd5c1",
+          "modes": {
+            "A": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.29,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.05,
+                "('v100-a', 0)": 4.95,
+                "('v100-b', 1)": 5.4,
+                "('v100-a', 1)": 3.89
+              },
+              "oracle_gap_fraction": 0.15722030556924582,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 0.7891999994171783,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 1.75,
+                "job-06": 1.75,
+                "job-07": 1.55,
+                "job-08": 1.75,
+                "job-09": 1.5,
+                "job-10": 1.5,
+                "job-11": 1.75
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 2057.1428571428573,
+                "job-06": 2057.1428571428573,
+                "job-07": 2322.5806451612902,
+                "job-08": 2057.1428571428573,
+                "job-09": 2400.0,
+                "job-10": 2400.0,
+                "job-11": 2057.1428571428573
+              }
+            },
+            "B": {
+              "normalized_throughput_sum": 20.29,
+              "mean_simulated_jct_s": 2440.903002567251,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.29,
+              "placement_oracle_by_node": {
+                "('v100-b', 0)": 6.05,
+                "('v100-a', 0)": 4.95,
+                "('v100-b', 1)": 5.4,
+                "('v100-a', 1)": 3.89
+              },
+              "oracle_gap_fraction": 0.0,
+              "pairs": 0,
+              "changed_initial_nodes": 0,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 2.641099999891594,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 2.4,
+                "job-06": 2.89,
+                "job-07": 1.55,
+                "job-08": 2.4,
+                "job-09": 1.5,
+                "job-10": 2.0,
+                "job-11": 2.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 1500.0,
+                "job-06": 1245.674740484429,
+                "job-07": 2322.5806451612902,
+                "job-08": 1500.0,
+                "job-09": 2400.0,
+                "job-10": 1800.0,
+                "job-11": 1800.0
+              }
+            },
+            "C": {
+              "normalized_throughput_sum": 17.1,
+              "mean_simulated_jct_s": 2672.811059907834,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.290000000000003,
+              "placement_oracle_by_node": {
+                "('v100-b', 1)": 5.4,
+                "('v100-a', 0)": 4.95,
+                "('v100-b', 0)": 6.05,
+                "('v100-a', 1)": 3.89
+              },
+              "oracle_gap_fraction": 0.15722030556924593,
+              "pairs": 4,
+              "changed_initial_nodes": 2,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 3.3419000028516166,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 1.75,
+                "job-06": 1.75,
+                "job-07": 1.55,
+                "job-08": 1.75,
+                "job-09": 1.5,
+                "job-10": 1.5,
+                "job-11": 1.75
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 2057.1428571428573,
+                "job-06": 2057.1428571428573,
+                "job-07": 2322.5806451612902,
+                "job-08": 2057.1428571428573,
+                "job-09": 2400.0,
+                "job-10": 2400.0,
+                "job-11": 2057.1428571428573
+              }
+            },
+            "D": {
+              "normalized_throughput_sum": 20.29,
+              "mean_simulated_jct_s": 2440.903002567251,
+              "p95_simulated_jct_s": 3600.0,
+              "p99_simulated_jct_s": 3600.0,
+              "makespan_simulated_s": 3600.0,
+              "placement_oracle": 20.290000000000003,
+              "placement_oracle_by_node": {
+                "('v100-b', 1)": 5.4,
+                "('v100-a', 0)": 4.95,
+                "('v100-b', 0)": 6.05,
+                "('v100-a', 1)": 3.89
+              },
+              "oracle_gap_fraction": 2.220446049250313e-16,
+              "pairs": 4,
+              "changed_initial_nodes": 2,
+              "categories": {
+                "insensitive": 6,
+                "cpu-sensitive": 2,
+                "dual-sensitive": 2,
+                "ram-sensitive": 2
+              },
+              "schedule_ms": 3.848899999866262,
+              "job_rates": {
+                "job-00": 1.0,
+                "job-01": 1.0,
+                "job-02": 1.0,
+                "job-03": 1.0,
+                "job-04": 1.55,
+                "job-05": 2.4,
+                "job-06": 2.89,
+                "job-07": 1.55,
+                "job-08": 2.4,
+                "job-09": 1.5,
+                "job-10": 2.0,
+                "job-11": 2.0
+              },
+              "job_simulated_jct_s": {
+                "job-00": 3600.0,
+                "job-01": 3600.0,
+                "job-02": 3600.0,
+                "job-03": 3600.0,
+                "job-04": 2322.5806451612902,
+                "job-05": 1500.0,
+                "job-06": 1245.674740484429,
+                "job-07": 2322.5806451612902,
+                "job-08": 1500.0,
+                "job-09": 2400.0,
+                "job-10": 1800.0,
+                "job-11": 1800.0
+              }
+            }
+          },
+          "deltas": {
+            "node_optimization_B_vs_A_tput_pct": 18.6549707602339,
+            "node_optimization_D_vs_C_tput_pct": 18.6549707602339,
+            "full_D_vs_B_tput_pct": 0.0,
+            "full_D_vs_A_jct_reduction_pct": 8.676560076363193,
+            "full_D_vs_B_jct_reduction_pct": 0.0,
+            "placement_oracle_C_vs_A_tput_pct": 2.220446049250313e-14
+          }
+        }
+      ],
+      "paired_comparisons": {
+        "node_optimization_B_vs_A_tput_pct": {
+          "mean": 18.516081871345015,
+          "min": 11.988304093567237,
+          "max": 21.57894736842103,
+          "positive": 8
+        },
+        "node_optimization_D_vs_C_tput_pct": {
+          "mean": 17.631578947368414,
+          "min": 10.526315789473673,
+          "max": 24.152046783625725,
+          "positive": 8
+        },
+        "full_D_vs_B_tput_pct": {
+          "mean": -0.736775055014248,
+          "min": -7.079646017699126,
+          "max": 2.1164021164021163,
+          "positive": 3
+        },
+        "full_D_vs_A_jct_reduction_pct": {
+          "mean": 8.066440939966247,
+          "min": 5.077586206896556,
+          "max": 10.470895051732654,
+          "positive": 8
+        },
+        "full_D_vs_B_jct_reduction_pct": {
+          "mean": -0.6595052451068589,
+          "min": -4.016140133061641,
+          "max": 0.1558049900396874,
+          "positive": 2
+        },
+        "placement_oracle_C_vs_A_tput_pct": {
+          "mean": 0.3555168868022679,
+          "min": -2.7040314650933928,
+          "max": 2.1164021164021163,
+          "positive": 3
+        }
+      }
+    }
+  }
+}

@@ -16,3 +16,5 @@
 对每种模式的各节点运行同位置 Oracle。其点集由离散画像网格、比例点和合法下限组成。对相同 CPU/RAM 前缀和保留最高总效用，相当于在给定离散空间的精确联合枚举。该 Oracle 衡量分配差距。它固定物理位置。
 
 已完成的结果、复现和验证范围见 [CAMP_TEST_AND_EXPERIMENT_REPORT.md](CAMP_TEST_AND_EXPERIMENT_REPORT.md)。真实性能评价需要按实际 Sia 配置测量 T4 与 RTX 2080 Ti 的 CPU/RAM 联合响应，并核验缓存和 RAM 使用。下一组实验可在保持同一输入 trace 的条件下加入分批到达，以观测回收和稳定放置。
+
+使用 Synergy 官方单 V100 联合曲面的补充实验覆盖两种 CPU/RAM 比例与八种作业排列，并以固定位置 Oracle 衡量放置贡献。 [Synergy 曲面模拟报告](CAMP_SYNERGY_SIMULATION_REPORT.md)

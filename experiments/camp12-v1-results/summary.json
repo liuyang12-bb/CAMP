@@ -1,0 +1,552 @@
+{
+  "sia_baseline": "aaf7a0de7b6cb5eab06ea020467ede5d2fd18e70",
+  "design": "fixed first Sia allocation, all jobs arrive together",
+  "nodes": {
+    "aws": {
+      "count": 2,
+      "gpus_per_node": 4,
+      "aux_per_node": {
+        "cpu": 12,
+        "ram": 16
+      }
+    },
+    "rtx": {
+      "count": 2,
+      "gpus_per_node": 8,
+      "aux_per_node": {
+        "cpu": 24,
+        "ram": 32
+      }
+    }
+  },
+  "workload": [
+    {
+      "name": "cifar10-0",
+      "application": "cifar10",
+      "time": 0,
+      "num_replicas": 2,
+      "batch_size": 128,
+      "category": "rigid"
+    },
+    {
+      "name": "deepspeech2-1",
+      "application": "deepspeech2",
+      "time": 0,
+      "num_replicas": 2,
+      "batch_size": 80,
+      "category": "rigid"
+    },
+    {
+      "name": "imagenet-2",
+      "application": "imagenet",
+      "time": 0,
+      "num_replicas": 2,
+      "batch_size": 256,
+      "category": "rigid"
+    },
+    {
+      "name": "bert-3",
+      "application": "bert",
+      "time": 0,
+      "num_replicas": 1,
+      "batch_size": 128,
+      "category": "rigid"
+    },
+    {
+      "name": "cifar10-4",
+      "application": "cifar10",
+      "time": 0,
+      "num_replicas": 2,
+      "batch_size": 128,
+      "category": "rigid"
+    },
+    {
+      "name": "deepspeech2-5",
+      "application": "deepspeech2",
+      "time": 0,
+      "num_replicas": 2,
+      "batch_size": 80,
+      "category": "rigid"
+    },
+    {
+      "name": "imagenet-6",
+      "application": "imagenet",
+      "time": 0,
+      "num_replicas": 2,
+      "batch_size": 256,
+      "category": "rigid"
+    },
+    {
+      "name": "bert-7",
+      "application": "bert",
+      "time": 0,
+      "num_replicas": 1,
+      "batch_size": 128,
+      "category": "rigid"
+    },
+    {
+      "name": "cifar10-8",
+      "application": "cifar10",
+      "time": 0,
+      "num_replicas": 2,
+      "batch_size": 128,
+      "category": "rigid"
+    },
+    {
+      "name": "deepspeech2-9",
+      "application": "deepspeech2",
+      "time": 0,
+      "num_replicas": 2,
+      "batch_size": 80,
+      "category": "rigid"
+    },
+    {
+      "name": "imagenet-10",
+      "application": "imagenet",
+      "time": 0,
+      "num_replicas": 2,
+      "batch_size": 256,
+      "category": "rigid"
+    },
+    {
+      "name": "bert-11",
+      "application": "bert",
+      "time": 0,
+      "num_replicas": 1,
+      "batch_size": 128,
+      "category": "rigid"
+    }
+  ],
+  "shared_sia_allocation_sha256": "6fe967e1bb676f3b3389cb7f932aa1cf1416b51e93dc307b2474b050832da37f",
+  "shared_sia_capture_ms": 71.66140000117593,
+  "cases": {
+    "hardware_matched_only": {
+      "A": {
+        "aggregate_initial_goodput": 43.36916024108514,
+        "realized_progress_per_second": 9.962128550841888,
+        "mean_jct_s": 54661.0,
+        "p95_jct_s": 198421.0,
+        "p99_jct_s": 198421.0,
+        "makespan_s": 198421.0,
+        "gpu_idle_seconds": 3474663.0,
+        "gpu_checkpoint_seconds": 2310,
+        "placement_migrations": 0,
+        "jobs_placed_on_different_nodes_at_admission": 0,
+        "pair_count": 0,
+        "pair_success_rate": 0.0,
+        "rollback_count": 0,
+        "decision_ms": 35.07209999952465,
+        "camp_algorithm_ms": 0.4315999976824969,
+        "oracle_by_node": {
+          "('aws', 0)": {
+            "achieved": 16.970410547757794,
+            "oracle": 16.970410547757794,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 0)": {
+            "achieved": 7.718765232421017,
+            "oracle": 7.718765232421017,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 1)": {
+            "achieved": 10.194779187027432,
+            "oracle": 10.194779187027432,
+            "gap_fraction": 0.0
+          },
+          "('aws', 1)": {
+            "achieved": 8.485205273878897,
+            "oracle": 8.485205273878897,
+            "gap_fraction": 0.0
+          }
+        },
+        "jct_s": {
+          "cifar10-0": 4650.0,
+          "deepspeech2-1": 7432.0,
+          "imagenet-2": 198421.0,
+          "bert-3": 8141.0,
+          "cifar10-4": 4650.0,
+          "deepspeech2-5": 7432.0,
+          "imagenet-6": 198421.0,
+          "bert-7": 8141.0,
+          "cifar10-8": 4650.0,
+          "deepspeech2-9": 7432.0,
+          "imagenet-10": 198421.0,
+          "bert-11": 8141.0
+        }
+      },
+      "B": {
+        "aggregate_initial_goodput": 43.36916024108514,
+        "realized_progress_per_second": 9.962128550841888,
+        "mean_jct_s": 54661.0,
+        "p95_jct_s": 198421.0,
+        "p99_jct_s": 198421.0,
+        "makespan_s": 198421.0,
+        "gpu_idle_seconds": 3474663.0,
+        "gpu_checkpoint_seconds": 2310,
+        "placement_migrations": 0,
+        "jobs_placed_on_different_nodes_at_admission": 0,
+        "pair_count": 0,
+        "pair_success_rate": 0.0,
+        "rollback_count": 0,
+        "decision_ms": 46.800900003290735,
+        "camp_algorithm_ms": 0.4940999970131088,
+        "oracle_by_node": {
+          "('aws', 0)": {
+            "achieved": 16.970410547757794,
+            "oracle": 16.970410547757794,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 0)": {
+            "achieved": 7.718765232421017,
+            "oracle": 7.718765232421017,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 1)": {
+            "achieved": 10.194779187027432,
+            "oracle": 10.194779187027432,
+            "gap_fraction": 0.0
+          },
+          "('aws', 1)": {
+            "achieved": 8.485205273878897,
+            "oracle": 8.485205273878897,
+            "gap_fraction": 0.0
+          }
+        },
+        "jct_s": {
+          "cifar10-0": 4650.0,
+          "deepspeech2-1": 7432.0,
+          "imagenet-2": 198421.0,
+          "bert-3": 8141.0,
+          "cifar10-4": 4650.0,
+          "deepspeech2-5": 7432.0,
+          "imagenet-6": 198421.0,
+          "bert-7": 8141.0,
+          "cifar10-8": 4650.0,
+          "deepspeech2-9": 7432.0,
+          "imagenet-10": 198421.0,
+          "bert-11": 8141.0
+        }
+      },
+      "C": {
+        "aggregate_initial_goodput": 43.36916024108514,
+        "realized_progress_per_second": 9.962128550841888,
+        "mean_jct_s": 54661.0,
+        "p95_jct_s": 198421.0,
+        "p99_jct_s": 198421.0,
+        "makespan_s": 198421.0,
+        "gpu_idle_seconds": 3474663.0,
+        "gpu_checkpoint_seconds": 2310,
+        "placement_migrations": 0,
+        "jobs_placed_on_different_nodes_at_admission": 0,
+        "pair_count": 0,
+        "pair_success_rate": 0.0,
+        "rollback_count": 0,
+        "decision_ms": 30.012000002898276,
+        "camp_algorithm_ms": 0.5094000007375143,
+        "oracle_by_node": {
+          "('aws', 0)": {
+            "achieved": 16.970410547757794,
+            "oracle": 16.970410547757794,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 0)": {
+            "achieved": 7.718765232421017,
+            "oracle": 7.718765232421017,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 1)": {
+            "achieved": 10.194779187027432,
+            "oracle": 10.194779187027432,
+            "gap_fraction": 0.0
+          },
+          "('aws', 1)": {
+            "achieved": 8.485205273878897,
+            "oracle": 8.485205273878897,
+            "gap_fraction": 0.0
+          }
+        },
+        "jct_s": {
+          "cifar10-0": 4650.0,
+          "deepspeech2-1": 7432.0,
+          "imagenet-2": 198421.0,
+          "bert-3": 8141.0,
+          "cifar10-4": 4650.0,
+          "deepspeech2-5": 7432.0,
+          "imagenet-6": 198421.0,
+          "bert-7": 8141.0,
+          "cifar10-8": 4650.0,
+          "deepspeech2-9": 7432.0,
+          "imagenet-10": 198421.0,
+          "bert-11": 8141.0
+        }
+      },
+      "D": {
+        "aggregate_initial_goodput": 43.36916024108514,
+        "realized_progress_per_second": 9.962128550841888,
+        "mean_jct_s": 54661.0,
+        "p95_jct_s": 198421.0,
+        "p99_jct_s": 198421.0,
+        "makespan_s": 198421.0,
+        "gpu_idle_seconds": 3474663.0,
+        "gpu_checkpoint_seconds": 2310,
+        "placement_migrations": 0,
+        "jobs_placed_on_different_nodes_at_admission": 0,
+        "pair_count": 0,
+        "pair_success_rate": 0.0,
+        "rollback_count": 0,
+        "decision_ms": 41.66759999861824,
+        "camp_algorithm_ms": 0.8201999989978503,
+        "oracle_by_node": {
+          "('aws', 0)": {
+            "achieved": 16.970410547757794,
+            "oracle": 16.970410547757794,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 0)": {
+            "achieved": 7.718765232421017,
+            "oracle": 7.718765232421017,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 1)": {
+            "achieved": 10.194779187027432,
+            "oracle": 10.194779187027432,
+            "gap_fraction": 0.0
+          },
+          "('aws', 1)": {
+            "achieved": 8.485205273878897,
+            "oracle": 8.485205273878897,
+            "gap_fraction": 0.0
+          }
+        },
+        "jct_s": {
+          "cifar10-0": 4650.0,
+          "deepspeech2-1": 7432.0,
+          "imagenet-2": 198421.0,
+          "bert-3": 8141.0,
+          "cifar10-4": 4650.0,
+          "deepspeech2-5": 7432.0,
+          "imagenet-6": 198421.0,
+          "bert-7": 8141.0,
+          "cifar10-8": 4650.0,
+          "deepspeech2-9": 7432.0,
+          "imagenet-10": 198421.0,
+          "bert-11": 8141.0
+        }
+      }
+    },
+    "synthetic_smoke": {
+      "A": {
+        "aggregate_initial_goodput": 43.36916024108514,
+        "realized_progress_per_second": 9.962128550841888,
+        "mean_jct_s": 54661.0,
+        "p95_jct_s": 198421.0,
+        "p99_jct_s": 198421.0,
+        "makespan_s": 198421.0,
+        "gpu_idle_seconds": 3474663.0,
+        "gpu_checkpoint_seconds": 2310,
+        "placement_migrations": 0,
+        "jobs_placed_on_different_nodes_at_admission": 0,
+        "pair_count": 0,
+        "pair_success_rate": 0.0,
+        "rollback_count": 0,
+        "decision_ms": 33.47919999941951,
+        "camp_algorithm_ms": 0.6696000018564519,
+        "oracle_by_node": {
+          "('aws', 0)": {
+            "achieved": 16.970410547757794,
+            "oracle": 20.055939738259212,
+            "gap_fraction": 0.1538461538461539
+          },
+          "('rtx', 0)": {
+            "achieved": 7.718765232421017,
+            "oracle": 8.976991853811164,
+            "gap_fraction": 0.14016127472099346
+          },
+          "('rtx', 1)": {
+            "achieved": 10.194779187027432,
+            "oracle": 11.346323871875848,
+            "gap_fraction": 0.10149055305064501
+          },
+          "('aws', 1)": {
+            "achieved": 8.485205273878897,
+            "oracle": 10.853169536356727,
+            "gap_fraction": 0.2181818181818181
+          }
+        },
+        "jct_s": {
+          "cifar10-0": 4650.0,
+          "deepspeech2-1": 7432.0,
+          "imagenet-2": 198421.0,
+          "bert-3": 8141.0,
+          "cifar10-4": 4650.0,
+          "deepspeech2-5": 7432.0,
+          "imagenet-6": 198421.0,
+          "bert-7": 8141.0,
+          "cifar10-8": 4650.0,
+          "deepspeech2-9": 7432.0,
+          "imagenet-10": 198421.0,
+          "bert-11": 8141.0
+        }
+      },
+      "B": {
+        "aggregate_initial_goodput": 51.23242500030295,
+        "realized_progress_per_second": 9.962128550841888,
+        "mean_jct_s": 50606.666666666664,
+        "p95_jct_s": 198421.0,
+        "p99_jct_s": 198421.0,
+        "makespan_s": 198421.0,
+        "gpu_idle_seconds": 3570363.0,
+        "gpu_checkpoint_seconds": 2310,
+        "placement_migrations": 0,
+        "jobs_placed_on_different_nodes_at_admission": 0,
+        "pair_count": 0,
+        "pair_success_rate": 0.0,
+        "rollback_count": 0,
+        "decision_ms": 42.22429999936139,
+        "camp_algorithm_ms": 6.332999997539446,
+        "oracle_by_node": {
+          "('aws', 0)": {
+            "achieved": 20.055939738259212,
+            "oracle": 20.055939738259212,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 0)": {
+            "achieved": 8.976991853811164,
+            "oracle": 8.976991853811164,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 1)": {
+            "achieved": 11.346323871875846,
+            "oracle": 11.346323871875848,
+            "gap_fraction": 1.5655791774138486e-16
+          },
+          "('aws', 1)": {
+            "achieved": 10.853169536356727,
+            "oracle": 10.853169536356727,
+            "gap_fraction": 0.0
+          }
+        },
+        "jct_s": {
+          "cifar10-0": 3450.0,
+          "deepspeech2-1": 5824.0,
+          "imagenet-2": 198421.0,
+          "bert-3": 8141.0,
+          "cifar10-4": 3650.0,
+          "deepspeech2-5": 5453.0,
+          "imagenet-6": 198421.0,
+          "bert-7": 6537.0,
+          "cifar10-8": 4650.0,
+          "deepspeech2-9": 5824.0,
+          "imagenet-10": 158768.0,
+          "bert-11": 8141.0
+        }
+      },
+      "C": {
+        "aggregate_initial_goodput": 43.36916024108514,
+        "realized_progress_per_second": 9.962128550841888,
+        "mean_jct_s": 54661.0,
+        "p95_jct_s": 198421.0,
+        "p99_jct_s": 198421.0,
+        "makespan_s": 198421.0,
+        "gpu_idle_seconds": 3474663.0,
+        "gpu_checkpoint_seconds": 2310,
+        "placement_migrations": 0,
+        "jobs_placed_on_different_nodes_at_admission": 2,
+        "pair_count": 4,
+        "pair_success_rate": 0.6666666666666666,
+        "rollback_count": 0,
+        "decision_ms": 38.82549999980256,
+        "camp_algorithm_ms": 7.425700001476798,
+        "oracle_by_node": {
+          "('aws', 1)": {
+            "achieved": 16.970410547757794,
+            "oracle": 22.42390400073704,
+            "gap_fraction": 0.2431999999999999
+          },
+          "('rtx', 0)": {
+            "achieved": 5.906886716844246,
+            "oracle": 7.165113338234393,
+            "gap_fraction": 0.17560456645898578
+          },
+          "('rtx', 1)": {
+            "achieved": 12.006657702604203,
+            "oracle": 12.459627331498396,
+            "gap_fraction": 0.03635499014878794
+          },
+          "('aws', 0)": {
+            "achieved": 8.485205273878897,
+            "oracle": 8.485205273878897,
+            "gap_fraction": 0.0
+          }
+        },
+        "jct_s": {
+          "cifar10-0": 4650.0,
+          "deepspeech2-1": 7432.0,
+          "imagenet-2": 198421.0,
+          "bert-3": 8141.0,
+          "cifar10-4": 4650.0,
+          "deepspeech2-5": 7432.0,
+          "imagenet-6": 198421.0,
+          "bert-7": 8141.0,
+          "cifar10-8": 4650.0,
+          "deepspeech2-9": 7432.0,
+          "imagenet-10": 198421.0,
+          "bert-11": 8141.0
+        }
+      },
+      "D": {
+        "aggregate_initial_goodput": 50.533849944348724,
+        "realized_progress_per_second": 9.962128550841888,
+        "mean_jct_s": 53911.083333333336,
+        "p95_jct_s": 198421.0,
+        "p99_jct_s": 198421.0,
+        "makespan_s": 198421.0,
+        "gpu_idle_seconds": 3491057.0,
+        "gpu_checkpoint_seconds": 2310,
+        "placement_migrations": 0,
+        "jobs_placed_on_different_nodes_at_admission": 2,
+        "pair_count": 4,
+        "pair_success_rate": 0.6666666666666666,
+        "rollback_count": 0,
+        "decision_ms": 46.7447999981232,
+        "camp_algorithm_ms": 11.83110000056331,
+        "oracle_by_node": {
+          "('aws', 1)": {
+            "achieved": 22.42390400073704,
+            "oracle": 22.42390400073704,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 0)": {
+            "achieved": 7.165113338234393,
+            "oracle": 7.165113338234393,
+            "gap_fraction": 0.0
+          },
+          "('rtx', 1)": {
+            "achieved": 12.459627331498396,
+            "oracle": 12.459627331498396,
+            "gap_fraction": 0.0
+          },
+          "('aws', 0)": {
+            "achieved": 8.485205273878897,
+            "oracle": 8.485205273878897,
+            "gap_fraction": 0.0
+          }
+        },
+        "jct_s": {
+          "cifar10-0": 3450.0,
+          "deepspeech2-1": 5824.0,
+          "imagenet-2": 198421.0,
+          "bert-3": 8141.0,
+          "cifar10-4": 3650.0,
+          "deepspeech2-5": 5453.0,
+          "imagenet-6": 198421.0,
+          "bert-7": 6537.0,
+          "cifar10-8": 4650.0,
+          "deepspeech2-9": 5824.0,
+          "imagenet-10": 198421.0,
+          "bert-11": 8141.0
+        }
+      }
+    }
+  }
+}

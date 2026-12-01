@@ -1,0 +1,164 @@
+"""Joint response profiles and an adapter for Synergy's offline profiler output."""
+
+from bisect import bisect_right
+from dataclasses import dataclass
+import math
+import json
+from pathlib import Path
+
+from .model import EPS, GPUConfig, Resources, frozen
+
+
+def valid_resources(resources):
+    return all(math.isfinite(x) and x >= 0 for x in (resources.cpu, resources.ram))
+
+
+@dataclass(frozen=True)
+class ResourceProfile:
+    job_id: str
+    config: GPUConfig
+    baseline: Resources
+    minimum: Resources
+    optimal: Resources
+    response_matrix: dict[Resources, float]
+    profile_source: str
+    profile_confidence: float
+    profile_version: str
+    projection_error: float | None = None
+
+    def __post_init__(self):
+        matrix = self.response_matrix
+        if not matrix or any(not valid_resources(k) or not math.isfinite(v) or v <= 0
+                             for k, v in matrix.items()):
+            raise ValueError("response matrix must contain positive finite rates")
+        cpu = tuple(sorted({point.cpu for point in matrix}))
+        ram = tuple(sorted({point.ram for point in matrix}))
+        if len(matrix) != len(cpu) * len(ram):
+            raise ValueError("response matrix must be a rectangular CPU/RAM grid")
+        if not all(valid_resources(q) for q in (self.baseline, self.minimum, self.optimal)):
+            raise ValueError("invalid quota in profile")
+        if not self.minimum.fits(self.optimal):
+            raise ValueError("profile minimum exceeds optimal quota")
+        if not self.profile_source or not self.profile_version or not 0 <= self.profile_confidence <= 1:
+            raise ValueError("profile provenance and confidence are required")
+        if self.projection_error is not None and (
+            not math.isfinite(self.projection_error) or self.projection_error < 0
+        ):
+            raise ValueError("invalid projection error")
+        object.__setattr__(self, "response_matrix", frozen(matrix))
+        object.__setattr__(self, "_cpu", cpu)
+        object.__setattr__(self, "_ram", ram)
+        for q in (self.baseline, self.minimum, self.optimal):
+            self.rate(q)
+
+    def rate(self, quota):
+        """Interpolate within the measured grid. Extra resources saturate at its edge."""
+        point = self.response_matrix.get(quota)
+        if point is not None:
+            return point
+        c0, c1, wc = _interval(self._cpu, quota.cpu)
+        r0, r1, wr = _interval(self._ram, quota.ram)
+        m = self.response_matrix
+        lower = (1 - wc) * m[Resources(c0, r0)] + wc * m[Resources(c1, r0)]
+        upper = (1 - wc) * m[Resources(c0, r1)] + wc * m[Resources(c1, r1)]
+        return (1 - wr) * lower + wr * upper
+
+    def ratio(self, quota, baseline=None):
+        return self.rate(quota) / self.rate(baseline or self.baseline)
+
+
+def _interval(axis, value):
+    if not math.isfinite(value) or value < axis[0] - EPS:
+        raise ValueError("quota is below the profile grid")
+    if value >= axis[-1] or len(axis) == 1:
+        return axis[-1], axis[-1], 0
+    i = max(0, bisect_right(axis, value) - 1)
+    lo, hi = axis[i:i + 2]
+    return lo, hi, max(0, (value - lo) / (hi - lo))
+
+
+class ResourceProfiles:
+    def __init__(self, profiles=()):
+        self._profiles = {}
+        for profile in profiles:
+            key = profile.job_id, profile.config
+            if key in self._profiles:
+                raise ValueError(f"duplicate resource profile: {key}")
+            self._profiles[key] = profile
+
+    def get(self, job_id, config):
+        return self._profiles.get((job_id, config))
+
+    @classmethod
+    def from_manifest(cls, path, tolerance=0.01):
+        path = Path(path)
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        profiles = []
+        for record in payload["profiles"]:
+            key = GPUConfig(**record["config"])
+            provenance = record["provenance"]
+            projected = provenance["kind"] == "validated-projection"
+            if provenance["kind"] not in {"measured", "synergy", "validated-projection"}:
+                raise ValueError("unrecognized resource profile provenance")
+            error = provenance.get("relative_error")
+            if projected and (error is None or not provenance.get("validation")):
+                raise ValueError("a projection needs target validation and documented error")
+            source = f'{provenance["kind"]}: {provenance["source"]}'
+            if projected:
+                source += f' (validation: {provenance["validation"]})'
+            args = (record["job_id"], key)
+            baseline = Resources(*record["baseline"])
+            minimum = Resources(*record["minimum"])
+            if provenance["kind"] == "synergy":
+                artifact = json.loads((path.parent / record["artifact"]).read_text(encoding="utf-8"))
+                profiles.append(from_synergy(
+                    *args, artifact, baseline=baseline, minimum=minimum,
+                    dataset_gib=record["dataset_gib"], working_set_gib=record["working_set_gib"],
+                    cache_validated=record["cache_validated"], source=source,
+                    version=provenance["version"], confidence=provenance["confidence"],
+                    tolerance=tolerance,
+                ))
+            else:
+                matrix = {Resources(cpu, ram): rate for cpu, ram, rate in record["matrix"]}
+                profiles.append(make_profile(*args, baseline, minimum, matrix, source,
+                                             provenance["confidence"], provenance["version"],
+                                             tolerance, error))
+        return cls(profiles)
+
+
+def from_synergy(job_id, config, artifact, *, baseline, minimum, dataset_gib,
+                 working_set_gib, cache_validated, source, version,
+                 confidence, tolerance=0.01, projection_error=None):
+    """Read upstream [iteration_times, epoch_time_matrix, storage_matrix].
+
+    Config and memory metadata come from the profiling run manifest, together
+    with validation of the training data loader's cache hit behavior.
+    """
+    if not cache_validated or dataset_gib <= 0 or working_set_gib < 0:
+        raise ValueError("Synergy cache behavior and RAM footprint must be validated")
+    _, times, _ = artifact
+    matrix = {}
+    for cpu, row in times.items():
+        for pct, epoch_time in row.items():
+            pct, epoch_time = float(pct), float(epoch_time)
+            if not 0 <= pct <= 100 or not math.isfinite(epoch_time) or epoch_time <= 0:
+                raise ValueError("invalid point in Synergy epoch time matrix")
+            quota = Resources(float(cpu), working_set_gib + pct * dataset_gib / 100)
+            matrix[quota] = 1 / epoch_time
+    return make_profile(job_id, config, baseline, minimum, matrix, source, confidence,
+                        version, tolerance, projection_error)
+
+
+def make_profile(job_id, config, baseline, minimum, matrix, source, confidence,
+                 version, tolerance=0.01, projection_error=None):
+    feasible = {q: rate for q, rate in matrix.items() if minimum.fits(q)}
+    if not feasible or not 0 <= tolerance < 1:
+        raise ValueError("profile needs an eligible optimum and a valid tolerance")
+    target = max(feasible.values()) * (1 - tolerance)
+    optimal = min(
+        (q for q, rate in feasible.items() if rate >= target),
+        key=lambda q: (q.cpu / max(baseline.cpu, EPS) + q.ram / max(baseline.ram, EPS),
+                       -matrix[q], q.cpu, q.ram),
+    )
+    return ResourceProfile(job_id, config, baseline, minimum, optimal, matrix,
+                           source, confidence, version, projection_error)

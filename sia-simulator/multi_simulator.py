@@ -35,7 +35,11 @@ def multi_simulate(args):
                                                project_throughputs=args.project_throughputs,
                                                share_max_replicas=args.share_max_replicas)
     else:
-        policy = SiaPolicy(p_fairness=args.policy_p_val,
+        policy_class = SiaPolicy
+        if args.policy == "camp":
+            from camp.simulator import CampPolicy
+            policy_class = CampPolicy
+        policy = policy_class(p_fairness=args.policy_p_val,
                                    restart_penalty=30,
                                    lambda_a=args.mip_lambda_a,
                                    lambda_n=args.mip_lambda_n,
@@ -44,14 +48,25 @@ def multi_simulate(args):
                                    enable_bsz_tuning=not args.disable_bsz_tuning)
     policy.populate_valid_configs(
         cluster_populate_nnodes, sim_ngpus_per_node, sim_config.cluster_max_physical_nnodes)
-    cluster = Cluster(workload, policy, sim_config.cluster_nnodes, sim_ngpus_per_node,
-                      max_physical_nodes=sim_config.cluster_max_physical_nnodes)
-    if args.disable_bsz_tuning and args.policy == "sia":
+    if args.policy == "camp":
+        from camp.resource_profile import ResourceProfiles
+        from camp.simulator import CampCluster, parse_capacities
+        with open(args.camp_capacities, encoding="utf-8") as source:
+            capacities = parse_capacities(json.load(source))
+        profiles = (ResourceProfiles.from_manifest(args.camp_profiles)
+                    if args.camp_profiles else ResourceProfiles())
+        cluster = CampCluster(workload, policy, sim_config.cluster_nnodes, sim_ngpus_per_node,
+                              sim_config.cluster_max_physical_nnodes,
+                              capacities=capacities, profiles=profiles, mode=args.camp_mode)
+    else:
+        cluster = Cluster(workload, policy, sim_config.cluster_nnodes, sim_ngpus_per_node,
+                          max_physical_nodes=sim_config.cluster_max_physical_nnodes)
+    if args.disable_bsz_tuning and args.policy in ("sia", "camp"):
         print(f"Diabled bsz tuning for {args.policy} policy")
         cluster.disable_bsz_tuning()
     if args.policy == "gavel":
         cluster.disable_bsz_tuning()
-    if args.policy == "sia":
+    if args.policy in ("sia", "camp"):
         # seed profiles for all rigid jobs
         rigid_jobs = [job for job in cluster.jobs if job.category == "rigid"]
         for job in rigid_jobs:
@@ -130,7 +145,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("workload", type=str, help="path to workload csv")
     parser.add_argument("--policy", type=str, default="sia",
-                        choices=["sia", "gavel", "sia_fix"])
+                        choices=["sia", "gavel", "sia_fix", "camp"])
+    parser.add_argument("--camp-capacities", help="GPU partition to [cores, GiB] JSON file")
+    parser.add_argument("--camp-profiles", help="configuration-bound resource profile manifest")
+    parser.add_argument("--camp-mode", choices=["A", "B", "C", "D"], default="D")
     parser.add_argument("--policy_p_val", type=float,
                         default=0.5, help="value of p for policy=sia")
     parser.add_argument("--mip_lambda_n", type=float, default=None,
@@ -156,6 +174,8 @@ if __name__ == "__main__":
                         help="DEBUG MODE: simulate a scheduling round, pause and wait for user input to simulate next round")
 
     args = parser.parse_args()
+    if args.policy == "camp" and not args.camp_capacities:
+        parser.error("--policy camp requires --camp-capacities")
     if sim_config.num_parallel_jobs > 1:
         assert sim_config.num_parallel_traces == 1, f"num_parallel_jobs={sim_config.num_parallel_jobs} so, num_parallel_traces must be 1 (check simulator_config.py)"
     if sim_config.num_parallel_traces > 1:

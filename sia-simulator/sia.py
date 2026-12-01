@@ -837,6 +837,10 @@ class SiaPolicy(object):
             else:
                 good_evict += 1
         # print(f"Evictions: good = {good_evict}, bad = {bad_evict} ==> {bad_evictions}")
+        return self.finalize_placements(job_allocs, job_placements, jobs)
+
+    def finalize_placements(self, job_allocs, job_placements, jobs):
+        """Extension point after the original allocation and placement."""
         return job_placements
 
     # speedups scaled for reallocation

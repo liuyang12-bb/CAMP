@@ -483,6 +483,9 @@ class Job(object):
             # goodput = self.multiplier * goodput
             # slowdown for job
             goodput = goodput * self.calibration_factor
+            resource_rate = getattr(self, "_camp_resource_rate", None)
+            if resource_rate is not None and resource_rate[0] == batch_size:
+                goodput *= resource_rate[1]
 
             # Update current epoch and progress.
             next_progress = application.get_progress(self.epoch + 1)

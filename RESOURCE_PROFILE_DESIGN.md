@@ -6,7 +6,9 @@ Synergy 的 `src/profiler/offline_profiler.py` 在高内存配额下按 CPU 数�
 
 查找键为作业 ID 与 `(gpu_type, gpu_count, batch_size, parallelism_type)`。v1 将完整响应仅用于单节点、scale unit 为 1 的作业，同时要求画像比例参考与该节点的比例配额一致。跨节点和 PMP 使用每节点 GPU 份额回退。采集端保证应用、加载器、Batch Size、并行方式与运行环境匹配。
 
-联合矩阵为 CPU cores、RAM GiB 的矩形网格。查询在格内双线性插值，超出最高点时使用边界率。最低合法值由采集端给出，并独立参与容量审计。最优点默认为相对最高响应 1% 容差内所需归一化资源最小的点。固定 batch 时，CAMP 用配额与比例点的联合速率比乘 Sia goodput。对低置信或不匹配配置使用比例配额，已有观测 RAM 与 checkpoint 配额会继续接受审计。
+联合矩阵在内存中使用单节点作业总配额。输入 `quantity_scope` 可为 `job_total` 或 `per_gpu`，默认为 `job_total`。选择 `per_gpu` 时，导入器只调用一次配置 GPU 数换算所有坐标。RAM 单位默认为 `gib`，Synergy 公开模板模拟显式使用 `synergy_nominal` 并要求对应节点单位一致。查询在格内双线性插值，超出最高点时取边界率。最低合法量、比例点和最优点采用同一换算。默认最优点位于最高响应 1% 范围内，且归一化资源最少。详情见 [资源单位审计](CAMP_RESOURCE_UNIT_AUDIT.md)。
+
+真实响应画像需要明确的测量或投影置信度。公开模板与合成机制曲面的置信度为 `null`，实验入口须显式启用。匹配缺失、低置信、拓扑不符或 RAM 单位不一致均记录回退原因。固定 batch 时，以联合速率对比例参考的倍率乘 Sia goodput。
 
 画像清单为 JSON 对象，字段 `profiles` 是记录数组。每条记录提供 `job_id`、`config`、`baseline`、`minimum` 和 `provenance`。配额写成 `[CPU, RAM]`。`config` 的字段为 `gpu_type`、`gpu_count`、`batch_size`、`parallelism_type`，后者使用 `dp` 或 `pmp`。`provenance` 包括 `kind`、`source`、`confidence`、`version`，其中 `kind` 的取值决定矩阵读取方式。
 

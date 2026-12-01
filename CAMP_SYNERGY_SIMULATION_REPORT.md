@@ -1,5 +1,27 @@
 # 基于 Synergy 官方曲面的 CAMP 消融
 
+## v1.1 三场景结果
+
+使用归档的 7 种单 V100 官方模板，覆盖 12/12 个模板作业。真实 T4/RTX 响应覆盖为 0/12。S1、S2、S3 各运行 8 个固定种子。主实验 168 组，负对照 168 组，阈值分析 24 组，另有 32 次 12/40 作业的调度耗时检查。模板、原始坐标、预设资源比例与文件 SHA-256 均归档。 [固定版本来源](experiments/camp-v1.1/synergy-source/provenance.json) · [实验臂定义](CAMP_EXPERIMENT_PLAN.md)
+
+下表均是逐种子相对变化的均值，范围为最小到最大，标准差以百分点计。
+
+| 场景 | 配额 v1 对比例 B/A | 固定位置 Oracle C/A | 同为 v1 的放置 R/B | 同为 v2 的放置 E/B2 |
+| --- | ---: | ---: | ---: | ---: |
+| S1 CPU 紧 | +23.54% | +0.78% | +1.20% | +3.30%，范围 0–15.53%，标准差 5.03 |
+| S2 RAM 紧 | +18.52% | +1.95% | +1.92% | +2.19%，范围 0–4.67%，标准差 1.21 |
+| S3 CPU 与 RAM 紧 | +15.21% | +0.75% | +0.36% | +0.56%，范围 0–4.49%，标准差 1.49 |
+
+在固定原始放置上，以 B2 对 B 比较增量优化本身。S1、S2、S3 分别平均提升 +5.85%、+0.24%、+9.93%，共 17 次提升、7 次持平。S2 有一次平均模拟 JCT 增加 0.16%。v2 仍保留为可选实现。B2 的 Oracle 平均差距在 S1、S2、S3 分别约为 2.3%、0% 和 2.0%。同为 v2 的 E 对 B2 分别有 4、7、1 次收益，其余持平。完整 E 对 B 的改善同时包含节点内算法变化和放置变化。
+
+历史 D 在 S2 相对 B 的最差总吞吐下降 7.08%，三次下降。新匹配器 R 在 S2 的八个排列相对 B 有六次提升、两次持平。新旧匹配器直接比较时，S1 仍有一个排列 R 比 D 低 2.59%，另一个高 2.50%。这是不同搜索和准入路径产生的局部方案差异，完整种子与诊断均保留。S3 的 1%、2%、5% 阈值本轮恰好产生相同配对及总吞吐。
+
+三种负对照的配对数和位置 Oracle 差异均为 0。在相同曲面的控制中，v2 仍可利用原有空闲 CPU，因此相对 v1 可能提高局部吞吐。资源饱和与完全平坦的控制在 A/B/C/D/E/R/B2 吞吐均一致。静态模板运行中的资源回收为零，v2 回收和 RAM 使用保护由测试覆盖。
+
+结论限于公开单 V100 模板及本轮 24 个资源/顺序组合。配对放置在其中一半有同 allocator 的额外收益，S3 最少出现。真实异构硬件和动态到达下的收益尚待验证。 [所有种子、指标及标准差](experiments/camp-v1.1/synergy/summary.json) · [逐候选节点日志](experiments/camp-v1.1/synergy/decisions.jsonl)
+
+## v1 两配比历史对照
+
 **节点内配额优化在 16/16 次对照中提高了归一化总吞吐。当前贪心放置可以找到有收益的节点调整，但结果随初始排布而变。在 6 核/GPU 场景，固定位置的 Oracle 上限有 3/8 次提高、1/8 次下降。**
 
 ## 数据和实验边界
@@ -34,4 +56,4 @@ python camp_synergy_experiment.py ../experiments/synergy-reproduction --synergy-
 python -m unittest discover -s tests -v
 ```
 
-本次共运行 64 组调度，输出 768 条逐作业结果。再次执行后，配置、配额、放置、配对和性能指标全部一致。两次运行均复核了共享 Allocation 和每节点 GPU/CPU/RAM 容量。28 项测试通过。输出记录源文件 SHA-256、共享 Allocation 摘要、模拟 JCT、Oracle 和实际决策耗时。 [汇总 JSON](experiments/synergy-official-v1/summary.json) · [逐轮决策 JSONL](experiments/synergy-official-v1/decisions.jsonl)
+v1 共运行 64 组调度，输出 768 条逐作业结果。两次运行均复核了共享 Allocation 和每节点 GPU/CPU/RAM 容量。当前测试数量见 [测试报告](CAMP_TEST_AND_EXPERIMENT_REPORT.md)。 [v1 汇总 JSON](experiments/synergy-official-v1/summary.json) · [v1 逐轮决策 JSONL](experiments/synergy-official-v1/decisions.jsonl)

@@ -6,7 +6,7 @@ import math
 import json
 from pathlib import Path
 
-from .model import EPS, GPUConfig, Resources, frozen
+from .model import EPS, GPUConfig, RAM_GIB, RAM_SYNERGY, Resources, frozen, resources_for_gpus
 
 
 def valid_resources(resources):
@@ -22,9 +22,12 @@ class ResourceProfile:
     optimal: Resources
     response_matrix: dict[Resources, float]
     profile_source: str
-    profile_confidence: float
+    profile_confidence: float | None
     profile_version: str
     projection_error: float | None = None
+    ram_unit: str = RAM_GIB
+    profile_kind: str = "measured"
+    input_scope: str = "job_total"
 
     def __post_init__(self):
         matrix = self.response_matrix
@@ -39,8 +42,14 @@ class ResourceProfile:
             raise ValueError("invalid quota in profile")
         if not self.minimum.fits(self.optimal):
             raise ValueError("profile minimum exceeds optimal quota")
-        if not self.profile_source or not self.profile_version or not 0 <= self.profile_confidence <= 1:
+        simulation = self.profile_kind in {"official_template", "synthetic_debug"}
+        confidence = self.profile_confidence
+        if (not self.profile_source or not self.profile_version
+                or confidence is None and not simulation
+                or confidence is not None and not 0 <= confidence <= 1):
             raise ValueError("profile provenance and confidence are required")
+        if self.ram_unit not in {RAM_GIB, RAM_SYNERGY} or self.input_scope not in {"job_total", "per_gpu"}:
+            raise ValueError("unknown resource quantity scope or RAM unit")
         if self.projection_error is not None and (
             not math.isfinite(self.projection_error) or self.projection_error < 0
         ):
@@ -65,6 +74,22 @@ class ResourceProfile:
 
     def ratio(self, quota, baseline=None):
         return self.rate(quota) / self.rate(baseline or self.baseline)
+
+    def supports(self, node, gpus):
+        """A whole-job curve can be applied only on a node holding all its GPUs."""
+        if (self.config.gpu_count != gpus or self.config.gpu_type != node.id[0]
+                or self.ram_unit != node.ram_unit):
+            return False
+        proportional = node.proportional(gpus)
+        return proportional.fits(self.baseline) and self.baseline.fits(proportional)
+
+    @property
+    def cpu_axis(self):
+        return self._cpu
+
+    @property
+    def ram_axis(self):
+        return self._ram
 
 
 def _interval(axis, value):
@@ -109,7 +134,11 @@ class ResourceProfiles:
             args = (record["job_id"], key)
             baseline = Resources(*record["baseline"])
             minimum = Resources(*record["minimum"])
+            scope = record.get("quantity_scope", "job_total")
+            unit = record.get("ram_unit", RAM_GIB)
             if provenance["kind"] == "synergy":
+                if scope != "job_total" or unit != RAM_GIB:
+                    raise ValueError("offline profiler requires job-total cores and GiB")
                 artifact = json.loads((path.parent / record["artifact"]).read_text(encoding="utf-8"))
                 profiles.append(from_synergy(
                     *args, artifact, baseline=baseline, minimum=minimum,
@@ -122,7 +151,8 @@ class ResourceProfiles:
                 matrix = {Resources(cpu, ram): rate for cpu, ram, rate in record["matrix"]}
                 profiles.append(make_profile(*args, baseline, minimum, matrix, source,
                                              provenance["confidence"], provenance["version"],
-                                             tolerance, error))
+                                             tolerance, error, quantity_scope=scope, ram_unit=unit,
+                                             profile_kind=provenance["kind"]))
         return cls(profiles)
 
 
@@ -146,11 +176,18 @@ def from_synergy(job_id, config, artifact, *, baseline, minimum, dataset_gib,
             quota = Resources(float(cpu), working_set_gib + pct * dataset_gib / 100)
             matrix[quota] = 1 / epoch_time
     return make_profile(job_id, config, baseline, minimum, matrix, source, confidence,
-                        version, tolerance, projection_error)
+                        version, tolerance, projection_error, profile_kind="synergy_profiler")
 
 
 def make_profile(job_id, config, baseline, minimum, matrix, source, confidence,
-                 version, tolerance=0.01, projection_error=None):
+                 version, tolerance=0.01, projection_error=None, *, quantity_scope="job_total",
+                 ram_unit=RAM_GIB, profile_kind="measured"):
+    """Convert input coordinates once to whole-job CPU cores and the declared RAM unit."""
+    if quantity_scope == "per_gpu":
+        gpus = config.gpu_count
+        baseline = resources_for_gpus(baseline, gpus)
+        minimum = resources_for_gpus(minimum, gpus)
+        matrix = {resources_for_gpus(q, gpus): rate for q, rate in matrix.items()}
     feasible = {q: rate for q, rate in matrix.items() if minimum.fits(q)}
     if not feasible or not 0 <= tolerance < 1:
         raise ValueError("profile needs an eligible optimum and a valid tolerance")
@@ -161,4 +198,5 @@ def make_profile(job_id, config, baseline, minimum, matrix, source, confidence,
                        -matrix[q], q.cpu, q.ram),
     )
     return ResourceProfile(job_id, config, baseline, minimum, optimal, matrix,
-                           source, confidence, version, projection_error)
+                           source, confidence, version, projection_error, ram_unit,
+                           profile_kind, quantity_scope)

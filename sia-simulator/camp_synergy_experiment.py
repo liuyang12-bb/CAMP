@@ -19,7 +19,8 @@ import numpy as np
 
 import simulator_config as sim_config
 from camp import camp_schedule
-from camp.model import ClusterState, GPUConfig, JobDecision, Node, Resources, SiaDecision
+from camp.model import (RAM_SYNERGY, CampConfig, ClusterState, GPUConfig, JobDecision,
+                        Node, Resources, SiaDecision, resources_for_gpus)
 from camp.node_allocator import local_job
 from camp.oracle import discrete_oracle
 from camp.resource_profile import ResourceProfiles, make_profile
@@ -48,18 +49,26 @@ class SourceModel:
 
 
 class SynergyArtifact:
-    def __init__(self, root):
+    def __init__(self, root, *, archived=False):
         self.git_dir = (root / ".git").resolve()
+        self.archive = root if archived else None
+        self.expected = {}
+        if archived:
+            manifest = json.loads((root / "provenance.json").read_text(encoding="utf-8"))
+            if manifest["synergy_commit"] != SYNERGY:
+                raise ValueError("Synergy archive commit does not match the pinned experiment")
+            self.expected = manifest["source_file_sha256"]
         self.digests = {}
         source = self.read("simulator/jobs/job.py")
         self.cpus = tuple(literal_attribute(source, "cpu_val").values())
         self.ram = tuple(literal_attribute(source, "mem_val").values())
 
     def read(self, path):
-        raw = subprocess.check_output(
-            ["git", f"--git-dir={self.git_dir}", "show", f"{SYNERGY}:{path}"],
-        )
+        raw = ((self.archive / path).read_bytes() if self.archive else subprocess.check_output(
+            ["git", f"--git-dir={self.git_dir}", "show", f"{SYNERGY}:{path}"]))
         self.digests[path] = hashlib.sha256(raw).hexdigest()
+        if self.archive and self.digests[path] != self.expected.get(path):
+            raise ValueError(f"Synergy archive hash mismatch for {path}")
         return raw.decode("utf-8")
 
     def model(self, name):
@@ -107,35 +116,36 @@ class RecordingSia(SiaPolicy):
         return job_placements
 
 
-def workload(models, seed):
-    names = list(MODEL_FAMILIES)
+def workload(models, seed, count=len(MODEL_FAMILIES)):
+    names = [MODEL_FAMILIES[i % len(MODEL_FAMILIES)] for i in range(count)]
     random.Random(seed).shuffle(names)
     return {f"job-{index:02d}": models[name] for index, name in enumerate(names)}
 
 
-def sia_allocation(cohort, baseline):
+def sia_allocation(cohort, baseline, pool_counts=None):
+    pool_counts = pool_counts or POOL_COUNTS
     policy = RecordingSia(p_fairness=-0.5)
-    policy.populate_valid_configs(POOL_COUNTS, dict.fromkeys(POOL_COUNTS, WIDTH), POOL_COUNTS)
+    policy.populate_valid_configs(pool_counts, dict.fromkeys(pool_counts, WIDTH), pool_counts)
     state = ClusterState({
-        (pool, i): Node((pool, i), WIDTH, baseline * WIDTH)
-        for pool, count in POOL_COUNTS.items() for i in range(count)
+        (pool, i): Node((pool, i), WIDTH, resources_for_gpus(baseline, WIDTH), RAM_SYNERGY)
+        for pool, count in pool_counts.items() for i in range(count)
     })
     gpu_resource = {"nvidia.com/gpu": 1}
     infos = {}
     for job, model in cohort.items():
-        infos[job] = JobInfo(gpu_resource, None, 0, 0, dict.fromkeys(POOL_COUNTS, 0),
-                            dict.fromkeys(POOL_COUNTS, 1), category="rigid")
+        infos[job] = JobInfo(gpu_resource, None, 0, 0, dict.fromkeys(pool_counts, 0),
+                            dict.fromkeys(pool_counts, 1), category="rigid")
         infos[job].scaling_underway = False
         infos[job].num_restarts = 0
         infos[job].age = 0
         infos[job].cluster_throughput_ratios = dict.fromkeys(
-            POOL_COUNTS, model.matrix[baseline] / model.iteration_time)
+            pool_counts, model.matrix[baseline] / model.iteration_time)
     nodes = {pool: {i: NodeInfo({"nvidia.com/gpu": WIDTH}, False) for i in range(count)}
-             for pool, count in POOL_COUNTS.items()}
+             for pool, count in pool_counts.items()}
     proposed = policy.optimize(infos, nodes, {})
     raw = policy.captured
     if set(raw) != set(cohort) or any(v is None for v in raw.values()):
-        raise RuntimeError("the 12-job cohort must fit in the shared Sia allocation")
+        raise RuntimeError("the cohort must fit in the shared Sia allocation")
     jobs = {
         job: JobDecision(GPUConfig(pool, count, model.batch, "dp"),
                          logical, category="rigid", base_goodput=model.matrix[baseline])
@@ -152,14 +162,16 @@ def build_profiles(cohort, sia, baseline):
         minimum = Resources(min(q.cpu for q in model.matrix), min(q.ram for q in model.matrix))
         profiles[job] = make_profile(
             job, sia.jobs[job].config, baseline, minimum, model.matrix,
-            f"Synergy fixed-source simulation: {model.path}", 1.0, SYNERGY,
+            f"Synergy fixed-source simulation: {model.path}", None, SYNERGY,
+            quantity_scope="per_gpu", ram_unit=RAM_SYNERGY, profile_kind="official_template",
         )
     return profiles
 
 
-def evaluate(mode, state, sia, raw, profiles):
+def evaluate(mode, state, sia, raw, profiles, config=None):
+    config = config or CampConfig(allow_simulation_profiles=True)
     start = perf_counter()
-    result = camp_schedule(state, sia, ResourceProfiles(profiles.values()), mode=mode)
+    result = camp_schedule(state, sia, ResourceProfiles(profiles.values()), config, mode=mode)
     elapsed_ms = (perf_counter() - start) * 1000
     if result.configs != {j: d.config for j, d in sia.jobs.items()}:
         raise RuntimeError("ablation altered the shared Sia configuration")
@@ -179,16 +191,40 @@ def evaluate(mode, state, sia, raw, profiles):
         raise RuntimeError("realized quota outcome exceeded its discrete oracle")
     jcts = {j: NORMALIZED_WORK / rate for j, rate in rates.items()}
     diagnostics = round_log(raw, result)
+    makespan = max(jcts.values())
+    node_totals = {}
+    for node, details in state.nodes.items():
+        entries = groups[node]
+        cpu = sum(result.quotas[item.job, node].cpu for item in entries)
+        ram = sum(result.quotas[item.job, node].ram for item in entries)
+        node_totals[str(node)] = {
+            "cpu": cpu, "ram": ram, "gpus": len(entries),
+            "cpu_utilization": cpu / details.capacity.cpu,
+            "ram_utilization": ram / details.capacity.ram,
+        }
+    gpu_seconds = sum(n.gpus for n in state.nodes.values()) * makespan
     metrics = {
         "normalized_throughput_sum": sum(rates.values()),
         "mean_simulated_jct_s": mean(jcts.values()),
         "p95_simulated_jct_s": float(np.percentile(list(jcts.values()), 95)),
         "p99_simulated_jct_s": float(np.percentile(list(jcts.values()), 99)),
-        "makespan_simulated_s": max(jcts.values()),
+        "makespan_simulated_s": makespan,
+        "gpu_idle_simulated_seconds": gpu_seconds - sum(jcts.values()),
+        "gpu_utilization": sum(jcts.values()) / gpu_seconds,
+        "node_totals": node_totals,
         "placement_oracle": sum(oracle.values()),
         "placement_oracle_by_node": oracle,
-        "oracle_gap_fraction": 1 - sum(rates.values()) / sum(oracle.values()),
+        "oracle_gap_fraction": max(0.0, 1 - sum(rates.values()) / sum(oracle.values())),
         "pairs": len(result.pairing.pairs),
+        "pair_success_rate": result.pairing.diagnostics.success_rate,
+        "pair_gains": [p.gain for p in result.pairing.pairs],
+        "pair_relative_gains": [p.relative_gain for p in result.pairing.pairs],
+        "rollback_count": len(result.diagnostics["rollback"]),
+        "node_checks": result.pairing.diagnostics.node_checks,
+        "marginal_updates": result.diagnostics["marginal_updates"],
+        "marginal_checks": result.diagnostics["marginal_checks"],
+        "peak_marginal_candidates": result.diagnostics["peak_marginal_candidates"],
+        "timing_ms": result.diagnostics["timing"],
         "changed_initial_nodes": sum(
             p != sia.native[j] for j, p in result.placement.placements.items()),
         "categories": dict(Counter(s.category.value for s in result.sensitivities.values())),
@@ -240,6 +276,8 @@ def main():
         "synergy_commit": SYNERGY, "source_file_sha256": artifact.digests,
         "simulation": {
             "gpu_family": "V100", "same_family_partitions": POOL_COUNTS,
+            "profile_source": "official_synergy_artifact",
+            "hardware_validation": "unvalidated_for_target_cluster",
             "gpus_per_node": WIDTH, "normalized_work_per_job": NORMALIZED_WORK,
             "source_dram_units": "Synergy simulator's nominal memory quota units",
             "workload_models": MODEL_FAMILIES, "seeds": list(range(args.seeds)),

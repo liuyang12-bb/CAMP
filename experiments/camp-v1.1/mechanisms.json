@@ -1,0 +1,4416 @@
+[
+  {
+    "scenario": "cpu_plus_ram",
+    "synthetic_debug_only": true,
+    "target_pair": [
+      "a",
+      "b"
+    ],
+    "target_pair_admissible": true,
+    "decision_reason": "",
+    "target_pair_trial": [
+      {
+        "job_a": "a",
+        "job_b": "b",
+        "candidate_node": [
+          "synthetic",
+          0
+        ],
+        "complementarity_score": 1.0,
+        "pair_goodput_before": 2,
+        "pair_goodput_after": 5.0,
+        "pair_gain": 3.0,
+        "pair_relative_gain": 1.5,
+        "node_goodput_before": 5.0,
+        "node_goodput_after": 5.0,
+        "other_jobs_goodput_change": {},
+        "other_jobs_quota_change": {},
+        "pair_quota_offer": [
+          {
+            "cpu": 5,
+            "ram": 1
+          },
+          {
+            "cpu": 1,
+            "ram": 5
+          }
+        ],
+        "affected_nodes": [
+          {
+            "node": [
+              "synthetic",
+              0
+            ],
+            "before": 5.0,
+            "after": 5.0
+          }
+        ],
+        "feasibility": true,
+        "rejection_reason": "",
+        "selected": false,
+        "protected_resources": {
+          "cpu": 0,
+          "ram": 0
+        },
+        "pair_resource_budget": {
+          "cpu": 8,
+          "ram": 8
+        },
+        "affected_goodput_before": 5.0,
+        "affected_goodput_after": 5.0
+      }
+    ],
+    "target_joint_goodput_before": 5.0,
+    "target_joint_goodput_after": 5.0,
+    "node_goodput_before": 5.0,
+    "node_goodput_after": 5.0,
+    "resident_goodput_change": {},
+    "job_goodput_before": {
+      "a": 2.5,
+      "b": 2.5
+    },
+    "job_goodput_after": {
+      "a": 2.5,
+      "b": 2.5
+    },
+    "before": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_ram",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_ram",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 5,
+          "reason": "bounded joint-response improvement"
+        }
+      ],
+      "pairs": [],
+      "pairing": {
+        "candidate_checks": 0,
+        "node_checks": 0,
+        "eligible_jobs": 0,
+        "success_rate": 0.0,
+        "elapsed_ms": 0.012699998478638008,
+        "node_trials": [],
+        "unmatched_reasons": {
+          "a": "matching disabled",
+          "b": "matching disabled"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 1.8913999992946628,
+      "timing": {
+        "classification_ms": 0.16870000035851263,
+        "candidate_generation_ms": 0.009499999578110874,
+        "pairing_ms": 0.012699998478638008,
+        "node_checks_ms": 0.0,
+        "local_allocation_ms": 1.250500001333421,
+        "rollback_ms": 0.054799998906673864,
+        "audit_ms": 0.3268000000389293,
+        "total_ms": 1.8913999992946628
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    },
+    "after": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "complementary unit on ('synthetic', 0)",
+        "b": "complementary unit on ('synthetic', 0)"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_ram",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_ram",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 1,
+          "reason": "joint complementary allocation"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 5,
+          "reason": "joint complementary allocation"
+        }
+      ],
+      "pairs": [
+        {
+          "jobs": [
+            "a",
+            "b"
+          ],
+          "node": [
+            "synthetic",
+            0
+          ],
+          "quotas": [
+            {
+              "cpu": 5,
+              "ram": 1
+            },
+            {
+              "cpu": 1,
+              "ram": 5
+            }
+          ],
+          "score": 1.0,
+          "gain": 3.0,
+          "relative_gain": 1.5
+        }
+      ],
+      "pairing": {
+        "candidate_checks": 1,
+        "node_checks": 1,
+        "eligible_jobs": 2,
+        "success_rate": 1.0,
+        "elapsed_ms": 3.066900000703754,
+        "node_trials": [
+          {
+            "job_a": "a",
+            "job_b": "b",
+            "candidate_node": [
+              "synthetic",
+              0
+            ],
+            "complementarity_score": 1.0,
+            "pair_goodput_before": 2,
+            "pair_goodput_after": 5.0,
+            "pair_gain": 3.0,
+            "pair_relative_gain": 1.5,
+            "node_goodput_before": 5.0,
+            "node_goodput_after": 5.0,
+            "other_jobs_goodput_change": {},
+            "other_jobs_quota_change": {},
+            "pair_quota_offer": [
+              {
+                "cpu": 5,
+                "ram": 1
+              },
+              {
+                "cpu": 1,
+                "ram": 5
+              }
+            ],
+            "affected_nodes": [
+              {
+                "node": [
+                  "synthetic",
+                  0
+                ],
+                "before": 5.0,
+                "after": 5.0
+              }
+            ],
+            "feasibility": true,
+            "rejection_reason": "",
+            "selected": true,
+            "protected_resources": {
+              "cpu": 0,
+              "ram": 0
+            },
+            "pair_resource_budget": {
+              "cpu": 8,
+              "ram": 8
+            },
+            "affected_goodput_before": 5.0,
+            "affected_goodput_after": 5.0
+          }
+        ],
+        "unmatched_reasons": {}
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 3.635599998233374,
+      "timing": {
+        "classification_ms": 0.12459999925340526,
+        "candidate_generation_ms": 0.05099999543745071,
+        "pairing_ms": 3.066900000703754,
+        "node_checks_ms": 2.8940000011061784,
+        "local_allocation_ms": 0.14430000010179356,
+        "rollback_ms": 0.010700001439545304,
+        "audit_ms": 0.18319999799132347,
+        "total_ms": 3.635599998233374
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    }
+  },
+  {
+    "scenario": "cpu_plus_insensitive",
+    "synthetic_debug_only": true,
+    "target_pair": [
+      "a",
+      "b"
+    ],
+    "target_pair_admissible": true,
+    "decision_reason": "",
+    "target_pair_trial": [
+      {
+        "job_a": "a",
+        "job_b": "b",
+        "candidate_node": [
+          "synthetic",
+          0
+        ],
+        "complementarity_score": 0.5,
+        "pair_goodput_before": 2,
+        "pair_goodput_after": 3.5,
+        "pair_gain": 1.5,
+        "pair_relative_gain": 0.75,
+        "node_goodput_before": 3.5,
+        "node_goodput_after": 3.5,
+        "other_jobs_goodput_change": {},
+        "other_jobs_quota_change": {},
+        "pair_quota_offer": [
+          {
+            "cpu": 5,
+            "ram": 1
+          },
+          {
+            "cpu": 1,
+            "ram": 1
+          }
+        ],
+        "affected_nodes": [
+          {
+            "node": [
+              "synthetic",
+              0
+            ],
+            "before": 3.5,
+            "after": 3.5
+          }
+        ],
+        "feasibility": true,
+        "rejection_reason": "",
+        "selected": false,
+        "protected_resources": {
+          "cpu": 0,
+          "ram": 0
+        },
+        "pair_resource_budget": {
+          "cpu": 8,
+          "ram": 8
+        },
+        "affected_goodput_before": 3.5,
+        "affected_goodput_after": 3.5
+      }
+    ],
+    "target_joint_goodput_before": 3.5,
+    "target_joint_goodput_after": 3.5,
+    "node_goodput_before": 3.5,
+    "node_goodput_after": 3.5,
+    "resident_goodput_change": {},
+    "job_goodput_before": {
+      "a": 2.5,
+      "b": 1.0
+    },
+    "job_goodput_after": {
+      "a": 2.5,
+      "b": 1.0
+    },
+    "before": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "insensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        }
+      ],
+      "pairs": [],
+      "pairing": {
+        "candidate_checks": 0,
+        "node_checks": 0,
+        "eligible_jobs": 0,
+        "success_rate": 0.0,
+        "elapsed_ms": 0.006899997970322147,
+        "node_trials": [],
+        "unmatched_reasons": {
+          "a": "matching disabled",
+          "b": "matching disabled"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 0.8314000006066635,
+      "timing": {
+        "classification_ms": 0.0624999993306119,
+        "candidate_generation_ms": 0.004800000169780105,
+        "pairing_ms": 0.006899997970322147,
+        "node_checks_ms": 0.0,
+        "local_allocation_ms": 0.5854999981238507,
+        "rollback_ms": 0.005999998393235728,
+        "audit_ms": 0.12290000086068176,
+        "total_ms": 0.8314000006066635
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    },
+    "after": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "complementary unit on ('synthetic', 0)",
+        "b": "complementary unit on ('synthetic', 0)"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "insensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 1,
+          "reason": "joint complementary allocation"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 1,
+          "reason": "joint complementary allocation"
+        }
+      ],
+      "pairs": [
+        {
+          "jobs": [
+            "a",
+            "b"
+          ],
+          "node": [
+            "synthetic",
+            0
+          ],
+          "quotas": [
+            {
+              "cpu": 5,
+              "ram": 1
+            },
+            {
+              "cpu": 1,
+              "ram": 1
+            }
+          ],
+          "score": 0.5,
+          "gain": 1.5,
+          "relative_gain": 0.75
+        }
+      ],
+      "pairing": {
+        "candidate_checks": 1,
+        "node_checks": 1,
+        "eligible_jobs": 2,
+        "success_rate": 1.0,
+        "elapsed_ms": 2.850400000170339,
+        "node_trials": [
+          {
+            "job_a": "a",
+            "job_b": "b",
+            "candidate_node": [
+              "synthetic",
+              0
+            ],
+            "complementarity_score": 0.5,
+            "pair_goodput_before": 2,
+            "pair_goodput_after": 3.5,
+            "pair_gain": 1.5,
+            "pair_relative_gain": 0.75,
+            "node_goodput_before": 3.5,
+            "node_goodput_after": 3.5,
+            "other_jobs_goodput_change": {},
+            "other_jobs_quota_change": {},
+            "pair_quota_offer": [
+              {
+                "cpu": 5,
+                "ram": 1
+              },
+              {
+                "cpu": 1,
+                "ram": 1
+              }
+            ],
+            "affected_nodes": [
+              {
+                "node": [
+                  "synthetic",
+                  0
+                ],
+                "before": 3.5,
+                "after": 3.5
+              }
+            ],
+            "feasibility": true,
+            "rejection_reason": "",
+            "selected": true,
+            "protected_resources": {
+              "cpu": 0,
+              "ram": 0
+            },
+            "pair_resource_budget": {
+              "cpu": 8,
+              "ram": 8
+            },
+            "affected_goodput_before": 3.5,
+            "affected_goodput_after": 3.5
+          }
+        ],
+        "unmatched_reasons": {}
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 3.324300003441749,
+      "timing": {
+        "classification_ms": 0.07520000144722871,
+        "candidate_generation_ms": 0.035400000342633575,
+        "pairing_ms": 2.850400000170339,
+        "node_checks_ms": 2.704500002437271,
+        "local_allocation_ms": 0.14220000230125152,
+        "rollback_ms": 0.01179999890155159,
+        "audit_ms": 0.1657999964663759,
+        "total_ms": 3.324300003441749
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    }
+  },
+  {
+    "scenario": "ram_plus_insensitive",
+    "synthetic_debug_only": true,
+    "target_pair": [
+      "a",
+      "b"
+    ],
+    "target_pair_admissible": true,
+    "decision_reason": "",
+    "target_pair_trial": [
+      {
+        "job_a": "a",
+        "job_b": "b",
+        "candidate_node": [
+          "synthetic",
+          0
+        ],
+        "complementarity_score": 0.5,
+        "pair_goodput_before": 2,
+        "pair_goodput_after": 3.5,
+        "pair_gain": 1.5,
+        "pair_relative_gain": 0.75,
+        "node_goodput_before": 3.5,
+        "node_goodput_after": 3.5,
+        "other_jobs_goodput_change": {},
+        "other_jobs_quota_change": {},
+        "pair_quota_offer": [
+          {
+            "cpu": 1,
+            "ram": 5
+          },
+          {
+            "cpu": 1,
+            "ram": 1
+          }
+        ],
+        "affected_nodes": [
+          {
+            "node": [
+              "synthetic",
+              0
+            ],
+            "before": 3.5,
+            "after": 3.5
+          }
+        ],
+        "feasibility": true,
+        "rejection_reason": "",
+        "selected": false,
+        "protected_resources": {
+          "cpu": 0,
+          "ram": 0
+        },
+        "pair_resource_budget": {
+          "cpu": 8,
+          "ram": 8
+        },
+        "affected_goodput_before": 3.5,
+        "affected_goodput_after": 3.5
+      }
+    ],
+    "target_joint_goodput_before": 3.5,
+    "target_joint_goodput_after": 3.5,
+    "node_goodput_before": 3.5,
+    "node_goodput_after": 3.5,
+    "resident_goodput_change": {},
+    "job_goodput_before": {
+      "a": 2.5,
+      "b": 1.0
+    },
+    "job_goodput_after": {
+      "a": 2.5,
+      "b": 1.0
+    },
+    "before": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "insensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case ram_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case ram_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 5,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        }
+      ],
+      "pairs": [],
+      "pairing": {
+        "candidate_checks": 0,
+        "node_checks": 0,
+        "eligible_jobs": 0,
+        "success_rate": 0.0,
+        "elapsed_ms": 0.013599998055724427,
+        "node_trials": [],
+        "unmatched_reasons": {
+          "a": "matching disabled",
+          "b": "matching disabled"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 1.5700000003562309,
+      "timing": {
+        "classification_ms": 0.13249999756226316,
+        "candidate_generation_ms": 0.01049999991664663,
+        "pairing_ms": 0.013599998055724427,
+        "node_checks_ms": 0.0,
+        "local_allocation_ms": 1.1922999983653426,
+        "rollback_ms": 0.015400000847876072,
+        "audit_ms": 0.14289999671746045,
+        "total_ms": 1.5700000003562309
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    },
+    "after": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "complementary unit on ('synthetic', 0)",
+        "b": "complementary unit on ('synthetic', 0)"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "insensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case ram_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case ram_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 5,
+          "reason": "joint complementary allocation"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 1,
+          "reason": "joint complementary allocation"
+        }
+      ],
+      "pairs": [
+        {
+          "jobs": [
+            "a",
+            "b"
+          ],
+          "node": [
+            "synthetic",
+            0
+          ],
+          "quotas": [
+            {
+              "cpu": 1,
+              "ram": 5
+            },
+            {
+              "cpu": 1,
+              "ram": 1
+            }
+          ],
+          "score": 0.5,
+          "gain": 1.5,
+          "relative_gain": 0.75
+        }
+      ],
+      "pairing": {
+        "candidate_checks": 1,
+        "node_checks": 1,
+        "eligible_jobs": 2,
+        "success_rate": 1.0,
+        "elapsed_ms": 1.3275000019348226,
+        "node_trials": [
+          {
+            "job_a": "a",
+            "job_b": "b",
+            "candidate_node": [
+              "synthetic",
+              0
+            ],
+            "complementarity_score": 0.5,
+            "pair_goodput_before": 2,
+            "pair_goodput_after": 3.5,
+            "pair_gain": 1.5,
+            "pair_relative_gain": 0.75,
+            "node_goodput_before": 3.5,
+            "node_goodput_after": 3.5,
+            "other_jobs_goodput_change": {},
+            "other_jobs_quota_change": {},
+            "pair_quota_offer": [
+              {
+                "cpu": 1,
+                "ram": 5
+              },
+              {
+                "cpu": 1,
+                "ram": 1
+              }
+            ],
+            "affected_nodes": [
+              {
+                "node": [
+                  "synthetic",
+                  0
+                ],
+                "before": 3.5,
+                "after": 3.5
+              }
+            ],
+            "feasibility": true,
+            "rejection_reason": "",
+            "selected": true,
+            "protected_resources": {
+              "cpu": 0,
+              "ram": 0
+            },
+            "pair_resource_budget": {
+              "cpu": 8,
+              "ram": 8
+            },
+            "affected_goodput_before": 3.5,
+            "affected_goodput_after": 3.5
+          }
+        ],
+        "unmatched_reasons": {}
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 1.6681999986758456,
+      "timing": {
+        "classification_ms": 0.0822000001790002,
+        "candidate_generation_ms": 0.0394000016967766,
+        "pairing_ms": 1.3275000019348226,
+        "node_checks_ms": 1.2193000002298504,
+        "local_allocation_ms": 0.07919999916339293,
+        "rollback_ms": 0.005000001692678779,
+        "audit_ms": 0.10819999806699343,
+        "total_ms": 1.6681999986758456
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    }
+  },
+  {
+    "scenario": "dual_plus_insensitive",
+    "synthetic_debug_only": true,
+    "target_pair": [
+      "a",
+      "b"
+    ],
+    "target_pair_admissible": true,
+    "decision_reason": "",
+    "target_pair_trial": [
+      {
+        "job_a": "a",
+        "job_b": "b",
+        "candidate_node": [
+          "synthetic",
+          0
+        ],
+        "complementarity_score": 1.0,
+        "pair_goodput_before": 2,
+        "pair_goodput_after": 3.5,
+        "pair_gain": 1.5,
+        "pair_relative_gain": 0.75,
+        "node_goodput_before": 3.5,
+        "node_goodput_after": 3.5,
+        "other_jobs_goodput_change": {},
+        "other_jobs_quota_change": {},
+        "pair_quota_offer": [
+          {
+            "cpu": 5,
+            "ram": 5
+          },
+          {
+            "cpu": 1,
+            "ram": 1
+          }
+        ],
+        "affected_nodes": [
+          {
+            "node": [
+              "synthetic",
+              0
+            ],
+            "before": 3.5,
+            "after": 3.5
+          }
+        ],
+        "feasibility": true,
+        "rejection_reason": "",
+        "selected": false,
+        "protected_resources": {
+          "cpu": 0,
+          "ram": 0
+        },
+        "pair_resource_budget": {
+          "cpu": 8,
+          "ram": 8
+        },
+        "affected_goodput_before": 3.5,
+        "affected_goodput_after": 3.5
+      }
+    ],
+    "target_joint_goodput_before": 3.5,
+    "target_joint_goodput_after": 3.5,
+    "node_goodput_before": 3.5,
+    "node_goodput_after": 3.5,
+    "resident_goodput_change": {},
+    "job_goodput_before": {
+      "a": 2.5,
+      "b": 1.0
+    },
+    "job_goodput_after": {
+      "a": 2.5,
+      "b": 1.0
+    },
+    "before": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "dual-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "insensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case dual_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case dual_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 5,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        }
+      ],
+      "pairs": [],
+      "pairing": {
+        "candidate_checks": 0,
+        "node_checks": 0,
+        "eligible_jobs": 0,
+        "success_rate": 0.0,
+        "elapsed_ms": 0.011600001016631722,
+        "node_trials": [],
+        "unmatched_reasons": {
+          "a": "matching disabled",
+          "b": "matching disabled"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 1.4505999970424455,
+      "timing": {
+        "classification_ms": 0.12829999832320027,
+        "candidate_generation_ms": 0.008600000001024455,
+        "pairing_ms": 0.011600001016631722,
+        "node_checks_ms": 0.0,
+        "local_allocation_ms": 1.0462999998708256,
+        "rollback_ms": 0.01170000177808106,
+        "audit_ms": 0.17349999689031392,
+        "total_ms": 1.4505999970424455
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    },
+    "after": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "complementary unit on ('synthetic', 0)",
+        "b": "complementary unit on ('synthetic', 0)"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "dual-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "insensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case dual_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case dual_plus_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 5,
+          "reason": "joint complementary allocation"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 1,
+          "reason": "joint complementary allocation"
+        }
+      ],
+      "pairs": [
+        {
+          "jobs": [
+            "a",
+            "b"
+          ],
+          "node": [
+            "synthetic",
+            0
+          ],
+          "quotas": [
+            {
+              "cpu": 5,
+              "ram": 5
+            },
+            {
+              "cpu": 1,
+              "ram": 1
+            }
+          ],
+          "score": 1.0,
+          "gain": 1.5,
+          "relative_gain": 0.75
+        }
+      ],
+      "pairing": {
+        "candidate_checks": 1,
+        "node_checks": 1,
+        "eligible_jobs": 2,
+        "success_rate": 1.0,
+        "elapsed_ms": 2.813099999912083,
+        "node_trials": [
+          {
+            "job_a": "a",
+            "job_b": "b",
+            "candidate_node": [
+              "synthetic",
+              0
+            ],
+            "complementarity_score": 1.0,
+            "pair_goodput_before": 2,
+            "pair_goodput_after": 3.5,
+            "pair_gain": 1.5,
+            "pair_relative_gain": 0.75,
+            "node_goodput_before": 3.5,
+            "node_goodput_after": 3.5,
+            "other_jobs_goodput_change": {},
+            "other_jobs_quota_change": {},
+            "pair_quota_offer": [
+              {
+                "cpu": 5,
+                "ram": 5
+              },
+              {
+                "cpu": 1,
+                "ram": 1
+              }
+            ],
+            "affected_nodes": [
+              {
+                "node": [
+                  "synthetic",
+                  0
+                ],
+                "before": 3.5,
+                "after": 3.5
+              }
+            ],
+            "feasibility": true,
+            "rejection_reason": "",
+            "selected": true,
+            "protected_resources": {
+              "cpu": 0,
+              "ram": 0
+            },
+            "pair_resource_budget": {
+              "cpu": 8,
+              "ram": 8
+            },
+            "affected_goodput_before": 3.5,
+            "affected_goodput_after": 3.5
+          }
+        ],
+        "unmatched_reasons": {}
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 3.4263999987160787,
+      "timing": {
+        "classification_ms": 0.13750000289292075,
+        "candidate_generation_ms": 0.05500000042957254,
+        "pairing_ms": 2.813099999912083,
+        "node_checks_ms": 2.589700001408346,
+        "local_allocation_ms": 0.17319999824394472,
+        "rollback_ms": 0.01309999788645655,
+        "audit_ms": 0.1857999995991122,
+        "total_ms": 3.4263999987160787
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    }
+  },
+  {
+    "scenario": "cpu_plus_cpu",
+    "synthetic_debug_only": true,
+    "target_pair": [
+      "a",
+      "b"
+    ],
+    "target_pair_admissible": false,
+    "decision_reason": "no opposing resource demand",
+    "target_pair_trial": [],
+    "target_joint_goodput_before": 3.5,
+    "target_joint_goodput_after": 3.5,
+    "node_goodput_before": 3.5,
+    "node_goodput_after": 3.5,
+    "resident_goodput_change": {},
+    "job_goodput_before": {
+      "a": 2.5,
+      "b": 1.0
+    },
+    "job_goodput_after": {
+      "a": 2.5,
+      "b": 1.0
+    },
+    "before": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_cpu",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_cpu",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 2.0,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        }
+      ],
+      "pairs": [],
+      "pairing": {
+        "candidate_checks": 0,
+        "node_checks": 0,
+        "eligible_jobs": 0,
+        "success_rate": 0.0,
+        "elapsed_ms": 0.006800000846851617,
+        "node_trials": [],
+        "unmatched_reasons": {
+          "a": "matching disabled",
+          "b": "matching disabled"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 0.9189000011247117,
+      "timing": {
+        "classification_ms": 0.08119999984046444,
+        "candidate_generation_ms": 0.005099998816149309,
+        "pairing_ms": 0.006800000846851617,
+        "node_checks_ms": 0.0,
+        "local_allocation_ms": 0.6347999988065567,
+        "rollback_ms": 0.00670000008540228,
+        "audit_ms": 0.14020000162418,
+        "total_ms": 0.9189000011247117
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    },
+    "after": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_cpu",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case cpu_plus_cpu",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 2.0,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        }
+      ],
+      "pairs": [],
+      "pairing": {
+        "candidate_checks": 0,
+        "node_checks": 0,
+        "eligible_jobs": 2,
+        "success_rate": 0.0,
+        "elapsed_ms": 0.05819999933009967,
+        "node_trials": [],
+        "unmatched_reasons": {
+          "a": "no eligible complementary candidate",
+          "b": "no eligible complementary candidate"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 1.3343999999051448,
+      "timing": {
+        "classification_ms": 0.09979999958886765,
+        "candidate_generation_ms": 0.047500001528533176,
+        "pairing_ms": 0.05819999933009967,
+        "node_checks_ms": 0.0,
+        "local_allocation_ms": 0.9174000006169081,
+        "rollback_ms": 0.006199999916134402,
+        "audit_ms": 0.176800003828248,
+        "total_ms": 1.3343999999051448
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    }
+  },
+  {
+    "scenario": "ram_plus_ram",
+    "synthetic_debug_only": true,
+    "target_pair": [
+      "a",
+      "b"
+    ],
+    "target_pair_admissible": false,
+    "decision_reason": "no opposing resource demand",
+    "target_pair_trial": [],
+    "target_joint_goodput_before": 3.5,
+    "target_joint_goodput_after": 3.5,
+    "node_goodput_before": 3.5,
+    "node_goodput_after": 3.5,
+    "resident_goodput_change": {},
+    "job_goodput_before": {
+      "a": 2.5,
+      "b": 1.0
+    },
+    "job_goodput_after": {
+      "a": 2.5,
+      "b": 1.0
+    },
+    "before": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case ram_plus_ram",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case ram_plus_ram",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 5,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 2.0,
+          "reason": "bounded joint-response improvement"
+        }
+      ],
+      "pairs": [],
+      "pairing": {
+        "candidate_checks": 0,
+        "node_checks": 0,
+        "eligible_jobs": 0,
+        "success_rate": 0.0,
+        "elapsed_ms": 0.011399999493733048,
+        "node_trials": [],
+        "unmatched_reasons": {
+          "a": "matching disabled",
+          "b": "matching disabled"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 1.412599998730002,
+      "timing": {
+        "classification_ms": 0.12589999823831022,
+        "candidate_generation_ms": 0.008800001523923129,
+        "pairing_ms": 0.011399999493733048,
+        "node_checks_ms": 0.0,
+        "local_allocation_ms": 0.9977999980037566,
+        "rollback_ms": 0.012800002878066152,
+        "audit_ms": 0.1923000017995946,
+        "total_ms": 1.412599998730002
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    },
+    "after": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case ram_plus_ram",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case ram_plus_ram",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 5,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 2.0,
+          "reason": "bounded joint-response improvement"
+        }
+      ],
+      "pairs": [],
+      "pairing": {
+        "candidate_checks": 0,
+        "node_checks": 0,
+        "eligible_jobs": 2,
+        "success_rate": 0.0,
+        "elapsed_ms": 0.050499998906161636,
+        "node_trials": [],
+        "unmatched_reasons": {
+          "a": "no eligible complementary candidate",
+          "b": "no eligible complementary candidate"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 1.2860999995609745,
+      "timing": {
+        "classification_ms": 0.10370000018156134,
+        "candidate_generation_ms": 0.042000003304565325,
+        "pairing_ms": 0.050499998906161636,
+        "node_checks_ms": 0.0,
+        "local_allocation_ms": 0.8854000006977003,
+        "rollback_ms": 0.010799998563015833,
+        "audit_ms": 0.16139999934239313,
+        "total_ms": 1.2860999995609745
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    }
+  },
+  {
+    "scenario": "three_with_insensitive",
+    "synthetic_debug_only": true,
+    "target_pair": [
+      "a",
+      "b"
+    ],
+    "target_pair_admissible": true,
+    "decision_reason": "",
+    "target_pair_trial": [
+      {
+        "job_a": "a",
+        "job_b": "b",
+        "candidate_node": [
+          "synthetic",
+          0
+        ],
+        "complementarity_score": 1.0,
+        "pair_goodput_before": 2,
+        "pair_goodput_after": 5.0,
+        "pair_gain": 3.0,
+        "pair_relative_gain": 1.5,
+        "node_goodput_before": 6.0,
+        "node_goodput_after": 6.0,
+        "other_jobs_goodput_change": {
+          "resident": 0.0
+        },
+        "other_jobs_quota_change": {},
+        "pair_quota_offer": [
+          {
+            "cpu": 5,
+            "ram": 1
+          },
+          {
+            "cpu": 1,
+            "ram": 5
+          }
+        ],
+        "affected_nodes": [
+          {
+            "node": [
+              "synthetic",
+              0
+            ],
+            "before": 6.0,
+            "after": 6.0
+          }
+        ],
+        "feasibility": true,
+        "rejection_reason": "",
+        "selected": false,
+        "protected_resources": {
+          "cpu": 2.0,
+          "ram": 2.0
+        },
+        "pair_resource_budget": {
+          "cpu": 6.0,
+          "ram": 6.0
+        },
+        "affected_goodput_before": 6.0,
+        "affected_goodput_after": 6.0
+      }
+    ],
+    "target_joint_goodput_before": 5.0,
+    "target_joint_goodput_after": 5.0,
+    "node_goodput_before": 6.0,
+    "node_goodput_after": 6.0,
+    "resident_goodput_change": {
+      "resident": 0.0
+    },
+    "job_goodput_before": {
+      "a": 2.5,
+      "b": 2.5,
+      "resident": 1.0
+    },
+    "job_goodput_after": {
+      "a": 2.5,
+      "b": 2.5,
+      "resident": 1.0
+    },
+    "before": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "resident": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "resident": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "resident": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "Sia native placement",
+        "resident": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "resident": {
+          "category": "insensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "resident": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 5,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "resident",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        }
+      ],
+      "pairs": [],
+      "pairing": {
+        "candidate_checks": 0,
+        "node_checks": 0,
+        "eligible_jobs": 0,
+        "success_rate": 0.0,
+        "elapsed_ms": 0.012900000001536682,
+        "node_trials": [],
+        "unmatched_reasons": {
+          "a": "matching disabled",
+          "b": "matching disabled",
+          "resident": "matching disabled"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 2.0637999987229705,
+      "timing": {
+        "classification_ms": 0.1885999990918208,
+        "candidate_generation_ms": 0.010200001270277426,
+        "pairing_ms": 0.012900000001536682,
+        "node_checks_ms": 0.0,
+        "local_allocation_ms": 1.5564000023005065,
+        "rollback_ms": 0.014900000678608194,
+        "audit_ms": 0.21950000154902227,
+        "total_ms": 2.0637999987229705
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    },
+    "after": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "resident": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "resident": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "resident": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "complementary unit on ('synthetic', 0)",
+        "b": "complementary unit on ('synthetic', 0)",
+        "resident": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "resident": {
+          "category": "insensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "resident": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_insensitive",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 1,
+          "reason": "joint complementary allocation"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 5,
+          "reason": "joint complementary allocation"
+        },
+        {
+          "job": "resident",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        }
+      ],
+      "pairs": [
+        {
+          "jobs": [
+            "a",
+            "b"
+          ],
+          "node": [
+            "synthetic",
+            0
+          ],
+          "quotas": [
+            {
+              "cpu": 5,
+              "ram": 1
+            },
+            {
+              "cpu": 1,
+              "ram": 5
+            }
+          ],
+          "score": 1.0,
+          "gain": 3.0,
+          "relative_gain": 1.5
+        }
+      ],
+      "pairing": {
+        "candidate_checks": 2,
+        "node_checks": 2,
+        "eligible_jobs": 3,
+        "success_rate": 0.6666666666666666,
+        "elapsed_ms": 7.773400000587571,
+        "node_trials": [
+          {
+            "job_a": "a",
+            "job_b": "b",
+            "candidate_node": [
+              "synthetic",
+              0
+            ],
+            "complementarity_score": 1.0,
+            "pair_goodput_before": 2,
+            "pair_goodput_after": 5.0,
+            "pair_gain": 3.0,
+            "pair_relative_gain": 1.5,
+            "node_goodput_before": 6.0,
+            "node_goodput_after": 6.0,
+            "other_jobs_goodput_change": {
+              "resident": 0.0
+            },
+            "other_jobs_quota_change": {},
+            "pair_quota_offer": [
+              {
+                "cpu": 5,
+                "ram": 1
+              },
+              {
+                "cpu": 1,
+                "ram": 5
+              }
+            ],
+            "affected_nodes": [
+              {
+                "node": [
+                  "synthetic",
+                  0
+                ],
+                "before": 6.0,
+                "after": 6.0
+              }
+            ],
+            "feasibility": true,
+            "rejection_reason": "",
+            "selected": true,
+            "protected_resources": {
+              "cpu": 2.0,
+              "ram": 2.0
+            },
+            "pair_resource_budget": {
+              "cpu": 6.0,
+              "ram": 6.0
+            },
+            "affected_goodput_before": 6.0,
+            "affected_goodput_after": 6.0
+          },
+          {
+            "job_a": "a",
+            "job_b": "resident",
+            "candidate_node": [
+              "synthetic",
+              0
+            ],
+            "complementarity_score": 0.5,
+            "pair_goodput_before": 2,
+            "pair_goodput_after": 3.5,
+            "pair_gain": 1.5,
+            "pair_relative_gain": 0.75,
+            "node_goodput_before": 6.0,
+            "node_goodput_after": 6.0,
+            "other_jobs_goodput_change": {
+              "b": 0.0
+            },
+            "other_jobs_quota_change": {},
+            "pair_quota_offer": [
+              {
+                "cpu": 5,
+                "ram": 1
+              },
+              {
+                "cpu": 1,
+                "ram": 1
+              }
+            ],
+            "affected_nodes": [
+              {
+                "node": [
+                  "synthetic",
+                  0
+                ],
+                "before": 6.0,
+                "after": 6.0
+              }
+            ],
+            "feasibility": true,
+            "rejection_reason": "",
+            "selected": false,
+            "protected_resources": {
+              "cpu": 2.0,
+              "ram": 2.0
+            },
+            "pair_resource_budget": {
+              "cpu": 6.0,
+              "ram": 6.0
+            },
+            "affected_goodput_before": 6.0,
+            "affected_goodput_after": 6.0
+          }
+        ],
+        "unmatched_reasons": {
+          "resident": "no eligible complementary candidate"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 8.930600000894628,
+      "timing": {
+        "classification_ms": 0.12700000297627412,
+        "candidate_generation_ms": 0.09849999696598388,
+        "pairing_ms": 7.773400000587571,
+        "node_checks_ms": 7.319900003494695,
+        "local_allocation_ms": 0.6596000021090731,
+        "rollback_ms": 0.013799999578623101,
+        "audit_ms": 0.2587000017229002,
+        "total_ms": 8.930600000894628
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    }
+  },
+  {
+    "scenario": "three_with_dual",
+    "synthetic_debug_only": true,
+    "target_pair": [
+      "a",
+      "b"
+    ],
+    "target_pair_admissible": true,
+    "decision_reason": "",
+    "target_pair_trial": [
+      {
+        "job_a": "a",
+        "job_b": "b",
+        "candidate_node": [
+          "synthetic",
+          0
+        ],
+        "complementarity_score": 1.0,
+        "pair_goodput_before": 2,
+        "pair_goodput_after": 5.0,
+        "pair_gain": 3.0,
+        "pair_relative_gain": 1.5,
+        "node_goodput_before": 6.0,
+        "node_goodput_after": 6.0,
+        "other_jobs_goodput_change": {
+          "resident": 0.0
+        },
+        "other_jobs_quota_change": {},
+        "pair_quota_offer": [
+          {
+            "cpu": 5,
+            "ram": 1
+          },
+          {
+            "cpu": 1,
+            "ram": 5
+          }
+        ],
+        "affected_nodes": [
+          {
+            "node": [
+              "synthetic",
+              0
+            ],
+            "before": 6.0,
+            "after": 6.0
+          }
+        ],
+        "feasibility": true,
+        "rejection_reason": "",
+        "selected": false,
+        "protected_resources": {
+          "cpu": 2.0,
+          "ram": 2.0
+        },
+        "pair_resource_budget": {
+          "cpu": 6.0,
+          "ram": 6.0
+        },
+        "affected_goodput_before": 6.0,
+        "affected_goodput_after": 6.0
+      }
+    ],
+    "target_joint_goodput_before": 5.0,
+    "target_joint_goodput_after": 5.0,
+    "node_goodput_before": 6.0,
+    "node_goodput_after": 6.0,
+    "resident_goodput_change": {
+      "resident": 0.0
+    },
+    "job_goodput_before": {
+      "a": 2.5,
+      "b": 2.5,
+      "resident": 1.0
+    },
+    "job_goodput_after": {
+      "a": 2.5,
+      "b": 2.5,
+      "resident": 1.0
+    },
+    "before": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "resident": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "resident": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "resident": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "Sia native placement",
+        "resident": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "resident": {
+          "category": "dual-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_dual",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_dual",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "resident": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_dual",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 1,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 5,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "resident",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 2.0,
+          "ram": 2.0,
+          "reason": "proportional starting quota"
+        }
+      ],
+      "pairs": [],
+      "pairing": {
+        "candidate_checks": 0,
+        "node_checks": 0,
+        "eligible_jobs": 0,
+        "success_rate": 0.0,
+        "elapsed_ms": 0.015699999494245276,
+        "node_trials": [],
+        "unmatched_reasons": {
+          "a": "matching disabled",
+          "b": "matching disabled",
+          "resident": "matching disabled"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 1.8864000012399629,
+      "timing": {
+        "classification_ms": 0.19669999892357737,
+        "candidate_generation_ms": 0.010199997632298619,
+        "pairing_ms": 0.015699999494245276,
+        "node_checks_ms": 0.0,
+        "local_allocation_ms": 1.3567999994847924,
+        "rollback_ms": 0.016099998902063817,
+        "audit_ms": 0.22170000011101365,
+        "total_ms": 1.8864000012399629
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    },
+    "after": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "resident": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "resident": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "resident": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "complementary unit on ('synthetic', 0)",
+        "b": "complementary unit on ('synthetic', 0)",
+        "resident": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": -1
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": -0.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "ram-sensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "resident": {
+          "category": "dual-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": 3
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": 1.5
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 1.5
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_dual",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_dual",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "resident": {
+          "status": "eligible",
+          "source": "synthetic node case three_with_dual",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 1,
+          "reason": "joint complementary allocation"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 5,
+          "reason": "joint complementary allocation"
+        },
+        {
+          "job": "resident",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 2.0,
+          "ram": 2.0,
+          "reason": "proportional starting quota"
+        }
+      ],
+      "pairs": [
+        {
+          "jobs": [
+            "a",
+            "b"
+          ],
+          "node": [
+            "synthetic",
+            0
+          ],
+          "quotas": [
+            {
+              "cpu": 5,
+              "ram": 1
+            },
+            {
+              "cpu": 1,
+              "ram": 5
+            }
+          ],
+          "score": 1.0,
+          "gain": 3.0,
+          "relative_gain": 1.5
+        }
+      ],
+      "pairing": {
+        "candidate_checks": 2,
+        "node_checks": 2,
+        "eligible_jobs": 3,
+        "success_rate": 0.6666666666666666,
+        "elapsed_ms": 5.506900000909809,
+        "node_trials": [
+          {
+            "job_a": "a",
+            "job_b": "b",
+            "candidate_node": [
+              "synthetic",
+              0
+            ],
+            "complementarity_score": 1.0,
+            "pair_goodput_before": 2,
+            "pair_goodput_after": 5.0,
+            "pair_gain": 3.0,
+            "pair_relative_gain": 1.5,
+            "node_goodput_before": 6.0,
+            "node_goodput_after": 6.0,
+            "other_jobs_goodput_change": {
+              "resident": 0.0
+            },
+            "other_jobs_quota_change": {},
+            "pair_quota_offer": [
+              {
+                "cpu": 5,
+                "ram": 1
+              },
+              {
+                "cpu": 1,
+                "ram": 5
+              }
+            ],
+            "affected_nodes": [
+              {
+                "node": [
+                  "synthetic",
+                  0
+                ],
+                "before": 6.0,
+                "after": 6.0
+              }
+            ],
+            "feasibility": true,
+            "rejection_reason": "",
+            "selected": true,
+            "protected_resources": {
+              "cpu": 2.0,
+              "ram": 2.0
+            },
+            "pair_resource_budget": {
+              "cpu": 6.0,
+              "ram": 6.0
+            },
+            "affected_goodput_before": 6.0,
+            "affected_goodput_after": 6.0
+          },
+          {
+            "job_a": "a",
+            "job_b": "resident",
+            "candidate_node": [
+              "synthetic",
+              0
+            ],
+            "complementarity_score": 0.5,
+            "pair_goodput_before": 2,
+            "pair_goodput_after": 2.0,
+            "pair_gain": 0.0,
+            "pair_relative_gain": 0.0,
+            "node_goodput_before": null,
+            "node_goodput_after": null,
+            "other_jobs_goodput_change": {},
+            "other_jobs_quota_change": {},
+            "pair_quota_offer": [
+              {
+                "cpu": 2.0,
+                "ram": 1
+              },
+              {
+                "cpu": 2.0,
+                "ram": 2.0
+              }
+            ],
+            "affected_nodes": [],
+            "feasibility": false,
+            "rejection_reason": "joint Goodput below threshold",
+            "selected": false,
+            "protected_resources": {
+              "cpu": 2.0,
+              "ram": 2.0
+            },
+            "pair_resource_budget": {
+              "cpu": 6.0,
+              "ram": 6.0
+            }
+          }
+        ],
+        "unmatched_reasons": {
+          "resident": "no eligible complementary candidate"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 6.8126000005577225,
+      "timing": {
+        "classification_ms": 0.17980000120587647,
+        "candidate_generation_ms": 0.08359999628737569,
+        "pairing_ms": 5.506900000909809,
+        "node_checks_ms": 5.212700001720805,
+        "local_allocation_ms": 0.7002999991527759,
+        "rollback_ms": 0.015800000255694613,
+        "audit_ms": 0.294700002996251,
+        "total_ms": 6.8126000005577225
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    }
+  },
+  {
+    "scenario": "weighted_resident_regression",
+    "synthetic_debug_only": true,
+    "target_pair": [
+      "a",
+      "b"
+    ],
+    "target_pair_admissible": false,
+    "decision_reason": "node or affected-node Aggregate Goodput would decrease",
+    "target_pair_trial": [
+      {
+        "job_a": "a",
+        "job_b": "b",
+        "candidate_node": [
+          "synthetic",
+          0
+        ],
+        "complementarity_score": 0.5,
+        "pair_goodput_before": 2,
+        "pair_goodput_after": 2.5,
+        "pair_gain": 0.5,
+        "pair_relative_gain": 0.25,
+        "node_goodput_before": 27.0,
+        "node_goodput_after": 12.5,
+        "other_jobs_goodput_change": {
+          "0-resident": -15.0
+        },
+        "other_jobs_quota_change": {
+          "0-resident": {
+            "node": [
+              "synthetic",
+              0
+            ],
+            "before": {
+              "cpu": 5,
+              "ram": 2
+            },
+            "after": {
+              "cpu": 2.0,
+              "ram": 2.0
+            }
+          }
+        },
+        "pair_quota_offer": [
+          {
+            "cpu": 3,
+            "ram": 2
+          },
+          {
+            "cpu": 1,
+            "ram": 2
+          }
+        ],
+        "affected_nodes": [
+          {
+            "node": [
+              "synthetic",
+              0
+            ],
+            "before": 27.0,
+            "after": 12.5
+          }
+        ],
+        "feasibility": false,
+        "rejection_reason": "node or affected-node Aggregate Goodput would decrease",
+        "selected": false,
+        "protected_resources": {
+          "cpu": 2.0,
+          "ram": 2.0
+        },
+        "pair_resource_budget": {
+          "cpu": 6.0,
+          "ram": 6.0
+        },
+        "affected_goodput_before": 27.0,
+        "affected_goodput_after": 12.5
+      }
+    ],
+    "target_joint_goodput_before": 2.0,
+    "target_joint_goodput_after": 2.0,
+    "node_goodput_before": 27.0,
+    "node_goodput_after": 27.0,
+    "resident_goodput_change": {
+      "0-resident": 0.0
+    },
+    "job_goodput_before": {
+      "a": 1.0,
+      "b": 1.0,
+      "0-resident": 25.0
+    },
+    "job_goodput_after": {
+      "a": 1.0,
+      "b": 1.0,
+      "0-resident": 25.0
+    },
+    "before": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "0-resident": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "0-resident": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "0-resident": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "Sia native placement",
+        "0-resident": "Sia native placement"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 1,
+            "ram": 0
+          },
+          "demand": {
+            "cpu": 0.5,
+            "ram": 0.0
+          },
+          "marginal_gain": {
+            "cpu": 0.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "insensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 0
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 0.0
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "0-resident": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": 0
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case weighted_resident_regression",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case weighted_resident_regression",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "0-resident": {
+          "status": "eligible",
+          "source": "synthetic node case weighted_resident_regression",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "0-resident",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 2,
+          "reason": "bounded joint-response improvement"
+        },
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 2.0,
+          "ram": 2.0,
+          "reason": "proportional starting quota"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 2,
+          "reason": "bounded joint-response improvement"
+        }
+      ],
+      "pairs": [],
+      "pairing": {
+        "candidate_checks": 0,
+        "node_checks": 0,
+        "eligible_jobs": 0,
+        "success_rate": 0.0,
+        "elapsed_ms": 0.012900000001536682,
+        "node_trials": [],
+        "unmatched_reasons": {
+          "0-resident": "matching disabled",
+          "a": "matching disabled",
+          "b": "matching disabled"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 1.905000000988366,
+      "timing": {
+        "classification_ms": 0.16760000289650634,
+        "candidate_generation_ms": 0.010100000508828089,
+        "pairing_ms": 0.012900000001536682,
+        "node_checks_ms": 0.0,
+        "local_allocation_ms": 1.384799998049857,
+        "rollback_ms": 0.018300001102034003,
+        "audit_ms": 0.23720000172033906,
+        "total_ms": 1.905000000988366
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    },
+    "after": {
+      "sia_allocation": {
+        "a": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ],
+        "0-resident": [
+          "synthetic",
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "configs": {
+        "a": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "b": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        },
+        "0-resident": {
+          "gpu_type": "synthetic",
+          "gpu_count": 1,
+          "batch_size": 64,
+          "parallelism_type": "dp"
+        }
+      },
+      "placements": {
+        "a": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "b": [
+          [
+            "synthetic",
+            0
+          ]
+        ],
+        "0-resident": [
+          [
+            "synthetic",
+            0
+          ]
+        ]
+      },
+      "placement_reasons": {
+        "a": "Sia native placement",
+        "b": "complementary unit on ('synthetic', 0)",
+        "0-resident": "complementary unit on ('synthetic', 0)"
+      },
+      "sensitivity": {
+        "a": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 1,
+            "ram": 0
+          },
+          "demand": {
+            "cpu": 0.5,
+            "ram": 0.0
+          },
+          "marginal_gain": {
+            "cpu": 0.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "b": {
+          "category": "insensitive",
+          "delta": {
+            "cpu": -1,
+            "ram": 0
+          },
+          "demand": {
+            "cpu": -0.5,
+            "ram": 0.0
+          },
+          "marginal_gain": {
+            "cpu": 0.0,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        },
+        "0-resident": {
+          "category": "cpu-sensitive",
+          "delta": {
+            "cpu": 3,
+            "ram": 0
+          },
+          "demand": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "marginal_gain": {
+            "cpu": 1.5,
+            "ram": 0.0
+          },
+          "reason": "joint-response marginal gains"
+        }
+      },
+      "profile": {
+        "a": {
+          "status": "eligible",
+          "source": "synthetic node case weighted_resident_regression",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "b": {
+          "status": "eligible",
+          "source": "synthetic node case weighted_resident_regression",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        },
+        "0-resident": {
+          "status": "eligible",
+          "source": "synthetic node case weighted_resident_regression",
+          "version": "v1.1",
+          "confidence": null,
+          "projection_error": null,
+          "kind": "synthetic_debug",
+          "input_scope": "job_total",
+          "ram_unit": "gib"
+        }
+      },
+      "quotas": [
+        {
+          "job": "0-resident",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 5,
+          "ram": 2,
+          "reason": "joint complementary allocation"
+        },
+        {
+          "job": "a",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 2.0,
+          "ram": 2.0,
+          "reason": "proportional starting quota"
+        },
+        {
+          "job": "b",
+          "node": [
+            "synthetic",
+            0
+          ],
+          "cpu": 1,
+          "ram": 2,
+          "reason": "joint complementary allocation"
+        }
+      ],
+      "pairs": [
+        {
+          "jobs": [
+            "0-resident",
+            "b"
+          ],
+          "node": [
+            "synthetic",
+            0
+          ],
+          "quotas": [
+            {
+              "cpu": 5,
+              "ram": 2
+            },
+            {
+              "cpu": 1,
+              "ram": 2
+            }
+          ],
+          "score": 0.5,
+          "gain": 15.0,
+          "relative_gain": 1.3636363636363635
+        }
+      ],
+      "pairing": {
+        "candidate_checks": 1,
+        "node_checks": 1,
+        "eligible_jobs": 3,
+        "success_rate": 0.6666666666666666,
+        "elapsed_ms": 3.478200000245124,
+        "node_trials": [
+          {
+            "job_a": "0-resident",
+            "job_b": "b",
+            "candidate_node": [
+              "synthetic",
+              0
+            ],
+            "complementarity_score": 0.5,
+            "pair_goodput_before": 11,
+            "pair_goodput_after": 26.0,
+            "pair_gain": 15.0,
+            "pair_relative_gain": 1.3636363636363635,
+            "node_goodput_before": 27.0,
+            "node_goodput_after": 27.0,
+            "other_jobs_goodput_change": {
+              "a": 0.0
+            },
+            "other_jobs_quota_change": {},
+            "pair_quota_offer": [
+              {
+                "cpu": 5,
+                "ram": 2
+              },
+              {
+                "cpu": 1,
+                "ram": 2
+              }
+            ],
+            "affected_nodes": [
+              {
+                "node": [
+                  "synthetic",
+                  0
+                ],
+                "before": 27.0,
+                "after": 27.0
+              }
+            ],
+            "feasibility": true,
+            "rejection_reason": "",
+            "selected": true,
+            "protected_resources": {
+              "cpu": 2.0,
+              "ram": 2.0
+            },
+            "pair_resource_budget": {
+              "cpu": 6.0,
+              "ram": 6.0
+            },
+            "affected_goodput_before": 27.0,
+            "affected_goodput_after": 27.0
+          }
+        ],
+        "unmatched_reasons": {
+          "a": "no eligible complementary candidate"
+        }
+      },
+      "rollback": [],
+      "proportional_fallback": [],
+      "elapsed_ms": 4.618099999788683,
+      "timing": {
+        "classification_ms": 0.16139999934239313,
+        "candidate_generation_ms": 0.07969999933266081,
+        "pairing_ms": 3.478200000245124,
+        "node_checks_ms": 3.2785000003059395,
+        "local_allocation_ms": 0.5732999998144805,
+        "rollback_ms": 0.012200001947348937,
+        "audit_ms": 0.26810000053956173,
+        "total_ms": 4.618099999788683
+      },
+      "local_allocator": "v1",
+      "pairing_version": "v1.1",
+      "marginal_updates": 0,
+      "marginal_checks": 0,
+      "peak_marginal_candidates": 0
+    }
+  }
+]

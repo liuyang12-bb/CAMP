@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 import simulator_config as sim_config
-from camp.model import ClusterState, Resources
+from camp.model import CampConfig, ClusterState, Resources
 from camp.node_allocator import local_job
 from camp.oracle import discrete_oracle
 from camp.resource_profile import ResourceProfiles, make_profile
@@ -81,7 +81,8 @@ def synthetic_profiles(sia):
         matrix = {Resources(c, r): .2 + .8 * min(1, c / target.cpu, r / target.ram)
                   for c in range(1, 13) for r in range(1, 17)}
         profiles.append(make_profile(job, decision.config, Resources(6, 8) * scale, Resources(1, 1),
-                                     matrix, "synthetic smoke fixture", 1.0, "1"))
+                                     matrix, "synthetic smoke fixture", None, "1",
+                                     profile_kind="synthetic_debug"))
     return ResourceProfiles(profiles)
 
 
@@ -91,6 +92,7 @@ def run_mode(mode, raw, native, authority, profiles, template):
     cluster = copy(template)
     cluster.policy = policy
     cluster.camp_profiles = profiles
+    cluster.camp_config = CampConfig(allow_simulation_profiles=True)
     cluster.camp_mode = mode
     cluster.jobs = [copy(job) for job in template.jobs]
     for job in cluster.jobs:
@@ -179,7 +181,9 @@ def main():
             for mode in modes:
                 metrics, decision = run_mode(mode, raw, native, sia, table, template)
                 summary["cases"][label][mode] = metrics
-                log.write(json.dumps({"case": label, "mode": mode, **decision}) + "\n")
+                log.write(json.dumps({"case": label, "mode": mode,
+                                      "synthetic_debug_only": label == "synthetic_smoke",
+                                      **decision}) + "\n")
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n",
                                               encoding="utf-8")
 

@@ -189,7 +189,7 @@ class CampCluster(Cluster):
             node = locations[0]
             quota = result.quotas[name, node]
             proportional = self.camp_nodes[node].proportional(len(locations))
-            if proportional.fits(profile.baseline) and profile.baseline.fits(proportional):
+            if profile.supports(self.camp_nodes[node], len(locations)):
                 job._camp_resource_rate = (key.batch_size, profile.ratio(quota, proportional))
         AllocationAuditor().audit(state, sia, result, loaded, strict=self.camp_mode in {"C", "D"},
                                   effective_batches=effective)
@@ -203,7 +203,9 @@ def parse_capacities(values):
 def round_log(raw, result):
     diagnostics = result.pairing.diagnostics
     return {
-        "sia_allocation": raw,
+        "sia_allocation": {job: None if allocation is None else
+                           (allocation[0], tuple(int(n) for n in allocation[1]))
+                           for job, allocation in raw.items()},
         "configs": {j: asdict(q) for j, q in result.configs.items()},
         "placements": dict(result.placement.placements),
         "placement_reasons": dict(result.placement.reasons),
@@ -214,13 +216,21 @@ def round_log(raw, result):
                    for (j, n), q in sorted(result.quotas.items())],
         "pairs": [asdict(p) for p in result.pairing.pairs],
         "pairing": {"candidate_checks": diagnostics.candidate_checks,
+                    "node_checks": diagnostics.node_checks,
                     "eligible_jobs": diagnostics.eligible_jobs,
                     "success_rate": diagnostics.success_rate,
                     "elapsed_ms": diagnostics.elapsed_ms,
+                    "node_trials": diagnostics.node_trials,
                     "unmatched_reasons": dict(diagnostics.unmatched_reasons)},
         "rollback": [{**e, "reclaimed": asdict(e["reclaimed"])}
                      for e in result.diagnostics["rollback"]],
         "proportional_fallback": [{"node": n, "reason": why}
                                   for n, why in result.diagnostics["proportional_fallback"].items()],
         "elapsed_ms": result.diagnostics["elapsed_ms"],
+        "timing": result.diagnostics["timing"],
+        "local_allocator": result.diagnostics["local_allocator"],
+        "pairing_version": result.diagnostics["pairing_version"],
+        "marginal_updates": result.diagnostics["marginal_updates"],
+        "marginal_checks": result.diagnostics["marginal_checks"],
+        "peak_marginal_candidates": result.diagnostics["peak_marginal_candidates"],
     }

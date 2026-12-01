@@ -3,7 +3,7 @@
 from collections import Counter
 import math
 
-from .model import AllocationError, ZERO
+from .model import AllocationError, EPS, RAM_GIB, RAM_SYNERGY, ZERO
 from .placement import shape, unchanged
 from .resource_profile import valid_resources
 
@@ -16,7 +16,8 @@ class AllocationAuditor:
             raise AllocationError("Sia decision dropped a protected job")
         widths = {}
         for key, node in state.nodes.items():
-            if key != node.id or node.gpus <= 0 or not valid_resources(node.capacity):
+            if (key != node.id or node.gpus <= 0 or not valid_resources(node.capacity)
+                    or node.ram_unit not in {RAM_GIB, RAM_SYNERGY}):
                 raise AllocationError(f"invalid node {key}")
             if widths.setdefault(key[0], node.gpus) != node.gpus:
                 raise AllocationError(f"inconsistent GPU width for {key[0]}")
@@ -87,12 +88,11 @@ class AllocationAuditor:
                 if not math.isfinite(usage) or usage < 0:
                     raise AllocationError(f"invalid RAM usage for {job}")
                 proportional = state.nodes[node].proportional(gpus)
-                supported = (profile is not None and proportional.fits(profile.baseline)
-                             and profile.baseline.fits(proportional))
+                supported = profile is not None and profile.supports(state.nodes[node], gpus)
                 floor = profile.minimum if supported else (
                     old if decision.checkpoint and old is not None else proportional)
                 if (not valid_resources(q) or not floor.fits(q)
-                    or not decision.service_floor.fits(q) or usage > q.ram + 1e-8):
+                    or not decision.service_floor.fits(q) or usage > q.ram + EPS):
                     raise AllocationError(f"illegal CPU/RAM quota for {job} on {node}")
                 if decision.checkpoint and old is not None and q != old:
                     raise AllocationError(f"checkpoint quota changed for {job}")

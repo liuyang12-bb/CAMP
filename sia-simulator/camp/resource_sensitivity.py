@@ -25,8 +25,13 @@ class ResourceSensitivity:
 
 def classify_resource_sensitivity(profile, config, previous=None):
     zero = Resources(0, 0)
-    if profile is None or profile.profile_confidence < config.min_confidence:
-        reason = "missing exact configuration" if profile is None else "insufficient confidence"
+    if profile is None:
+        return ResourceSensitivity(Sensitivity.UNKNOWN, zero, zero, zero, "missing exact configuration")
+    simulation = profile.profile_kind in {"official_template", "synthetic_debug"}
+    if simulation and not config.allow_simulation_profiles:
+        return ResourceSensitivity(Sensitivity.UNKNOWN, zero, zero, zero, "simulation profile disabled")
+    if not simulation and profile.profile_confidence < config.min_confidence:
+        reason = "insufficient confidence"
         return ResourceSensitivity(Sensitivity.UNKNOWN, zero, zero, zero, reason)
     base, optimum = profile.baseline, profile.optimal
     delta = optimum - base

@@ -1,33 +1,32 @@
-# Artifacts for SOSP 2023
-Our artifacts build on Pollux OSDI 2021's artifact release. Supplied artifacts contain scripts to reproduce simulator-based and physical-cluster based experiments. For simulator-based experiments, use code in `sia-simulator`.
-## Simulator experiments
-Scripts to reproduce results in Table 3 and instructions for the simulator can be found inside sia-simulator/README.md
-**Note** 
-## Physical cluster experiments
-We implementation of Sia using AdaptDL. Specifically, we make **minimal** changes to [Pollux's OSDI 2021 artifact release](https://github.com/petuum/adaptdl/tree/osdi21-artifact) in the following files to support GPU heterogeneity using adaptdl's mechanisms to communicate *scheduler hints* from client-side that are then picked up by the Sia scheduler to realize heterogeneity-aware goodput-optimized clusterscheduling.
-Sia scheduler is referred to as `mip` in the codebase for physical cluster experiments.
-- **run_workload.py**: adds support for Sia scheduler through a temporary name 'mip'
-- **adaptdl/adaptdl/**: added support for multiple GPU types in `env.py, scheduler_hints.py, _metrics.py, torch/data.py`. Also added support for per GPU-type batch-size limits in `torch/data.py` (data-loader for adaptdl client)
-- **adaptdl/adaptdl/torch/seed/**: 1-GPU profiles for each job on different GPU types used to generate the batch-size limits and initial bootstrap throughput models in Sia
-- **benchmark/clear_state.sh**: added ability to clear adaptdl state (including checkpoints). **Note:** you'll have to modify this script to point to the k8s PVC that stores adaptDL state.
-- **benchmark/models/*/Dockerfile**: Upgraded dockers to pytorch 1.9+cu11.1 to support A100s. Also upgraded ubuntu to 20.04 from 18.04
-- **benchmark/models/*/*.py**: Modified launch scripts to hint app type (cifar10, imagenet, etc.). Only the `mip`/Sia scheduler uses these hints and other schedulers (pollux, gavel) ignore them
+# CAMP
 
-### How to reproduce physical cluster results?
-- Pick a scheduler (say `gavel`). Modify `sched/adaptdl_sched/allocator.py` to set `POLICY` variable to the scheduler name. Set scheduler round duration using `_sched_trigger_interval` in `AdaptDLAllocator` class.
-- Run `make deploy` to deploy the scheduler and adaptdl server to k8s
-- `cd benchmark` and run `python run_workload.py POLICY phoebe_workload.csv` to start the job-submission script
-- In another terminal, run `python run_monitor.py --output=JSON_LOG_FILE --verbose` to log job and scheduler state every 15 seconds. We use this `JSON_LOG_FILE` to generate the plots in the paper.
-- Once the job submission script finishes, you can run `kubectl get adaptdljob` to see if all jobs successfully completed (last column should say `Successful` and not `Failed/Waiting`)
-- Average JCT is given by taking average of runtimes from JSON log file (you can also look at kubectl get adaptdljob to see individual runtimes), and makespan is the time taken for all jobs to complete
+**Configuration-Aware Multi-resource Placement for Heterogeneous GPU Clusters** 是一个接在原始 Sia GPU Allocation 后的模拟调度器。CAMP 使用配置匹配的联合 CPU/RAM 响应修正新作业放置，分配节点内 CPU/RAM 配额，并对 GPU 决策、配额上限、checkpoint 和提交原子性执行独立审计。
 
-### Potential changes needed to run on your cluster
-- **adaptdl/run_placement.py**: This generates profiles for all jobs used in this artifact. You'll need to modify this depending on cluster size and relevant placements that need profiled (probably only have to deal with number of GPUs per node and number of nodes really).
-- **adaptdl/adaptdl/scheduler_hints.py**: `NODE_TO_CLUSTER_MAP` dictates mapping between nodenames and GPU types. You'll need to modify this to point to the correct mapping
-- **benchmark/models/*/Dockerfile**: Change the docker image to point to your docker registry
-- **benchmark/models/yolov3/config/yolov3_config_voc.py**: Change the `DATA_PATH` to point to your dataset path
-- **benchmark/models/yolov3/utils/datasets.py**: Check `img_path` and ensure that it matches your dataset path
-- **benchmark/pvc.cephfs.yaml**: Configure PVC as required. We use a local flash network-attached storage (`hot` storage class in our k8s cluster)
-- **benchmark/run_workload.py**: Set `--repository` to point to your docker repository and check any mounts that you might need to change (look for `mounts.append` in the script)
-- **sched/adaptdl_sched/cluster_config.py**: modify cluster configuration to reflect your cluster's GPU types and their counts, along with node names and mapping of node names to node IDs
-- **sched/adaptdl_sched/policy/unaware_pollux.py**: If your cluster contains different GPU types and different numbers of GPUs per node for each GPU type, you'll have to follow the template in `optimize()` under `DEBUG_PHOEBE` to homogenize your cluster so that Unaware-Pollux only sees one number of GPUs per node (agnostic to GPU type anyway). This is not required for Sia as it can handle heterogeneity natively.
+## v1.1
+
+- 每个作业最多评估 8 个搭档。每对最多评估 4 个 GPU 相容节点。一个节点收益不足时可继续尝试后续候选。
+- 配对同时验证双方的比例 Goodput、目标节点和所有受影响节点的总 Goodput，记录常驻作业的配额及收益变化。
+- 画像输入有显式作用域和 RAM 单位。默认只使用匹配当前配置的测量画像或经过验证的投影。公开模板与合成曲面由实验入口启用。
+- 节点内默认保留 v1，可选 v2 增量式边际分配。公开 V100 模板的三档资源压力各有 8 个作业排列。相同 v2 allocator 下，配对放置提高了 12/24 个排列的总吞吐，其余持平。真实 T4/RTX 画像覆盖为 0/12，动态稳定放置仍有 GPU 碎片化限制。
+
+## 运行
+
+使用 Python 3.10，并确保 CBC 通过 CVXPY 可用。
+
+```powershell
+cd sia-simulator
+python -m pip install -r requirements-camp.txt
+$env:OPENBLAS_NUM_THREADS = '1'
+python -m unittest discover -s tests -v
+python camp_sia_regression.py ../experiments/repro-sia
+python camp_v11_experiment.py ../experiments/repro-synergy --seeds 8
+python camp_mechanism_experiment.py ../experiments/repro-mechanisms.json
+```
+
+默认公开模板从仓库内固定版本归档读取并检查 SHA-256。调度集成入口为 `multi_simulator.py --policy camp`，容量文件按 GPU 分区提供每节点 CPU 核和 RAM GiB。通过 `--camp-local-allocator v2` 切换节点内版本。完整示例见 [架构与 CLI](CAMP_ARCHITECTURE.md)。
+
+## 文档与数据
+
+- [算法及准入规则](CAMP_ALGORITHM.md) · [资源单位审计](CAMP_RESOURCE_UNIT_AUDIT.md) · [画像清单](RESOURCE_PROFILE_DESIGN.md)
+- [测试与回归](CAMP_TEST_AND_EXPERIMENT_REPORT.md) · [实验设计](CAMP_EXPERIMENT_PLAN.md) · [Synergy 结果](CAMP_SYNERGY_SIMULATION_REPORT.md) · [复杂度与开销](CAMP_COMPLEXITY.md)
+- [v1.1 原始结果](experiments/camp-v1.1) · [Sia 原始制品](https://github.com/siasosp23/artifacts/tree/aaf7a0de7b6cb5eab06ea020467ede5d2fd18e70) · [Synergy OSDI 制品](https://github.com/msr-fiddle/synergy/tree/1bb2bed6edc9c5f953d0b7f0a40e4fdad053489c)

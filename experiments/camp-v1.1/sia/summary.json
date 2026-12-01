@@ -1,0 +1,121 @@
+{
+  "trace": "workloads/saturn/workload-1.csv",
+  "trace_sha256": "d80dc93782785aab449d3109aa118f123ea799d891df0afe2b9dee483eda9468",
+  "source_rows": [
+    {
+      "name": "cifar10-0",
+      "time": 401.0,
+      "application": "cifar10",
+      "num_replicas": 12,
+      "batch_size": 4096
+    },
+    {
+      "name": "cifar10-1",
+      "time": 528.0,
+      "application": "cifar10",
+      "num_replicas": 12,
+      "batch_size": 4096
+    },
+    {
+      "name": "cifar10-2",
+      "time": 723.0,
+      "application": "cifar10",
+      "num_replicas": 8,
+      "batch_size": 2048
+    },
+    {
+      "name": "cifar10-3",
+      "time": 1077.0,
+      "application": "cifar10",
+      "num_replicas": 6,
+      "batch_size": 2048
+    },
+    {
+      "name": "cifar10-4",
+      "time": 1174.0,
+      "application": "cifar10",
+      "num_replicas": 12,
+      "batch_size": 4096
+    },
+    {
+      "name": "cifar10-5",
+      "time": 1225.0,
+      "application": "cifar10",
+      "num_replicas": 4,
+      "batch_size": 2048
+    },
+    {
+      "name": "cifar10-6",
+      "time": 1413.0,
+      "application": "cifar10",
+      "num_replicas": 8,
+      "batch_size": 4096
+    },
+    {
+      "name": "yolov3-7",
+      "time": 1448.0,
+      "application": "yolov3",
+      "num_replicas": 4,
+      "batch_size": 64
+    },
+    {
+      "name": "deepspeech2-8",
+      "time": 1468.0,
+      "application": "deepspeech2",
+      "num_replicas": 6,
+      "batch_size": 320
+    },
+    {
+      "name": "deepspeech2-9",
+      "time": 1747.0,
+      "application": "deepspeech2",
+      "num_replicas": 8,
+      "batch_size": 320
+    },
+    {
+      "name": "cifar10-10",
+      "time": 1894.0,
+      "application": "cifar10",
+      "num_replicas": 4,
+      "batch_size": 2048
+    },
+    {
+      "name": "cifar10-11",
+      "time": 2126.0,
+      "application": "cifar10",
+      "num_replicas": 10,
+      "batch_size": 4096
+    }
+  ],
+  "interval_s": 600,
+  "modes": {
+    "A": {
+      "rounds": 21,
+      "solver_rounds": 20,
+      "completed": 12,
+      "jct_s": {
+        "cifar10-0": 3826.0,
+        "cifar10-1": 2808.0,
+        "cifar10-2": 3799.0,
+        "cifar10-3": 2163.0,
+        "cifar10-4": 2066.0,
+        "cifar10-5": 2615.0,
+        "cifar10-6": 2357.0,
+        "yolov3-7": 11028.0,
+        "deepspeech2-8": 4214.0,
+        "deepspeech2-9": 4640.0,
+        "cifar10-10": 2546.0,
+        "cifar10-11": 2244.0
+      },
+      "exact_profiles": 0,
+      "matched": true
+    },
+    "D": {
+      "rounds": 5,
+      "error": "Sia configuration of deepspeech2-8 conflicts with stable placement",
+      "rejected_at": 3600,
+      "previous_placement_and_quota_preserved": true
+    }
+  },
+  "purpose": "original Sia regression with proportional fallback"
+}

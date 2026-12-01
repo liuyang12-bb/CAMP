@@ -21,11 +21,12 @@ python multi_simulator.py workload.csv --policy camp --policy_p_val -0.5 --mip_l
 python camp_experiment.py ../experiments/camp12-reproduction
 ```
 
-省略 `--camp-profiles` 时使用精确画像缺失回退。默认 CAMP 模式为 D。每轮日志中的 `camp` 对象包含原始 Allocation、有效配置、敏感性及画像来源、物理节点与原因、配额与原因、配对收益、回收和用时。
+省略 `--camp-profiles` 时使用精确画像缺失回退。默认 CAMP 模式为 D，使用 v1.1 配对和 v1 节点内算法。可通过 `--camp-local-allocator v2` 选择增量式分配，或在 Python 中传入 `CampConfig` 调整配对阈值与候选上限。每轮日志中 `camp` 包含配置、画像来源、配额、逐候选节点的 before/after Goodput 与配额变动、回收和各阶段用时。拒绝的候选可通过 `rejection_reason` 解释。
 
 - [Sia 源码审计](SIA_BASELINE_ARCHITECTURE.md)
 - [算法](CAMP_ALGORITHM.md)
 - [数据结构](CAMP_DATA_STRUCTURES.md)
 - [画像设计](RESOURCE_PROFILE_DESIGN.md)
+- [资源单位审计](CAMP_RESOURCE_UNIT_AUDIT.md)
 - [复杂度](CAMP_COMPLEXITY.md)
 - [实验方案与结果](CAMP_EXPERIMENT_PLAN.md)

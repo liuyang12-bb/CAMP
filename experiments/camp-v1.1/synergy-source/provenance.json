@@ -1,0 +1,22 @@
+{
+  "synergy_commit": "1bb2bed6edc9c5f953d0b7f0a40e4fdad053489c",
+  "source_url": "https://github.com/msr-fiddle/synergy",
+  "source_file_sha256": {
+    "LICENSE.md": "f177ff41be08b33d2360c93ef97d3e6cbe493c11320e1cd9bbdc00ab4c723a67",
+    "simulator/jobs/job.py": "a0235893b9a6fb92cce759f23f002e594340b0d9396fca33b686be831f705617",
+    "simulator/jobs/model.py": "997401d98a2abadd021c82c8a84814209b228a40a6f2ed0349d413ef5ed30db5",
+    "simulator/opt_algo/synergy_opt.py": "85fd0bd1337085041905a7e3a380e1ddc8e8ddbf15ce364d85a78083ce5db2f4",
+    "simulator/configs/default_cluster.ini": "498a7f92efd4f08a3f7c1289b771ad3b0d13339c4e92a5956b66dea7af425529",
+    "simulator/configs/cluster_6.ini": "a8d3bb30728e85aa05a76dc86946c2d39e4ad912a0a3eccee488122511fc459b",
+    "simulator/models/alexnet_1.py": "c4771e77a16b2f78dfa6573206f08598a5439f38ec3e1218732030cf8ab6cbf0",
+    "simulator/models/deepspeech_1.py": "12ad13c0ab47c9c7c3b509216896bb92b43ce6890e13932e4bf6cea20f0d37ad",
+    "simulator/models/m5_1.py": "9065b66ee51776afd159e0d6651c239736e09ead925c7bfd751ab88a36ad4289",
+    "simulator/models/mobilenet_1.py": "cc391202abf16eea04312679db49c82fb90633dc87d1b22cb745733d41ab7caf",
+    "simulator/models/res18_1.py": "4fcffdb1df86aab60091c16703be616c0241ba11f81522988504921d96225d16",
+    "simulator/models/shufflenet_1.py": "943edd590e082536a08e715a1e193355227cc6ecc57831d444a627c9239d40ef",
+    "simulator/models/transformer_1.py": "b94400efd9f69ece0bf8ead28646556e903f384a68ee8c80e1ccb9aa213194f5"
+  },
+  "gpu_family": "V100",
+  "profile_source": "official_synergy_artifact",
+  "hardware_validation": "unvalidated_for_target_cluster"
+}

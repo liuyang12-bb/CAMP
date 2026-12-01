@@ -1,4 +1,4 @@
-"""CAMP's immutable round inputs and outputs. CPU is cores and RAM is GiB."""
+"""Round inputs. Node capacities and submitted quotas use node totals."""
 
 from dataclasses import dataclass, field
 import math
@@ -37,6 +37,14 @@ class Resources:
 
 
 ZERO = Resources(0, 0)
+RAM_GIB = "gib"
+RAM_SYNERGY = "synergy_nominal"
+
+
+def resources_for_gpus(per_gpu, gpus):
+    if gpus < 1:
+        raise ValueError("an actual GPU count is required")
+    return per_gpu * gpus
 
 
 @dataclass(frozen=True)
@@ -52,9 +60,13 @@ class Node:
     id: NodeId
     gpus: int
     capacity: Resources
+    ram_unit: str = RAM_GIB
+
+    def per_gpu(self):
+        return self.capacity * (1 / self.gpus)
 
     def proportional(self, gpus):
-        return self.capacity * (gpus / self.gpus)
+        return resources_for_gpus(self.per_gpu(), gpus)
 
 
 @dataclass(frozen=True)
@@ -96,7 +108,12 @@ class CampConfig:
     demand_tolerance: float = 0.01
     min_pair_gain: float = 0.02
     candidate_limit: int = 8
+    candidate_node_limit: int = 4
     local_option_limit: int = 12
+    allow_simulation_profiles: bool = False
+    pairing_version: str = "v1.1"
+    local_allocator: str = "v1"
+    local_iteration_limit: int = 64
     # RAM shrinking requires observations from the current node.
     ram_headroom: float = 0.0
 
@@ -108,8 +125,11 @@ class CampConfig:
                 and math.isfinite(self.min_pair_gain) and self.min_pair_gain >= 0
                 and math.isfinite(self.ram_headroom) and self.ram_headroom >= 0):
             raise ValueError("invalid CAMP policy thresholds")
-        if self.candidate_limit < 1 or self.local_option_limit < 5:
+        if (self.candidate_limit < 1 or self.candidate_node_limit < 1
+                or self.local_option_limit < 5 or self.local_iteration_limit < 1):
             raise ValueError("CAMP candidate and quota option limits are too small")
+        if self.pairing_version not in {"v1", "v1.1"} or self.local_allocator not in {"v1", "v2"}:
+            raise ValueError("unknown CAMP pairing or allocator version")
 
 
 @dataclass(frozen=True)

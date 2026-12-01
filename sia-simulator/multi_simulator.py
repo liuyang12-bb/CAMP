@@ -49,6 +49,7 @@ def multi_simulate(args):
     policy.populate_valid_configs(
         cluster_populate_nnodes, sim_ngpus_per_node, sim_config.cluster_max_physical_nnodes)
     if args.policy == "camp":
+        from camp.model import CampConfig
         from camp.resource_profile import ResourceProfiles
         from camp.simulator import CampCluster, parse_capacities
         with open(args.camp_capacities, encoding="utf-8") as source:
@@ -57,7 +58,8 @@ def multi_simulate(args):
                     if args.camp_profiles else ResourceProfiles())
         cluster = CampCluster(workload, policy, sim_config.cluster_nnodes, sim_ngpus_per_node,
                               sim_config.cluster_max_physical_nnodes,
-                              capacities=capacities, profiles=profiles, mode=args.camp_mode)
+                              capacities=capacities, profiles=profiles, mode=args.camp_mode,
+                              config=CampConfig(local_allocator=getattr(args, "camp_local_allocator", "v1")))
     else:
         cluster = Cluster(workload, policy, sim_config.cluster_nnodes, sim_ngpus_per_node,
                           max_physical_nodes=sim_config.cluster_max_physical_nnodes)
@@ -149,6 +151,7 @@ if __name__ == "__main__":
     parser.add_argument("--camp-capacities", help="GPU partition to [cores, GiB] JSON file")
     parser.add_argument("--camp-profiles", help="configuration-bound resource profile manifest")
     parser.add_argument("--camp-mode", choices=["A", "B", "C", "D"], default="D")
+    parser.add_argument("--camp-local-allocator", choices=["v1", "v2"], default="v1")
     parser.add_argument("--policy_p_val", type=float,
                         default=0.5, help="value of p for policy=sia")
     parser.add_argument("--mip_lambda_n", type=float, default=None,

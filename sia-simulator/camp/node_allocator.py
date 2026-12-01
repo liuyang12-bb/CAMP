@@ -1,6 +1,7 @@
 """Bounded joint-response quota moves and node-local Resource Rollback."""
 
 from dataclasses import dataclass
+from time import perf_counter
 
 from .model import EPS, ZERO, AllocationError, Resources
 from .resource_sensitivity import Sensitivity
@@ -30,7 +31,7 @@ def local_job(state, sia, profiles, sensitivities, job, node, gpus):
     prop = node.proportional(gpus)
     sensitivity = sensitivities[job].category
     profile = profiles.get(job) if sensitivity != Sensitivity.UNKNOWN else None
-    if profile is not None and (not prop.fits(profile.baseline) or not profile.baseline.fits(prop)):
+    if profile is not None and not profile.supports(node, gpus):
         profile = None
     locked = decision.checkpoint and old is not None
     minimum = profile.minimum if profile is not None else old if locked else prop
@@ -74,8 +75,12 @@ def options(job, limit):
 class NodeLocalResourceAllocator:
     def __init__(self, config):
         self.config = config
+        self.rollback_ms = 0.0
+        self.marginal_updates = 0
+        self.marginal_checks = 0
+        self.peak_marginal_candidates = 0
 
-    def pair_allocation(self, first, second, capacity):
+    def pair_allocation(self, first, second, capacity, *, minimum_gain=None):
         if first.locked or second.locked or first.profile is None or second.profile is None:
             return None
         baselines = first.proportional, second.proportional
@@ -83,13 +88,14 @@ class NodeLocalResourceAllocator:
         base = sum(base_rates)
         if base <= EPS:
             return None
+        threshold = self.config.min_pair_gain if minimum_gain is None else minimum_gain
         optimal = (first.profile.optimal.maximum(first.floor),
                    second.profile.optimal.maximum(second.floor))
         rates = first.goodput(optimal[0]), second.goodput(optimal[1])
         gain = sum(rates) - base
-        if ((optimal[0] + optimal[1]).fits(capacity)
+        if (minimum_gain is None and (optimal[0] + optimal[1]).fits(capacity)
             and all(rate >= before - EPS for rate, before in zip(rates, base_rates))
-            and gain / base + EPS >= self.config.min_pair_gain):
+            and gain / base + EPS >= threshold):
             return optimal, gain, gain / base
 
         def scored(job, minimum_goodput):
@@ -107,7 +113,7 @@ class NodeLocalResourceAllocator:
                 score = (gain, -(left.cpu + right.cpu), -(left.ram + right.ram))
                 if best is None or score > best[0]:
                     best = score, left, right
-        if best is None or best[0][0] / base + EPS < self.config.min_pair_gain:
+        if best is None or best[0][0] / base + EPS < threshold:
             return None
         score, left, right = best
         return (left, right), score[0], score[0] / base
@@ -145,7 +151,10 @@ class NodeLocalResourceAllocator:
             quotas.update(zip(pair.jobs, pair.quotas))
             paired.update(pair.jobs)
             reasons.update(dict.fromkeys(pair.jobs, "joint complementary allocation"))
-        if not self._rollback(index, quotas, capacity, paired, events):
+        start = perf_counter()
+        feasible = self._rollback(index, quotas, capacity, paired, events)
+        self.rollback_ms += (perf_counter() - start) * 1000
+        if not feasible:
             # Restore a feasible proportional start before considering lower floors.
             quotas = {j.job: (quotas[j.job] if j.job in paired or j.locked
                               else j.proportional.maximum(j.floor)) for j in jobs}
@@ -160,9 +169,16 @@ class NodeLocalResourceAllocator:
                 reasons.update({j.job: "GPU-proportional recovery after rollback"
                                 for j in jobs if j.job not in paired and not j.locked})
 
+        if self.config.local_allocator == "v2":
+            self._allocate_marginal(index, quotas, reasons, paired, capacity)
+        else:
+            self._allocate_v1(index, quotas, reasons, paired, capacity)
+        return quotas, reasons, events
+
+    def _allocate_v1(self, index, quotas, reasons, paired, capacity):
         used = total(quotas.values())
         # Release plateaus first, then try bounded joint moves with the resulting slack.
-        choices = {j.job: options(j, self.config.local_option_limit) for j in jobs
+        choices = {j.job: options(j, self.config.local_option_limit) for j in index.values()
                    if j.profile is not None and not j.locked and j.job not in paired}
         for release in (True, False):
             for job, candidates in choices.items():
@@ -174,7 +190,54 @@ class NodeLocalResourceAllocator:
                 if preferred != current:
                     used = used - current + preferred
                     quotas[job], reasons[job] = preferred, "bounded joint-response improvement"
-        return quotas, reasons, events
+
+    def _allocate_marginal(self, index, quotas, reasons, paired, capacity):
+        flexible = {name: item for name, item in sorted(index.items())
+                    if item.profile is not None and not item.locked and name not in paired}
+        for name, item in flexible.items():
+            # Keep the proportional throughput (or the best currently legal starting
+            # rate under mandatory floors) while releasing unused resource plateaus.
+            current = quotas[name]
+            grid = (q for q in item.profile.response_matrix if item.floor.fits(q) and q.fits(current))
+            quotas[name] = max((*grid, current), key=lambda q: self._rank(item, q))
+            if quotas[name] != current:
+                reasons[name] = "joint-response plateau release"
+
+        slack = capacity - total(quotas.values())
+        for _ in range(self.config.local_iteration_limit):
+            moves = []
+            for name, item in flexible.items():
+                current = quotas[name]
+                rate = item.goodput(current)
+                for quota in self._next_moves(item, current, slack):
+                    delta = item.goodput(quota) - rate
+                    self.marginal_checks += 1
+                    if delta <= EPS:
+                        continue
+                    cost = quota - current
+                    units = cost.cpu / max(capacity.cpu, EPS) + cost.ram / max(capacity.ram, EPS)
+                    if units > EPS:
+                        moves.append((-delta / units, -delta, units, name, quota.cpu, quota.ram))
+            self.peak_marginal_candidates = max(self.peak_marginal_candidates, len(moves))
+            if not moves:
+                break
+            _, _, _, name, cpu, ram = min(moves)
+            quota = Resources(cpu, ram)
+            slack -= quota - quotas[name]
+            quotas[name], reasons[name] = quota, "positive marginal joint Goodput"
+            self.marginal_updates += 1
+
+    def _next_moves(self, item, current, slack):
+        # At most two grid steps per axis, their corresponding joint steps,
+        # and the local saturation point. Joint moves cover flat shoulders.
+        cpus = [x for x in item.profile.cpu_axis if current.cpu + EPS < x <= current.cpu + slack.cpu + EPS][:2]
+        rams = [x for x in item.profile.ram_axis if current.ram + EPS < x <= current.ram + slack.ram + EPS][:2]
+        saturation = item.profile.optimal.maximum(current)
+        candidates = [Resources(c, current.ram) for c in cpus]
+        candidates.extend(Resources(current.cpu, r) for r in rams)
+        candidates.extend(Resources(c, r) for c, r in zip(cpus, rams))
+        candidates.append(saturation)
+        return (q for q in dict.fromkeys(candidates) if q != current and (q - current).fits(slack))
 
     def _rank(self, job, quota):
         score = job.goodput(quota)
